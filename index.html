@@ -1,5 +1,5 @@
 <!doctype html>
-<html><head><meta charset='utf-8'><title>Edesky results (cyklo, navrh, oop)</title><script>function parseCreatedDate(value){if(!value){return null;}var d=new Date(value);if(Number.isNaN(d.getTime())){var iso = value.trim(); if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) { d = new Date(iso + 'T00:00:00Z'); } else if (/^\d{4}-\d{2}-\d{2}T/.test(iso)) { d = new Date(iso); } else { return null;}}return d;}function ageInDays(value, now){var created=parseCreatedDate(value); if(!created || Number.isNaN(created.getTime())) return null; var diff = now.getTime() - created.getTime(); return Math.max(0, Math.floor(diff / 86400000));}function toggle(id){var e=document.getElementById(id);if(e.style.display=='none'){e.style.display='table-row';}else{e.style.display='none';}}function sortTable(tableId,col){var table=document.getElementById(tableId);var tbody=table.tBodies[0];var rows=Array.from(tbody.rows).filter(r=>!r.classList.contains('hidden-text')&&!r.classList.contains('text-row'));var asc=table.dataset.asc==='true'?false:true;rows.sort((a,b)=>{var x=(a.dataset.valueForSort||a.cells[col]?.innerText||'').trim().toLowerCase();var y=(b.dataset.valueForSort||b.cells[col]?.innerText||'').trim().toLowerCase();var xn=parseFloat(x.replace(/[^0-9\.]/g,''));var yn=parseFloat(y.replace(/[^0-9\.]/g,''));if(!isNaN(xn)&&!isNaN(yn)){x=xn;y=yn;}if(x<y)return asc?-1:1; if(x>y)return asc?1:-1; return 0;});rows.forEach(r=>tbody.appendChild(r));table.dataset.asc=asc;};function refreshRecentBadges(){var now=new Date();document.querySelectorAll('tr[data-created-at]').forEach(function(row){var value=row.dataset.createdAt || row.getAttribute('data-created-at');var days=ageInDays(value, now);var badge=row.querySelector('.recent-badge');if(!badge) return;var recent = days !== null && days <= 30;var rel=(row.dataset.relevance||'').toLowerCase();badge.textContent = recent ? 'Nedávno (' + days + 'd)' : 'Starší (' + (days===null ? '—' : days + 'd') + ')';badge.classList.toggle('recent-badge', recent);badge.classList.toggle('stale-badge', !recent);row.classList.toggle('recent-row', recent && rel === 'true');});}function filterTables(){var q=document.getElementById('filter-q').value.toLowerCase();var rsel=document.getElementById('filter-relevance').value;var recentOnly=document.getElementById('filter-recent').checked;var tables=document.querySelectorAll('table.sortable');tables.forEach(table=>{Array.from(table.tBodies[0].rows).forEach(row=>{if(row.classList.contains('hidden-text')||row.classList.contains('text-row')) return;var text=(row.dataset.title||'')+' '+(row.dataset.text||'')+' '+(row.dataset.keywords||'')+' '+(row.dataset.attachment||'');var rel=(row.dataset.relevance||'').toLowerCase();var createdAt=row.dataset.createdAt || row.getAttribute('data-created-at');var days=ageInDays(createdAt, new Date());var recent = days !== null && days <= 30;var ok=true; if(q && text.toLowerCase().indexOf(q)===-1) ok=false; if(rsel==='true'&&rel!=='true') ok=false; if(rsel==='false'&&rel!=='false') ok=false; if(recentOnly && !recent) ok=false; row.style.display=ok?'':'none';var textRowId=row.dataset.textRowId;if(textRowId){var textRow=document.getElementById(textRowId);if(textRow){textRow.style.display='none';}}});});}document.addEventListener('DOMContentLoaded', function(){refreshRecentBadges(); filterTables();});</script><style>body{font-family:Segoe UI,Arial,sans-serif;background:#f4f6fa;color:#1f1f1f;margin:0;padding:20px;}h1,h2{font-family:Inter,Segoe UI,Arial,sans-serif;}table{width:100%;border-collapse:collapse;margin-bottom:20px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,0.08);}th,td{border:1px solid #d6dde6;padding:8px;text-align:left;}th{background:#1f497d;color:#fff;cursor:pointer;position:relative;}th:hover{background:#16406b;}tr:nth-child(even){background:#f9fbff;}tr.recent-row[data-relevance='true']{background:#ebfff5;border-left:4px solid #1fa76b;}button{background:#1f4e79;color:#fff;border:none;border-radius:4px;padding:5px 9px;cursor:pointer;}button:hover{background:#12325a;} .controls{margin:0 0 10px;display:flex;gap:8px;flex-wrap:wrap;} .controls input,.controls select{padding:6px 8px;border-radius:4px;border:1px solid #ccc;} .recent-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dff7ea;color:#0f6b42;margin-left:8px;} .stale-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#eef1f6;color:#53637d;margin-left:8px;}pre{background:#eef3ff;border:1px solid #cdd5e8;padding:10px;border-radius:5px;white-space:pre-wrap;word-break:break-word;}</style></head><body><h1>Edesky results (cyklo, navrh, oop) — generated 2026-12-06T15:34:45.491411+00:00Z</h1>
+<html><head><meta charset='utf-8'><title>Edesky results (cyklo, navrh, oop)</title><script>function parseCreatedDate(value){if(!value){return null;}var d=new Date(value);if(Number.isNaN(d.getTime())){var iso = value.trim(); if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) { d = new Date(iso + 'T00:00:00Z'); } else if (/^\d{4}-\d{2}-\d{2}T/.test(iso)) { d = new Date(iso); } else { return null;}}return d;}function ageInDays(value, now){var created=parseCreatedDate(value); if(!created || Number.isNaN(created.getTime())) return null; var diff = now.getTime() - created.getTime(); return Math.max(0, Math.floor(diff / 86400000));}function toggle(id){var e=document.getElementById(id);if(e.style.display=='none'){e.style.display='table-row';}else{e.style.display='none';}}function sortTable(tableId,col){var table=document.getElementById(tableId);var tbody=table.tBodies[0];var rows=Array.from(tbody.rows).filter(r=>!r.classList.contains('hidden-text')&&!r.classList.contains('text-row'));var asc=table.dataset.asc==='true'?false:true;rows.sort((a,b)=>{var x=(a.dataset.valueForSort||a.cells[col]?.innerText||'').trim().toLowerCase();var y=(b.dataset.valueForSort||b.cells[col]?.innerText||'').trim().toLowerCase();var xn=parseFloat(x.replace(/[^0-9\.]/g,''));var yn=parseFloat(y.replace(/[^0-9\.]/g,''));if(!isNaN(xn)&&!isNaN(yn)){x=xn;y=yn;}if(x<y)return asc?-1:1; if(x>y)return asc?1:-1; return 0;});rows.forEach(r=>tbody.appendChild(r));table.dataset.asc=asc;};function refreshRecentBadges(){var now=new Date();document.querySelectorAll('tr[data-created-at]').forEach(function(row){var value=row.dataset.createdAt || row.getAttribute('data-created-at');var days=ageInDays(value, now);var badge=row.querySelector('.recent-badge');if(!badge) return;var recent = days !== null && days <= 30;var rel=(row.dataset.relevance||'').toLowerCase();badge.textContent = recent ? 'Nedávno (' + days + 'd)' : 'Starší (' + (days===null ? '—' : days + 'd') + ')';badge.classList.toggle('recent-badge', recent);badge.classList.toggle('stale-badge', !recent);row.classList.toggle('recent-row', recent && rel === 'true');});}function filterTables(){var q=document.getElementById('filter-q').value.toLowerCase();var rsel=document.getElementById('filter-relevance').value;var recentOnly=document.getElementById('filter-recent').checked;var tables=document.querySelectorAll('table.sortable');tables.forEach(table=>{Array.from(table.tBodies[0].rows).forEach(row=>{if(row.classList.contains('hidden-text')||row.classList.contains('text-row')) return;var text=(row.dataset.title||'')+' '+(row.dataset.text||'')+' '+(row.dataset.keywords||'')+' '+(row.dataset.attachment||'');var rel=(row.dataset.relevance||'').toLowerCase();var createdAt=row.dataset.createdAt || row.getAttribute('data-created-at');var days=ageInDays(createdAt, new Date());var recent = days !== null && days <= 30;var ok=true; if(q && text.toLowerCase().indexOf(q)===-1) ok=false; if(rsel==='true'&&rel!=='true') ok=false; if(rsel==='false'&&rel!=='false') ok=false; if(recentOnly && !recent) ok=false; row.style.display=ok?'':'none';var textRowId=row.dataset.textRowId;if(textRowId){var textRow=document.getElementById(textRowId);if(textRow){textRow.style.display='none';}}});});}document.addEventListener('DOMContentLoaded', function(){refreshRecentBadges(); filterTables();});</script><style>body{font-family:Segoe UI,Arial,sans-serif;background:#f4f6fa;color:#1f1f1f;margin:0;padding:20px;}h1,h2{font-family:Inter,Segoe UI,Arial,sans-serif;}table{width:100%;border-collapse:collapse;margin-bottom:20px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,0.08);}th,td{border:1px solid #d6dde6;padding:8px;text-align:left;}th{background:#1f497d;color:#fff;cursor:pointer;position:relative;}th:hover{background:#16406b;}tr:nth-child(even){background:#f9fbff;}tr.recent-row[data-relevance='true']{background:#ebfff5;border-left:4px solid #1fa76b;}button{background:#1f4e79;color:#fff;border:none;border-radius:4px;padding:5px 9px;cursor:pointer;}button:hover{background:#12325a;} .controls{margin:0 0 10px;display:flex;gap:8px;flex-wrap:wrap;} .controls input,.controls select{padding:6px 8px;border-radius:4px;border:1px solid #ccc;} .recent-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dff7ea;color:#0f6b42;margin-left:8px;} .stale-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#eef1f6;color:#53637d;margin-left:8px;}pre{background:#eef3ff;border:1px solid #cdd5e8;padding:10px;border-radius:5px;white-space:pre-wrap;word-break:break-word;}</style></head><body><h1>Edesky results (cyklo, navrh, oop) — generated 2026-12-07T18:56:52.841792+00:00Z</h1>
 <div class="controls"><label>Filtr text: <input id="filter-q" type="text" oninput="filterTables()" placeholder="hledat..." /></label><label>Relevance: <select id="filter-relevance" onchange="filterTables()"><option value="all">vše</option><option value="true">jen true</option><option value="false">jen false</option></select></label><label><input id="filter-recent" type="checkbox" onchange="filterTables()" checked /> jen posledních 30 dní</label></div><h2>Dashboard 109 Praha 1</h2>
 <table id="table-109" class="sortable" data-asc="false" border=1 cellpadding=6>
 <tr><th onclick="sortTable('table-109',0)">Datum vytvoření 🔽</th><th onclick="sortTable('table-109',1)">Edesky ID</th><th onclick="sortTable('table-109',2)">Název zápisu</th><th onclick="sortTable('table-109',3)">Vyhledaná klíčová slova</th><th onclick="sortTable('table-109',4)">Relevantní pro cyklistiku</th><th onclick="sortTable('table-109',5)">Nalezené výrazy</th><th onclick="sortTable('table-109',6)">Příloha</th><th onclick="sortTable('table-109',7)">Text přílohy</th><th>Odkaz</th></tr>
@@ -1259845,6 +1259845,130 @@ Pro rok 2027 je zvlášť plánován rozpočet spojený se zajištěním stravy
 (obědů) dovážených do MŠ.
 
 </pre><br><button onclick="toggle('text-884-40591341')">Zpět</button></td></tr>
+<tr style="font-weight:bold" data-created-at="2026-12-07 09:59:19 +0100" data-relevance="false" data-text="stanovisko odd. dopravy: návrh na prodej p-16 
+________________________________________________________________________________________________________________________
+sídlo:
+václava balého 23/3, 153 00 praha-radotín
+e-mail:
+jana.rozumbergova@praha16.eu
+ič:
+00241598
+el. podatelna:
+elpodatelna@praha16.eu
+web:
+www.praha16.eu
+telefon:
+234 128 291
+bankovní spojení:
+19-          /0800
+fax:
+234 128 999
+datová schránka:
+ntsbt5z
+městská část praha 16
+úřad městské části
+odbor výstavby, dopravy
+a životního prostředí
+oddělení dopravy
+váš dopis zn./ze dne
+sp.zn.: p16-           /ovdžp/rj
+vyřizuje
+praha
+id 22796
+č.j.:
+p16-           /ovdžp
+bc. jana rožumbergová 23.11.2026
+vyrozumění
+úřad městské části praha 16, odbor výstavby, dopravy a životního prostředí, jako silniční správní úřad příslušný
+podle § 40 odst. 4 písm. d) zákona č. 13/1997 sb., o pozemních komunikacích, ve znění pozdějších předpisů a
+vyhlášky č.55/2000 sb.
+hl. m. prahy, kterou se vydává statut
+hl.m.prahy, ve znění pozdějších předpisů a
+zároveň jako dotčený orgán státní
+správy ve smyslu ustanovení §136 zákona č. 500/2004 sb., správní řád, v
+platném znění
+oznamuje
+podle ustanovení §25 odst. 1 a 2 zákona č. 500/2004 sb., správní řád, ve znění pozdějších předpisů, že
+luděk lenďák, bytem náměstí svobody 1, 438 01 žatec - žatec,
+osoba, jíž se prokazatelně nedaří
+doručovat, z důvodu uvedení adresy úřadu jako adresy místa pobytu.
+má uloženou písemnost oznámení o povolení prodeje silničního vozidla ve veřejné dražbě, č. j.
+           /ovdžp/rj ze dne 18. 08. 2026 na úřadu městské části
+praha 16, odboru výstavby, dopravy a
+životního prostředí, václava balého 23, 153 00 praha 5 – radotín (úřední dny: po a st 8:00 – 12:00,
+13:00 –
+18:00, pá 8:00 – 12:00)
+jan martínek
+vedoucí oddělení dopravy
+toto oznámení musí být vyvěšeno po dobu 15 dnů.
+vyvěšeno dne ........................ sejmuto dne ........................
+razítko a podpis orgánu, který potvrzuje vyvěšení a sejmutí oznámení:
+doručuje se:
+veřejnou vyhláškou, tj. vyvěšením oznámení na úřední desce úřadu městské části praha velká chuchle
+
+" data-title="stanovisko odd. dopravy: Návrh na prodej P-16" data-keywords="navrh" data-attachment="2026-152504.pdf" data-text-row-id="text-884-41464208"><td>2026-12-07 09:59:19 +0100</td><td>41464208</td><td>stanovisko odd. dopravy: Návrh na prodej P-16<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td>2026-152504.pdf</td><td><button onclick="toggle('text-884-41464208')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/41464208">odkaz</a></td></tr>
+<tr id="text-884-41464208" class="text-row" style="display:none"><td colspan="9"><pre>
+________________________________________________________________________________________________________________________
+Sídlo:
+Václava Balého 23/3, 153 00 Praha-Radotín
+E-mail:
+jana.rozumbergova@praha16.eu
+IČ:
+00241598
+El. podatelna:
+elpodatelna@praha16.eu
+Web:
+www.praha16.eu
+Telefon:
+234 128 291
+Bankovní spojení:
+19-          /0800
+Fax:
+234 128 999
+Datová schránka:
+ntsbt5z
+MĚSTSKÁ ČÁST PRAHA 16
+ÚŘAD MĚSTSKÉ ČÁSTI
+ODBOR VÝSTAVBY, DOPRAVY
+A ŽIVOTNÍHO PROSTŘEDÍ
+ODDĚLENÍ DOPRAVY
+Váš dopis zn./ze dne
+Sp.zn.: P16-           /OVDŽP/Rj
+Vyřizuje
+Praha
+ID 22796
+Č.j.:
+P16-           /OVDŽP
+Bc. Jana Rožumbergová 23.11.2026
+VYROZUMĚNÍ
+Úřad městské části Praha 16, Odbor výstavby, dopravy a životního prostředí, jako silniční správní úřad příslušný
+podle § 40 odst. 4 písm. d) zákona č. 13/1997 Sb., o pozemních komunikacích, ve znění pozdějších předpisů a
+vyhlášky č.55/2000 Sb.
+hl. m. Prahy, kterou se vydává Statut
+hl.m.Prahy, ve znění pozdějších předpisů a
+zároveň jako dotčený orgán státní
+správy ve smyslu ustanovení §136 zákona č. 500/2004 Sb., správní řád, v
+platném znění
+oznamuje
+podle ustanovení §25 odst. 1 a 2 zákona č. 500/2004 Sb., správní řád, ve znění pozdějších předpisů, že
+LUDĚK LENĎÁK, bytem náměstí Svobody 1, 438 01 Žatec - Žatec,
+osoba, jíž se prokazatelně nedaří
+doručovat, z důvodu uvedení adresy úřadu jako adresy místa pobytu.
+má uloženou písemnost Oznámení o povolení prodeje silničního vozidla ve veřejné dražbě, č. j.
+           /OVDŽP/Rj ze dne 18. 08. 2026 na Úřadu městské části
+Praha 16, Odboru výstavby, dopravy a
+životního prostředí, Václava Balého 23, 153 00 Praha 5 – Radotín (úřední dny: Po a St 8:00 – 12:00,
+13:00 –
+18:00, Pá 8:00 – 12:00)
+Jan Martínek
+vedoucí oddělení dopravy
+Toto oznámení musí být vyvěšeno po dobu 15 dnů.
+Vyvěšeno dne ........................ Sejmuto dne ........................
+Razítko a podpis orgánu, který potvrzuje vyvěšení a sejmutí oznámení:
+Doručuje se:
+Veřejnou vyhláškou, tj. vyvěšením oznámení na úřední desce Úřadu městské části Praha Velká Chuchle
+
+</pre><br><button onclick="toggle('text-884-41464208')">Zpět</button></td></tr>
 </table>
 <h2>Dashboard 885 MČ Praha - Zbraslav</h2>
 <table id="table-885" class="sortable" data-asc="false" border=1 cellpadding=6>
@@ -1460008,380 +1460132,6 @@ je! KB noo W a kM NÍ M [99/27 OBJEKT /ČÁST; SITUACE DIO Darum: 24.09.2026 1 1
 
 </pre><br><button onclick="toggle('text-893-36570125')">Zpět</button></td></tr>
 </table>
-<h2>Dashboard 894 MČ Praha - Královice</h2>
-<table id="table-894" class="sortable" data-asc="false" border=1 cellpadding=6>
-<tr><th onclick="sortTable('table-894',0)">Datum vytvoření 🔽</th><th onclick="sortTable('table-894',1)">Edesky ID</th><th onclick="sortTable('table-894',2)">Název zápisu</th><th onclick="sortTable('table-894',3)">Vyhledaná klíčová slova</th><th onclick="sortTable('table-894',4)">Relevantní pro cyklistiku</th><th onclick="sortTable('table-894',5)">Nalezené výrazy</th><th onclick="sortTable('table-894',6)">Příloha</th><th onclick="sortTable('table-894',7)">Text přílohy</th><th>Odkaz</th></tr>
-<tr style="font-weight:bold" data-created-at="2026-04-21 08:00:10 +0200" data-relevance="false" data-text="oop úprava provozu nad hradem, u šancí, pechanců 
-eleklronický podpis _ 20,3,2026
-certifikát autora  podpisu 
-:
-jméno: bc. jiří hás
-vydal: poslsjsuum qufficd ca4
-plamost do:  15.5.2026
-lillilil lillllillllilillllil lilllll||il|llilll|il 
-lililll
-mc22xoocfhjc
-nrěsrsrá čásr praha 22
-úřad haěsrsrp čásu
-odbor dopravy
-nové náměstí 1250
-104 00 pruhaii4
-ťli,utt llť,
-|)t,aha - krúltlvice
-ť&amp;#39;íslrl tlrrpor.
-11,:l&amp;quot;a&amp;quot;//,j .f.l,
-,l,/
-( .l.:
-/
-&amp;#39;iilrritr:
-č. jednací:
-č. spisu:
-vaše zn.:
-vyřizuje:
-telefon:
-e-mail:
-p22i78l/2026 od 04
-mc22 l15l2026 od 04
-l. janigová
-+           838
-lucie j anigo v a@pt aba22. cz
-praha - uhříněves
-20.bíezen2026
-opatření obecné povahy
-stanovení místní úpravy provozu na mí§tní komunikaci
-odbor dopravy úřadu městské části praha 22 (dáiejen odbor dopravy), jako příslušný
-správní uřad podle § 124 odst. 6 a § 77 odst. 1 písm. c) zákona č.36112000 sb., o provozu na
-pozemních komunikacích a o změnách některých zákonů, ve znění pozdějších předpisů, (dále
-jen zákon o silničním provozu) a podle vyhlášky č. 55/2000  sb. hl. m. prahy, kterou se vydává
-statut hl. m. prahy, ve znění pozdějších předpisů, na záůlll
-i!k
-::o9p|, 
-a
-ě-. l]ý.r9 
-e
-l:!. ]i  i} !é ž
-&amp;quot; 
-t.|,itl! 
-i
-i 
-ívíi;ii2 
-§
-! 
-iórai!ii;
-t.!i!;ša.ié 
-9
-qtll 
-o
-íl 
-l 
-l 
-ž
--olll 
-d
-fť,j-é
-; :iii: 
-!i-rl
-|__r.,j 
-r; l
-ti::.:: ]i i
-!:ii:i,  ň - l
-iit!i,i4]
-z&amp;#39;^+ j
-,ň
-,^s
-lci
-.:
-llj
-§p
-a
-nó
--tl &amp;amp;gt;
-18i5b 
-ř
-€
-la\
-.l&amp;#39;q 
-\
-,b
-fa
-+
-\.r\
-ýj,
-.a.
-\ft
-§
-tl .
-id!;;_l
-!q
-1:
-il
-i.&amp;quot;
-(\
-\r9,
-
-" data-title="OOP úprava provozu Nad Hradem, U Šancí, Pechanců" data-keywords="oop" data-attachment="OOP úprava provozu Nad Hradem, U Šancí, Pechanců" data-text-row-id="text-894-24044291"><td>2026-04-21 08:00:10 +0200</td><td>24044291</td><td>OOP úprava provozu Nad Hradem, U Šancí, Pechanců<span class='recent-badge'>Nedávno</span></td><td>oop</td><td>false</td><td></td><td>OOP úprava provozu Nad Hradem, U Šancí, Pechanců</td><td><button onclick="toggle('text-894-24044291')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/24044291">odkaz</a></td></tr>
-<tr id="text-894-24044291" class="text-row" style="display:none"><td colspan="9"><pre>
-Eleklronický podpis _ 20,3,2026
-Certifikát autora  podpisu 
-:
-Jméno: Bc. Jiří Hás
-vydal: Poslsjsuum Qufficd CA4
-Plamost do:  15.5.2026
-lillilil lillllillllilillllil lilllll||il|llilll|il 
-lIlilll
-MC22XOOCFHJC
-nrĚsrsrÁ čÁsr pRAHA 22
-úŘAD HaĚsrsrp čÁsu
-odbor dopravy
-Nové náměstí 1250
-104 00 PruhaII4
-ťli,utt llť,
-|)t,aha - Krúltlvice
-ť&amp;#39;íslrl tlrrpor.
-11,:l&amp;quot;a&amp;quot;//,J .f.l,
-,l,/
-( .l.:
-/
-&amp;#39;iilrrItr:
-č. jednací:
-č. spisu:
-Vaše zn.:
-vyřizuje:
-telefon:
-e-mail:
-P22I78L/2026 oD 04
-MC22 L15l2026 oD 04
-L. Janigová
-+           838
-lucie j anigo v a@pt aba22. cz
-praha - uhříněves
-20.bíezen2026
-Opatření obecné povahy
-stanovení místní úpravy provozu na mí§tní komunikaci
-Odbor dopravy Úřadu městské části Praha 22 (dáIejen odbor dopravy), jako příslušný
-správní uřad podle § 124 odst. 6 a § 77 odst. 1 písm. c) zákona č.36112000 Sb., o provozu na
-pozemních komunikacích a o změnách některých zákonů, ve znění pozdějších předpisů, (dále
-jen zákon o silničním provozu) a podle vyhlášky č. 55/2000  Sb. hl. m. Prahy, kterou se vydává
-Statut hl. m. Prahy, ve znění pozdějších předpisů, na záůlll
-i!k
-::o9P|, 
-a
-Ě-. l]ý.r9 
-E
-l:!. ]i  i} !É ž
-&amp;quot; 
-t.|,itl! 
-i
-i 
-ívíi;ii2 
-§
-! 
-iórai!ii;
-t.!i!;ša.iÉ 
-9
-Qtll 
-o
-íl 
-l 
-l 
-ž
--olll 
-d
-FŤ,j-É
-; :iii: 
-!i-rl
-|__r.,J 
-r; l
-ti::.:: ]i i
-!:ii:i,  ň - l
-iit!i,i4]
-z&amp;#39;^+ j
-,ň
-,^s
-lci
-.:
-lLJ
-§p
-a
-Nó
--tl &amp;amp;gt;
-18i5b 
-ř
-€
-la\
-.l&amp;#39;Q 
-\
-,b
-FA
-+
-\.r\
-ýJ,
-.a.
-\ft
-§
-tl .
-id!;;_l
-!q
-1:
-il
-i.&amp;quot;
-(\
-\r9,
-
-</pre><br><button onclick="toggle('text-894-24044291')">Zpět</button></td></tr>
-<tr style="font-weight:bold" data-created-at="2026-06-11 20:51:54 +0200" data-relevance="false" data-text="oop přechodná úprava provozu uhříněves-kolovraty-královice 
-elckúonický podpis - 18,8,2025
-cenifikát autora podpisu:
-jméno: ing, alen3 schniloví
-vydal: poísisnum qualificd ca4
-platnost do: 30.3.2026
-l ililu|tililuiluu{unuuiluililull!ilil
-uěsrsrá čásr praha 22
-úřad uěsrsrp čásrt
-odbor dopravy
-nové náměsti í250
-104 00 praha 114
-ě. iednací:
-č. spisu:
-vaše zn.:
-vyřizuje:
-telefon:
-e-mail:
-p222í454l2025 od 05
-mc221,16112025 od 05
-ing. sehnalová
-+ízo zl t o7 t 837, +420 606 819 588
-alena. s ehnal ov a@pr aha22, cz
-praha - uhříněves
-18. srpna 2025
-opatření obecné povahy
-stanovení přechodné úpravy provozu
-odbor dopravy úřadu městské části praha 22 (ďále jerl,,,op&amp;#39;): j*9 příslušn} silniění správní uřad (dale
-jen,,ssú..) pro to*rroitu&amp;quot;. u. ttt. &amp;quot; *.. říj;; di;i:r*.priryone účélové komunikace naío,emi
-správního obvodu práa-21páat&amp;quot; § 9a oíst. č a § 7ž oait 1_ oism, c; zákona č, 361/2000 sb,,
-o provozu na pozernnrch komunikacich u o áloaiu,octt&amp;quot;,y&amp;quot;n zakónů, ve zrění pozdějších předpisů,
-(dále jen ,,zákono siňním provozu&amp;quot;), v *ňudu s obecně závaanou vyhláškou č, 55/2000 sb, hl, m,
-prahy, kterou .&amp;quot; ,rva6*e_ šiutot hl. m. prahy 
-&amp;quot; prá&amp;quot;,*9 působnosti, ve zrění pozdějších předpisů, na
-záiďadéposouzení žá;.;-;;;&amp;quot;or4_aýsln:ňro izi&amp;quot;ú komunikace - stanovení přechodné úpravy
-provozu na pozemní to**i.u&amp;quot;i r uhfiněij;-ňiióe a přátelství, vše k, ú, uhříněves a k, ú,
-královice, zallče|emvybudování nr*i&amp;quot;l*i pr&amp;quot;r&amp;quot;a,y komrrnikace kuhříněvsi, při stavbě d0-511,
-podané dne 11. 08. 202;sp,o1ee&amp;quot;*,i bunovňé{;,,, u mi&amp;quot;h&amp;quot;lského lesa í58112,140 00 praha4,
-ič: 452,t4 g24,v zastoupení společností pr6znak ptaha, s, r, o,, pikovická 244tt,7,147 00 praha 4,
-lč: 2,7i 66392 (dále jen ,,žadate:&amp;quot;), p&amp;quot; 
-&amp;quot;pr.jr&amp;quot;-zj_souhra;neho stanoviska orgánu policie cr,
-krajského ředitelsm páii.i&amp;quot; nr. m.&amp;#39;piahy;-ď(ň ,*!l ^{wluvni 
-policie, oddělení dopravního
-i&amp;quot;zjiyr.*i, č j . krpa_&amp;#39; ló  elz_z t č1 _202 5 _0000d ž ze dne 29 . 07 . 2025,
-vydává opatření obecné povahy
-podle ustanovení § 171 a § 173 zátkona_č. 50012004 sb., správní řád, ve mění pozdějších předpisů (dale
-jen ,,správní ťáď,), ana iitjaďc § 77 zákonao silniěním provozu_v sáuladu s výhláškou é,29412015 sb,,
-kterou se provádějí pravidla provozu rru po&amp;quot;&amp;quot;*i&amp;quot;t, komrrnikacích, ve zrění pozdějších předpisů,
-stanovuje přechodnou úpravu provozu na 
-_
-místní komunikaci u. i*ďúuhříněvsi-, tr. rr. únriněves a k. ú. královice
-místníkomuniťacii.třídypřátelstvík.ú.kolowaty
-a na místní xomunixal il triay twiro6, k, ú, kolovraty a k, ú, královice
-bankovni spojení: česká spořitelna, a,s,
-nové náměstí 1250, 104 00 praha 1 14
-lčo: ooz4osts
-d7č czo024o9l5
-1gl9f9n; +420 2&amp;#39;71 07i 812
-e-mail: podatelna@praha2z,cz
-id ds:42ebvne
-hítp 
-: l l wwýl -pí 
-^ha22. 
-cz
-_1_
-
-spočívající v úplném uzavíeni komunikace.§lj061 dopravním omezení a dočasném umístění
-dopravního značent na.rlýše uvedených to.*it*i&amp;quot;r,, ai&amp;quot; piirj*élro dopravnclj&amp;quot;rř.ieho opaření
-:ylir#,,,dio&amp;quot;), 
-které je nedílnou součástí tohoto .fi;&amp;quot;;i;;;iz. 
-uuia&amp;quot;rri,&amp;quot;h podmáek pro jejich
-a) osazení doprarrrúho mačení a zařizenibude provedeno v souladu s vy.jádřením policie čr,
-krajského ředitelství policie hl. m. prahy, oďto. .tozuý ao|..-ijporicie pod čj. krpa_2 í9642_
-2/čj -2025-0000džró d.,&amp;quot; 29. 07 . roe:,&amp;#39;
-b) dopravní mačky m-usí být v zát
-" data-title="OOP přechodná úprava provozu Uhříněves-Kolovraty-Královice" data-keywords="oop" data-attachment="OOP přechodná úprava provozu Uhříněves-Kolovraty-Královice" data-text-row-id="text-894-27207842"><td>2026-06-11 20:51:54 +0200</td><td>27207842</td><td>OOP přechodná úprava provozu Uhříněves-Kolovraty-Královice<span class='recent-badge'>Nedávno</span></td><td>oop</td><td>false</td><td></td><td>OOP přechodná úprava provozu Uhříněves-Kolovraty-Královice</td><td><button onclick="toggle('text-894-27207842')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/27207842">odkaz</a></td></tr>
-<tr id="text-894-27207842" class="text-row" style="display:none"><td colspan="9"><pre>
-ELckúonický podpis - 18,8,2025
-cenifikát autora podpisu:
-Jméno: Ing, Alen3 Schniloví
-vydaL: Poísisnum Qualificd cA4
-Platnost do: 30.3.2026
-l ililu|tililuiluu{uNuuiluililull!ilil
-uĚsrsrÁ čÁsr pRAHA 22
-úŘAD uĚsrsrp čÁsrt
-odbor dopravy
-Nové náměsti í250
-104 00 Praha 114
-ě. iednací:
-č. spisu:
-Vaše zn.:
-vyřizuje:
-telefon:
-e-mail:
-P222í454l2025 oD 05
-MC221,16112025 oD 05
-Ing. Sehnalová
-+ízo zl t o7 t 837, +420 606 819 588
-alena. s ehnal ov a@pr aha22, cz
-praha - uhříněves
-18. srpna 2025
-Opatření obecné povahy
-Stanovení přechodné úpravy provozu
-odbor dopravy Úřadu městské části praha 22 (ďále jerl,,,oP&amp;#39;): j*9 příslušn} silniění správní uřad (dale
-jen,,SSú..) pro to*rroitu&amp;quot;. u. ttt. &amp;quot; *.. říj;; di;i:r*.priryone účélové komunikace naío,emi
-správního obvodu prÁa-21páat&amp;quot; § 9a oíst. č a § 7ž oait 1_ oism, c; zákona č, 361/2000 Sb,,
-o provozu na pozernnrch komunikacich u o Áloaiu,octt&amp;quot;,y&amp;quot;n zakónů, ve zrění pozdějších předpisů,
-(dále jen ,,zákono siŇním provozu&amp;quot;), v *Ňudu s obecně závaanou vyhláškou č, 55/2000 Sb, hl, m,
-prahy, kterou .&amp;quot; ,rva6*e_ Šiutot hl. m. prahy 
-&amp;quot; prá&amp;quot;,*9 působnosti, ve zrění pozdějších předpisů, na
-záIďadéposouzení žá;.;-;;;&amp;quot;or4_aýsln:ňro izi&amp;quot;ú komunikace - stanovení přechodné úpravy
-provozu na pozemní to**i.u&amp;quot;i r uhfiněiJ;-Ňiióe a Přátelství, vše k, ú, Uhříněves a k, ú,
-Královice, zallče|emvybudování nr*i&amp;quot;l*i pr&amp;quot;r&amp;quot;a,y komrrnikace KUhříněvsi, při stavbě D0-511,
-podané dne 11. 08. 202;sp,o1ee&amp;quot;*,i Bunovňé{;,,, U Mi&amp;quot;h&amp;quot;lského lesa í58112,140 00 praha4,
-Ič: 452,t4 g24,v zastoupení společností pR6ZNAK ptaha, s, r, o,, pikovická 244tt,7,147 00 praha 4,
-lč: 2,7I 66392 (dále jen ,,žadate:&amp;quot;), p&amp;quot; 
-&amp;quot;pr.Jr&amp;quot;-zJ_souhra;neho stanoviska orgánu policie CR,
-Krajského ředitelsM páii.i&amp;quot; nr. m.&amp;#39;piahy;-ď(Ň ,*!l ^{wluvni 
-policie, oddělení dopravního
-i&amp;quot;zJiyr.*i, č j . KRPA_&amp;#39; ló  elz_z t č1 _202 5 _0000D ž ze dne 29 . 07 . 2025,
-vydává opatření obecné povahy
-podle ustanovení § 171 a § 173 zátkona_č. 50012004 Sb., správní řád, ve mění pozdějŠÍch předpisŮ (dale
-jen ,,správní Ťáď,), ana iitJaďc § 77 zákonao silniěním provozu_v sáuladu s výhláškou é,29412015 sb,,
-kterou se provádějí pravidla provozu rru po&amp;quot;&amp;quot;*i&amp;quot;t, komrrnikacích, ve zrění pozdějších předpisů,
-stanovuje přechodnou úpravu provozu na 
-_
-místní komunikaci u. i*ďúuhříněvsi-, tr. rr. únriněves a k. ú. Královice
-místníkomuniťaciI.třídyPřátelstvík.ú.Kolowaty
-a na místní xomunixal IL triay tWiro6, k, ú, Kolovraty a k, ú, Královice
-Bankovni spojení: Česká spořitelna, a,s,
-Nové náměstí 1250, 104 00 Praha 1 14
-lčo: ooz4osts
-D7Č Czo024o9L5
-1gl9f9n; +420 2&amp;#39;71 07I 812
-e-mail: podatelna@praha2z,cz
-ID DS:42ebvne
-hítp 
-: l l wwýl -pí 
-^ha22. 
-cz
-_1_
-
-sPoČÍvající v ÚPlném uzavÍeni komunikace.§lJ061 dopravním omezení a dočasném umístění
-doPravního znaČent na.rlýŠe uvedených to.*it*i&amp;quot;r,, ai&amp;quot; piirJ*élro dopravnclJ&amp;quot;rř.ieho opaření
-:Ylir#,,,DIO&amp;quot;), 
-které je nedílnou součástí tohoto .fi;&amp;quot;;i;;;iZ. 
-uuia&amp;quot;rri,&amp;quot;h podmáek pro jejich
-a) osazení doprarrrúho maČení a zařizenibude provedeno v souladu s vy.jádřením Policie čR,
-Krajského ředitelství policie hl. m. Prahy, oďto. .tozuý ao|..-iJporicie pod čj. KRPA_2 í9642_
-2/čJ -2025-0000Džró d.,&amp;quot; 29. 07 . rOE:,&amp;#39;
-b) DoPravní maČkY m-usí být v zát
-</pre><br><button onclick="toggle('text-894-27207842')">Zpět</button></td></tr>
-</table>
 <h2>Dashboard 895 MČ Praha - Nedvězí</h2>
 <table id="table-895" class="sortable" data-asc="false" border=1 cellpadding=6>
 <tr><th onclick="sortTable('table-895',0)">Datum vytvoření 🔽</th><th onclick="sortTable('table-895',1)">Edesky ID</th><th onclick="sortTable('table-895',2)">Název zápisu</th><th onclick="sortTable('table-895',3)">Vyhledaná klíčová slova</th><th onclick="sortTable('table-895',4)">Relevantní pro cyklistiku</th><th onclick="sortTable('table-895',5)">Nalezené výrazy</th><th onclick="sortTable('table-895',6)">Příloha</th><th onclick="sortTable('table-895',7)">Text přílohy</th><th>Odkaz</th></tr>
@@ -1656275,466 +1656025,6 @@ Datum: 2026.11.19
 15:02:42 +01&amp;#39;00&amp;#39;
 
 </pre><br><button onclick="toggle('text-1043-40218187')">Zpět</button></td></tr>
-<tr style="font-weight:bold" data-created-at="2026-11-24 00:18:39 +0100" data-relevance="false" data-text="ud/85/2026 veřejná vyhláška měú brandýs n/ labem-st. boleslav - oznámení o návrhu opatření obecné povahy a výzva k uplatnění připomínek - místní úprava provozu na pozem. komunikacích 
-a
-b2
-a
-a
-a
-a
-a
-c1
-c1
-c1
-c1
-c1
-c1
-c1
-c1
-c1
-c1
-c1
-b2
-b2
-b2
-b2
-b2
-b2
-b
-a
-a
-a
-a
-a
-a
-a
-a
-a
-a
-a
-a
-a
-a
-a
-a
-a
-a
-a
-a
-a
-b1
-b1
-b1
-b1
-b1
-c1
-c1
-c1
-c1
-c1
-c1
-c2
-c2
-c2
-c2
-ts
-iz5b
-p ip12
-iz5a
-iz5a
-iz5b
-p2
-p2
-úsek a
-úsek b
-úsek c
-úsek e
-úsek f
-úsek j
-ip10a
-3
-3
-3
-3
-4
-4
-4
-4
-4
-3
-3
-3
-3
-3
-4
-4
-4
-3
-1
-1
-1
-4
-3
-3
-4
-4
-3
-3
-4
-4
-4
-4
-1
-1
-1
-1
-4
-4
-4
-4
-4
-2
-2
-2
-1
-3
-3
-3
-3
-4
-4
-4
-3
-3
-3
-3
-3
-3
-4
-úsek
-3
-p4
-p4
-0,0
-0,0
-0,0
-0
-,
-1
-0,0
-0
-,
-1
-0,0
-0
-,
-1
-jiné poznámky
-- ...
-akce
-místo
-projektant
-investor
-příloha
-číslo paré
-kontroloval
-vypracoval
-stupeň pd
-číslo zakázky
-datum
-měřítko
-rozměr papíru
-ing. petr fojt
-ing. jakub kareš
-dsp
-18064
-12.11.2026
-etapa 6 - areál 93 rd a 2 bd v k.ú. jenštejn
-jenštejn, praha - východ, k.ú. 658499
-název
-m 1:
-line architektura s.r.o.
-d.3.5.5.
-250
-1260x297 mm
-situační výkres - úsek j-f-e
-legenda čar a symbolů
-nové hrany
-stávající hrany
-dlažba min 60 mm
-vozovka asfaltová
-dlažba min 80 mm
-ohumusování a zatravnění
-legenda ploch
-vo stávající
-vpusť stávající
-vzrostlá zeleň
-hydrant / šoupě
-sdz stávající
-katastrální mapa
-5590
-poznámky:
-obruby
-- lože obrub bude provedeno z betonu c20/25 xf3
-- čela obrubníků v obloucích budou zkosena
-dlažba
-- spáry dlažeb budou provedeny do maximální šířky 3 mm
-dlažba min 80 mm (jiný odstín)
-uliční vpust
-vo - návrh
-1
-betonový obrubník 150/250 mm
-do betonového lože c20/25 xf3
-2
-betonový obrubník 150/150 mm
-do betonového lože c20/25 xf3
-3
-betonový obrubník 100/250 mm
-do betonového lože c20/25 xf3
-4
-betonový obrubník 80/250 mm
-do betonového lože c20/25 xf3
-betonový obrubník zastávkový
-do betonového lože c20/25 xf3
-6
-legenda prvků
-drenáž / trativod
-hmatová dlažba
-umělá vodicí linie - drážkovaná
-rampovitá část
-hladká dlažba - kontrastní
-
-" data-title="UD/85/2026 Veřejná vyhláška MěÚ Brandýs n/ Labem-St. Boleslav - oznámení o návrhu opatření obecné povahy a výzva k uplatnění připomínek - místní úprava provozu na pozem. komunikacích" data-keywords="navrh" data-attachment="DIO" data-text-row-id="text-1043-40222461"><td>2026-11-24 00:18:39 +0100</td><td>40222461</td><td>UD/85/2026 Veřejná vyhláška MěÚ Brandýs n/ Labem-St. Boleslav - oznámení o návrhu opatření obecné povahy a výzva k uplatnění připomínek - místní úprava provozu na pozem. komunikacích<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td>DIO</td><td><button onclick="toggle('text-1043-40222461')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/40222461">odkaz</a></td></tr>
-<tr id="text-1043-40222461" class="text-row" style="display:none"><td colspan="9"><pre>
-A
-B2
-A
-A
-A
-A
-A
-C1
-C1
-C1
-C1
-C1
-C1
-C1
-C1
-C1
-C1
-C1
-B2
-B2
-B2
-B2
-B2
-B2
-B
-A
-A
-A
-A
-A
-A
-A
-A
-A
-A
-A
-A
-A
-A
-A
-A
-A
-A
-A
-A
-A
-B1
-B1
-B1
-B1
-B1
-C1
-C1
-C1
-C1
-C1
-C1
-C2
-C2
-C2
-C2
-TS
-IZ5b
-P IP12
-IZ5a
-IZ5a
-IZ5b
-P2
-P2
-ÚSEK A
-ÚSEK B
-ÚSEK C
-ÚSEK E
-ÚSEK F
-ÚSEK J
-IP10a
-3
-3
-3
-3
-4
-4
-4
-4
-4
-3
-3
-3
-3
-3
-4
-4
-4
-3
-1
-1
-1
-4
-3
-3
-4
-4
-3
-3
-4
-4
-4
-4
-1
-1
-1
-1
-4
-4
-4
-4
-4
-2
-2
-2
-1
-3
-3
-3
-3
-4
-4
-4
-3
-3
-3
-3
-3
-3
-4
-ÚSEK
-3
-P4
-P4
-0,0
-0,0
-0,0
-0
-,
-1
-0,0
-0
-,
-1
-0,0
-0
-,
-1
-Jiné poznámky
-- ...
-AKCE
-MÍSTO
-PROJEKTANT
-INVESTOR
-PŘÍLOHA
-ČÍSLO PARÉ
-KONTROLOVAL
-VYPRACOVAL
-STUPEŇ PD
-ČÍSLO ZAKÁZKY
-DATUM
-MĚŘÍTKO
-ROZMĚR PAPÍRU
-Ing. Petr Fojt
-Ing. Jakub Kareš
-DSP
-18064
-12.11.2026
-ETAPA 6 - areál 93 RD a 2 BD v k.ú. Jenštejn
-Jenštejn, Praha - východ, k.ú. 658499
-NÁZEV
-M 1:
-LINE architektura s.r.o.
-D.3.5.5.
-250
-1260x297 mm
-Situační výkres - ÚSEK J-F-E
-LEGENDA ČAR A SYMBOLŮ
-NOVÉ HRANY
-STÁVAJÍCÍ HRANY
-DLAŽBA MIN 60 mm
-VOZOVKA ASFALTOVÁ
-DLAŽBA MIN 80 mm
-OHUMUSOVÁNÍ A ZATRAVNĚNÍ
-LEGENDA PLOCH
-VO STÁVAJÍCÍ
-VPUSŤ STÁVAJÍCÍ
-VZROSTLÁ ZELEŇ
-HYDRANT / ŠOUPĚ
-SDZ STÁVAJÍCÍ
-KATASTRÁLNÍ MAPA
-5590
-POZNÁMKY:
-Obruby
-- lože obrub bude provedeno z betonu C20/25 XF3
-- čela obrubníků v obloucích budou zkosena
-Dlažba
-- spáry dlažeb budou provedeny do maximální šířky 3 mm
-DLAŽBA MIN 80 mm (JINÝ ODSTÍN)
-ULIČNÍ VPUST
-VO - NÁVRH
-1
-BETONOVÝ OBRUBNÍK 150/250 mm
-DO BETONOVÉHO LOŽE C20/25 XF3
-2
-BETONOVÝ OBRUBNÍK 150/150 mm
-DO BETONOVÉHO LOŽE C20/25 XF3
-3
-BETONOVÝ OBRUBNÍK 100/250 mm
-DO BETONOVÉHO LOŽE C20/25 XF3
-4
-BETONOVÝ OBRUBNÍK 80/250 mm
-DO BETONOVÉHO LOŽE C20/25 XF3
-BETONOVÝ OBRUBNÍK ZASTÁVKOVÝ
-DO BETONOVÉHO LOŽE C20/25 XF3
-6
-LEGENDA PRVKŮ
-DRENÁŽ / TRATIVOD
-HMATOVÁ DLAŽBA
-UMĚLÁ VODICÍ LINIE - DRÁŽKOVANÁ
-RAMPOVITÁ ČÁST
-HLADKÁ DLAŽBA - KONTRASTNÍ
-
-</pre><br><button onclick="toggle('text-1043-40222461')">Zpět</button></td></tr>
 <tr style="font-weight:bold" data-created-at="2026-11-24 11:54:28 +0100" data-relevance="false" data-text="návrh - střednědobého výhledu rozpočtu zš a mš dřísy na rok 2028 a 2029 24.11.2026 – 31.1.2027 
 návrh
  střednědobý výhled rozpočtu
@@ -1656839,306 +1656129,6 @@ Vypracoval:  Ing. Olga Šestáková
 Schválil: ……………………….
 
 </pre><br><button onclick="toggle('text-1043-40268956')">Zpět</button></td></tr>
-<tr style="font-weight:bold" data-created-at="2026-11-24 11:54:28 +0100" data-relevance="false" data-text="návrh rozpočtu svazku měst a obcí vkm na rok 2027, návrh střednědobého výhledu rozpočtu svazku měst a obcí vkm na rok 2027 - 2029 18.11.2026 – 31.1.2027 
-svazek měst a obcí vkm, kojetická 1028, 277 11 neratovice, ič 71193766, www.svazekvkm.cz 
-návrh střednědobého výhledu rozpočtu svazku měst a obcí vkm na roky 2027 - 2029 
-(v tis. kč) 
- 
-rok 
- 
- 
- 
- 
- 
- 
- 
- 
- 
-2027  
- 
- 
-2028  
- 
- 
-2029 
- 
-příjmy 
- 
-paragraf 
-položka 
- 
- 
- 
- 
- 
- 
- 
- 
- 
-4121                 neinvestiční přijaté transfery od obcí 
-118 
- 
- 
- 
-118 
- 
- 
- 
-118 
- 
- 
- 
- 
- 
- 
-příjmy celkem  
- 
- 
- 
-118 
- 
- 
- 
-118 
- 
- 
- 
-118 
- 
- 
-výdaje 
-paragraf 
-položka 
- 
- 
-236 
- 
-5xxx 
- 
-správa ve vodním hospodářství 
- 
-113 
- 
- 
- 
-113 
- 
- 
- 
-113 
- 
-6310  
-5xxx 
- 
-služby peněžních ústavů 
- 
-     
-    5 
- 
- 
- 
-     5 
- 
- 
- 
-    5 
- 
- 
- 
- 
- 
-výdaje celkem  
- 
- 
- 
-118 
- 
- 
- 
-118 
- 
- 
- 
-118 
- 
- 
-financování 
- 
- 
- 
-8115  
- 
- 
- 
- 
- 
- 
-    0 
-  
- 
-    0 
- 
- 
- 
-    0 
- 
- 
- 
-mgr. martin kupka, v.r. 
-předseda předsednictva 
-svazek měst a obcí vkm 
-
-" data-title="Návrh rozpočtu Svazku měst a obcí VKM na rok 2027, Návrh střednědobého výhledu rozpočtu Svazku měst a obcí VKM na rok 2027 - 2029 18.11.2026 – 31.1.2027" data-keywords="navrh" data-attachment="VKM_výhled 2027-2029_návrh ke zveřejnění.pdf (PDF 173.29 kB)" data-text-row-id="text-1043-40268955"><td>2026-11-24 11:54:28 +0100</td><td>40268955</td><td>Návrh rozpočtu Svazku měst a obcí VKM na rok 2027, Návrh střednědobého výhledu rozpočtu Svazku měst a obcí VKM na rok 2027 - 2029 18.11.2026 – 31.1.2027<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td>VKM_výhled 2027-2029_návrh ke zveřejnění.pdf (PDF 173.29 kB)</td><td><button onclick="toggle('text-1043-40268955')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/40268955">odkaz</a></td></tr>
-<tr id="text-1043-40268955" class="text-row" style="display:none"><td colspan="9"><pre>
-Svazek měst a obcí VKM, Kojetická 1028, 277 11 Neratovice, IČ 71193766, www.svazekvkm.cz 
-Návrh střednědobého výhledu rozpočtu Svazku měst a obcí VKM na roky 2027 - 2029 
-(v tis. Kč) 
- 
-Rok 
- 
- 
- 
- 
- 
- 
- 
- 
- 
-2027  
- 
- 
-2028  
- 
- 
-2029 
- 
-Příjmy 
- 
-Paragraf 
-Položka 
- 
- 
- 
- 
- 
- 
- 
- 
- 
-4121                 Neinvestiční přijaté transfery od obcí 
-118 
- 
- 
- 
-118 
- 
- 
- 
-118 
- 
- 
- 
- 
- 
- 
-Příjmy celkem  
- 
- 
- 
-118 
- 
- 
- 
-118 
- 
- 
- 
-118 
- 
- 
-Výdaje 
-Paragraf 
-Položka 
- 
- 
-236 
- 
-5xxx 
- 
-Správa ve vodním hospodářství 
- 
-113 
- 
- 
- 
-113 
- 
- 
- 
-113 
- 
-6310  
-5xxx 
- 
-Služby peněžních ústavů 
- 
-     
-    5 
- 
- 
- 
-     5 
- 
- 
- 
-    5 
- 
- 
- 
- 
- 
-Výdaje celkem  
- 
- 
- 
-118 
- 
- 
- 
-118 
- 
- 
- 
-118 
- 
- 
-Financování 
- 
- 
- 
-8115  
- 
- 
- 
- 
- 
- 
-    0 
-  
- 
-    0 
- 
- 
- 
-    0 
- 
- 
- 
-Mgr. Martin Kupka, v.r. 
-předseda předsednictva 
-Svazek měst a obcí VKM 
-
-</pre><br><button onclick="toggle('text-1043-40268955')">Zpět</button></td></tr>
 <tr style="font-weight:bold" data-created-at="2026-11-24 21:04:12 +0100" data-relevance="false" data-text="návrh rozpočtu obce křížkový újezdec pro rok 2027 
 obec křížkový újezdec, ičo 00240397
 keo4 1.15.0 ur020
@@ -1743983,6 +1742973,544 @@ desce obce nejméně 15 dnů přede dnem jeho projednání v zastupitelstvu obce
 na zasedání Zastupitelstva obce Radějovice.
 
 </pre><br><button onclick="toggle('text-1043-41346038')">Zpět</button></td></tr>
+<tr style="font-weight:bold" data-created-at="2026-12-07 17:05:35 +0100" data-relevance="false" data-text="návrh rozpočtu na rok 2027 
+lošbates, dobrovolný svazek obcí - návrh rozpočtu na rok 2027
+§
+položka
+příjmy
+schválený rozpočet 2026
+upravený rozpočet 2026
+skutečnost k 31.10.2026
+návrh rozpočtu 2027
+41** neinvestiční přijaté transfery
+16 409 080,00 
+                           
+17 674 800,00 
+                        
+11 819 408,00 
+                         
+29 170 000,00 
+                            
+4121 členské příspěvky
+550 000,00 
+                                  
+557 400,00 
+                               
+557 400,00 
+                                
+570 000,00 
+                                    
+4121 příspěvek na nepedagogy a provozní výdaje
+15 859 080,00 
+                             
+17 051 680,00 
+                          
+11 200 000,00 
+                           
+16 600 000,00 
+                              
+42** přijaté investiční transfery
+21 689 789,09 
+                           
+31 689 789,09 
+                        
+28 240 788,72 
+                         
+-
+ 
+                                               
+3113
+základní škola
+150 000,00 
+                                
+331 156,99 
+                             
+172 625,98 
+                              
+-
+ 
+                                               
+6310
+2141 příjmy z úroků
+15 000,00 
+                                  
+15 000,00 
+                               
+11 912,10 
+                                
+15 000,00 
+                                   
+8123 přijaté dlouhodobé úvěry 
+25 193 475,04 
+                           
+25 193 475,04 
+                        
+-
+ 
+                                           
+22 714 306,77 
+                            
+celkem příjmy
+63 457 344,13 
+                           
+74 904 221,12 
+                        
+40 244 734,80 
+                         
+51 899 306,77 
+                            
+financování schodku z přebytků let minulých
+kb i. 115-          /0100
+1 434 882,94
+                                 
+kb ii. 123-          /0100
+45 596,00
+                                       
+kb termínovaný 123-          /0100
+540 858,72
+                                    
+čnb 94-12311201/0710
+8 526 069,61
+                                 
+transparentní účet 131-          /0100
+4 634,23
+                                         
+stav na běžných účtech k 31.10.2025
+10 552 041,50
+                            
+§
+položka
+výdaje
+schválený rozpočet 2026
+upravený rozpočet 2026
+skutečnost k 31.10.2026
+návrh rozpočtu 2027
+3113
+5*** základní školství - náklady
+20 244 780,00
+                                
+23 231 799,20
+                             
+16 232 156,97
+                              
+23 311 000,00
+                                 
+3113
+6*** budovy, haly a stavby - investice
+-
+                                                  
+4 000 000,00
+                               
+2 208 738,87
+                                
+1 000 000,00
+                                   
+3612
+5*** bytové hospodářství - náklady
+50 000,00
+                                       
+50 000,00
+                                    
+-
+                                                
+200 000,00
+                                      
+3612
+6*** bytové hospodářství - investice
+40 000 000,00
+                                
+40 000 000,00
+                             
+9 861 232,17
+                                
+19 100 000,00
+                                 
+6310
+5*** obecné příjmy a výdaje z finančních operací
+3 210 000,00
+                                  
+3 210 000,00
+                               
+2 366 546,33
+                                
+3 055 000,00
+                                   
+8124 uhrazené splátky dlouhodobých úvěrů
+3 828 000,00
+                                  
+3 828 000,00
+                               
+3 190 000,00
+                                
+5 088 000,00
+                                   
+celkem výdaje
+67 332 780,00
+                                
+74 319 799,20
+                             
+33 858 674,34
+                              
+51 754 000,00
+                                 
+vyvěšeno na úd a edú:
+sejmuto z úd a edú:
+
+" data-title="Návrh rozpočtu na rok 2027" data-keywords="navrh" data-attachment="Návrh rozpočtu LOŠBATES 2027" data-text-row-id="text-1043-41491116"><td>2026-12-07 17:05:35 +0100</td><td>41491116</td><td>Návrh rozpočtu na rok 2027<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td>Návrh rozpočtu LOŠBATES 2027</td><td><button onclick="toggle('text-1043-41491116')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/41491116">odkaz</a></td></tr>
+<tr id="text-1043-41491116" class="text-row" style="display:none"><td colspan="9"><pre>
+LOŠBATES, DOBROVOLNÝ SVAZEK OBCÍ - Návrh rozpočtu na rok 2027
+§
+Položka
+Příjmy
+Schválený rozpočet 2026
+Upravený rozpočet 2026
+Skutečnost k 31.10.2026
+Návrh rozpočtu 2027
+41** Neinvestiční přijaté transfery
+16 409 080,00 
+                           
+17 674 800,00 
+                        
+11 819 408,00 
+                         
+29 170 000,00 
+                            
+4121 Členské příspěvky
+550 000,00 
+                                  
+557 400,00 
+                               
+557 400,00 
+                                
+570 000,00 
+                                    
+4121 Příspěvek na nepedagogy a provozní výdaje
+15 859 080,00 
+                             
+17 051 680,00 
+                          
+11 200 000,00 
+                           
+16 600 000,00 
+                              
+42** Přijaté investiční transfery
+21 689 789,09 
+                           
+31 689 789,09 
+                        
+28 240 788,72 
+                         
+-
+ 
+                                               
+3113
+Základní škola
+150 000,00 
+                                
+331 156,99 
+                             
+172 625,98 
+                              
+-
+ 
+                                               
+6310
+2141 Příjmy z úroků
+15 000,00 
+                                  
+15 000,00 
+                               
+11 912,10 
+                                
+15 000,00 
+                                   
+8123 Přijaté dlouhodobé úvěry 
+25 193 475,04 
+                           
+25 193 475,04 
+                        
+-
+ 
+                                           
+22 714 306,77 
+                            
+Celkem příjmy
+63 457 344,13 
+                           
+74 904 221,12 
+                        
+40 244 734,80 
+                         
+51 899 306,77 
+                            
+Financování schodku z přebytků let minulých
+KB I. 115-          /0100
+1 434 882,94
+                                 
+KB II. 123-          /0100
+45 596,00
+                                       
+KB termínovaný 123-          /0100
+540 858,72
+                                    
+ČNB 94-12311201/0710
+8 526 069,61
+                                 
+Transparentní účet 131-          /0100
+4 634,23
+                                         
+Stav na běžných účtech k 31.10.2025
+10 552 041,50
+                            
+§
+Položka
+Výdaje
+Schválený rozpočet 2026
+Upravený rozpočet 2026
+Skutečnost k 31.10.2026
+Návrh rozpočtu 2027
+3113
+5*** Základní školství - náklady
+20 244 780,00
+                                
+23 231 799,20
+                             
+16 232 156,97
+                              
+23 311 000,00
+                                 
+3113
+6*** Budovy, haly a stavby - investice
+-
+                                                  
+4 000 000,00
+                               
+2 208 738,87
+                                
+1 000 000,00
+                                   
+3612
+5*** Bytové hospodářství - náklady
+50 000,00
+                                       
+50 000,00
+                                    
+-
+                                                
+200 000,00
+                                      
+3612
+6*** Bytové hospodářství - investice
+40 000 000,00
+                                
+40 000 000,00
+                             
+9 861 232,17
+                                
+19 100 000,00
+                                 
+6310
+5*** Obecné příjmy a výdaje z finančních operací
+3 210 000,00
+                                  
+3 210 000,00
+                               
+2 366 546,33
+                                
+3 055 000,00
+                                   
+8124 Uhrazené splátky dlouhodobých úvěrů
+3 828 000,00
+                                  
+3 828 000,00
+                               
+3 190 000,00
+                                
+5 088 000,00
+                                   
+Celkem výdaje
+67 332 780,00
+                                
+74 319 799,20
+                             
+33 858 674,34
+                              
+51 754 000,00
+                                 
+Vyvěšeno na ÚD a EDÚ:
+Sejmuto z ÚD a EDÚ:
+
+</pre><br><button onclick="toggle('text-1043-41491116')">Zpět</button></td></tr>
+<tr style="font-weight:bold" data-created-at="2026-12-07 17:49:32 +0100" data-relevance="false" data-text="návrh rozpočtu na rok 2027 
+(00kg ortany
+seicoperny
+z v |
+a návrh rozpočtu na rok 2027 (ě4
+schv.rozpočet plnění návrh
+kap. [pol. příjmy (kč) 2026 k 31.10.2026 2027
+1111|dpfo placená plátci 506 982) 389 710 545 474
+1112|dpfo placená poplatníky 46 920| 38 353, 52 256|
+1113|dpfo vybíraná srážkou 82 892 78 595 65 504
+1121|dppo 696 762 536 537 677 120)
+1122|dppo za obec 0 5250) 7.000
+1211|dph 1             150) 1 340 992
+1341|poplatky za psa 2 500) 2500 2500
+1345|poplatky za komunální odpad 78 300) 42 120 47 880
+1361|správní poplatky 1000 150) 500;
+1386|daň z hazardních her s výj. technických her 21 896 16561 19.136
+1387|daň z technických her 9384 6 326 7.360
+1511|daň z nemovitých věcí 394 358, 343 082 476 297
+[ »br úl
+ční p ansfer ) 4
+1031] 2111|pěstební činnost 500 000 585 200 000
+1031| 2112|příjem z prodeje zboží (sazenice) 0 857 0
+3399| 2111|ostatní záležitosti kultury, církví a sdělovacích protředků 1000 0 1000
+3612| 2132|příjmy z pronájmu obecního bytu čp.11 81 000 67 000 81 000,
+3613| 2132|příjmy z pronájmu nebo pachtu ostatních nemovitých věcí 0 3.000) 36 000
+3631| 2324|vyúčtování el. energie-přeplatek 0 8637 0
+3639| 2119|ostatní příjmy z vlastní činnosti 4000) 0 1000
+3722| 2111|příjmy z poskytování služeb a výrobků 15 000| 41 400 45 000
+3722| 2112|příjem z prodeje zboží (již nakoupeného za účelem prodeje) 1000 10) 1000
+3725| 2324|přijaté neivestiční příspěvky a náhrady 22 000 12768 22 000
+6171| 3111|příjem z prodeje pozemků 10 000, 6 800| 10000
+6310| 2141|úroky 500) 348 500
+příjmy celkem 3866 670 2 987 619 3713446
+
+z m |
+p návrh rozpočtu na rok 2027 i
+schv.rozpočet plnění návrh
+kap. |pol. výdaje (kč) 2026 k 31.10.2026 2027
+1031 lesní hospodářství/pěstební činnost (těžba dřeva, péče o les) 600 000| 34 392| 200 000
+1037 celospolečenské funkce lesů 0 108 900 500 000
+2212 místní komunikace (údržba a opravy) 500 000| 530 000 500 000,
+2219 ostatní záležitosti pozemních komunikací (chodníky,parkoviště) 10 000| 103 835 100 000)
+2292 dopravní obslužnost celkem 22575 22 828| 25 685
+2310 pitná voda 4500 0 5.000
+2321 odvádění a čištění odpadních vod 20 000 8 000) 20 000
+2333 úpravy drobných vodních toků 0 169 400 200 000
+2341 vodní díla 10.000 0 100 000
+3111 mateřská škola celkem 1000 2 304 3000
+3113 základní škola 4000 2000 4000
+3319 ostatní záležitosti kultury (kronika) 2 000) 0 2000
+3326 obnova kulturních památek 2 000| 0 2 000
+3341 rozhlas atelevize 1000 0 1000
+3399 jubilea celkem 35 000,            
+3412 sportovní zařízení v majetku obce 20 000 12.106 20 000
+3419 ostatní sportovní činnost 35 000 27 379 35 000
+3421 využití volného času dětí - příspěvky organizačním složkám 20 000 16 243 20 000
+3612 bytové hospodářství 100 000 163 926 200 000
+3613 nebytové hospodářství 1.500 000 34 764 200 000
+3631 veřejné osvětlení celkem 50 000 19260 50 000
+3632 pohřebnictví 1.000 3600 5000
+3636 územní rozvoj-změna územního plánu 300 000 99.000 20 000
+3639 komunální služby a územní rozvoj j.n. 5.000 20 000 20 000
+3721 svoz nebezpečného odpadu 30 000 10 558 30 000
+3722 svoz odpadu celkem 200 000| 152 083) 200 000
+3723 sběr a svoz ostatních odpadů (jiných než nebezp.a komunál.) 35 000 48516 55 000
+3745 péče o vzhled obce, veřejná zeleň celkem 150 000) 108 377 150 000
+4349| služby sociální péče celkem 2.000 0 2 000
+5213| krizová opatření/rezerva na krizová opatření 5.000 0 5000
+5272 krizové řízení/povodňový plán 1000 0 1.000
+5512 požární ochrana 90 000 201 726 40000
+6112 zastupitelstvo celkem 650 000| 540 000 650 000
+6171 místní správa celkem 500 000 306 971 500 000
+6310 obecné příjmy a výdaje celkem 10.000 6 195 10000
+6320 pojištění majetku 10 000 0 10000
+výdaje celkem 4 926 075 2811253 3 927 685
+[financování | -1 059 405| 176 366| -214 239|
+vyvěšeno : 21.11.2026
+s obec oplany
+oplany 79
+281 63 kostelec nad černými lesy
+ač:j
+wes
+
+" data-title="Návrh rozpočtu na rok 2027" data-keywords="navrh" data-attachment="PDF" data-text-row-id="text-1043-41494645"><td>2026-12-07 17:49:32 +0100</td><td>41494645</td><td>Návrh rozpočtu na rok 2027<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td>PDF</td><td><button onclick="toggle('text-1043-41494645')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/41494645">odkaz</a></td></tr>
+<tr id="text-1043-41494645" class="text-row" style="display:none"><td colspan="9"><pre>
+(00KG ortaNY
+SEICOPERNY
+z v |
+A Návrh rozpočtu na rok 2027 (ě4
+schv.rozpočet plnění návrh
+Kap. [Pol. PŘÍJMY (Kč) 2026 k 31.10.2026 2027
+1111|DPFO placená plátci 506 982) 389 710 545 474
+1112|DPFO placená poplatníky 46 920| 38 353, 52 256|
+1113|DPFO vybíraná srážkou 82 892 78 595 65 504
+1121|DPPO 696 762 536 537 677 120)
+1122|DPPO za obec 0 5250) 7.000
+1211|DPH 1             150) 1 340 992
+1341|Poplatky za psa 2 500) 2500 2500
+1345|Poplatky za komunální odpad 78 300) 42 120 47 880
+1361|Správní poplatky 1000 150) 500;
+1386|Daň z hazardních her s výj. technických her 21 896 16561 19.136
+1387|Daň z technických her 9384 6 326 7.360
+1511|Daň z nemovitých věcí 394 358, 343 082 476 297
+[ »br úl
+ční p ansfer ) 4
+1031] 2111|Pěstební činnost 500 000 585 200 000
+1031| 2112|Příjem z prodeje zboží (sazenice) 0 857 0
+3399| 2111|Ostatní záležitosti kultury, církví a sdělovacích protředků 1000 0 1000
+3612| 2132|Příjmy z pronájmu obecního bytu čp.11 81 000 67 000 81 000,
+3613| 2132|Příjmy z pronájmu nebo pachtu ostatních nemovitých věcí 0 3.000) 36 000
+3631| 2324|Vyúčtování el. Energie-přeplatek 0 8637 0
+3639| 2119|Ostatní příjmy z vlastní činnosti 4000) 0 1000
+3722| 2111|Příjmy z poskytování služeb a výrobků 15 000| 41 400 45 000
+3722| 2112|Příjem z prodeje zboží (již nakoupeného za účelem prodeje) 1000 10) 1000
+3725| 2324|Přijaté neivestiční příspěvky a náhrady 22 000 12768 22 000
+6171| 3111|Příjem z prodeje pozemků 10 000, 6 800| 10000
+6310| 2141|Úroky 500) 348 500
+Příjmy celkem 3866 670 2 987 619 3713446
+
+z m |
+p Návrh rozpočtu na rok 2027 i
+schv.rozpočet plnění návrh
+Kap. |Pol. VÝDAJE (Kč) 2026 k 31.10.2026 2027
+1031 Lesní hospodářství/Pěstební činnost (těžba dřeva, péče o les) 600 000| 34 392| 200 000
+1037 Celospolečenské funkce lesů 0 108 900 500 000
+2212 Místní komunikace (údržba a opravy) 500 000| 530 000 500 000,
+2219 Ostatní záležitosti pozemních komunikací (chodníky,parkoviště) 10 000| 103 835 100 000)
+2292 Dopravní obslužnost celkem 22575 22 828| 25 685
+2310 Pitná voda 4500 0 5.000
+2321 Odvádění a čištění odpadních vod 20 000 8 000) 20 000
+2333 Úpravy drobných vodních toků 0 169 400 200 000
+2341 Vodní díla 10.000 0 100 000
+3111 Mateřská škola celkem 1000 2 304 3000
+3113 Základní škola 4000 2000 4000
+3319 Ostatní záležitosti kultury (kronika) 2 000) 0 2000
+3326 Obnova kulturních památek 2 000| 0 2 000
+3341 Rozhlas atelevize 1000 0 1000
+3399 Jubilea celkem 35 000,            
+3412 Sportovní zařízení v majetku obce 20 000 12.106 20 000
+3419 Ostatní sportovní činnost 35 000 27 379 35 000
+3421 Využití volného času dětí - příspěvky organizačním složkám 20 000 16 243 20 000
+3612 Bytové hospodářství 100 000 163 926 200 000
+3613 Nebytové hospodářství 1.500 000 34 764 200 000
+3631 Veřejné osvětlení celkem 50 000 19260 50 000
+3632 Pohřebnictví 1.000 3600 5000
+3636 Územní rozvoj-změna územního plánu 300 000 99.000 20 000
+3639 Komunální služby a územní rozvoj j.n. 5.000 20 000 20 000
+3721 Svoz nebezpečného odpadu 30 000 10 558 30 000
+3722 Svoz odpadu celkem 200 000| 152 083) 200 000
+3723 Sběr a svoz ostatních odpadů (jiných než nebezp.a komunál.) 35 000 48516 55 000
+3745 Péče o vzhled obce, veřejná zeleň celkem 150 000) 108 377 150 000
+4349| Služby sociální péče celkem 2.000 0 2 000
+5213| Krizová opatření/Rezerva na krizová opatření 5.000 0 5000
+5272 Krizové řízení/Povodňový plán 1000 0 1.000
+5512 Požární ochrana 90 000 201 726 40000
+6112 Zastupitelstvo celkem 650 000| 540 000 650 000
+6171 Místní správa celkem 500 000 306 971 500 000
+6310 Obecné příjmy a výdaje celkem 10.000 6 195 10000
+6320 Pojištění majetku 10 000 0 10000
+Výdaje celkem 4 926 075 2811253 3 927 685
+[Financování | -1 059 405| 176 366| -214 239|
+Vyvěšeno : 21.11.2026
+s OBEC OPLANY
+Oplany 79
+281 63 Kostelec nad Černými lesy
+ač:j
+Wes
+
+</pre><br><button onclick="toggle('text-1043-41494645')">Zpět</button></td></tr>
 </table>
 <h2>Dashboard 1044 Okres Praha-západ</h2>
 <table id="table-1044" class="sortable" data-asc="false" border=1 cellpadding=6>
@@ -1890475,570 +1890003,6 @@ Všenory
 ul. Na Benátkách
 
 </pre><br><button onclick="toggle('text-1044-38616208')">Zpět</button></td></tr>
-<tr style="font-weight:bold" data-created-at="2026-11-11 12:20:52 +0100" data-relevance="false" data-text="návrh – rozpočet na rok 2027 
-období
-somr - svazek obcí mníšeckého regionu
-rozpočet
-rozpočet
-2026
-2027
-vymezení paragrafu
-para název položky
-ostatní osobní výdaje
-10 000,00 kč
-10 000,00 kč
-10 000,00 kč
-2219
-10 000,00 kč
-10 000,00 kč
-10 000,00 kč
-ostatní osobní výdaje
-78 000,00 kč
-78 000,00 kč
-78 000,00 kč
-zákonné pojistné zaměstnanci
-0,00 kč
-300,00 kč
-400,00 kč
-poštovní služby
-1 000,00 kč
-1 000,00 kč
-1 000,00 kč
-služby elektronických komunikací
-1 800,00 kč
-1 800,00 kč
-1 800,00 kč
-zpracování dat - služby it
-20 000,00 kč
-19 700,00 kč
-20 000,00 kč
-nákup ostatní služeb
-24 000,00 kč
-24 000,00 kč
-24 000,00 kč
-cestovné
-0,00 kč
-35 000,00 kč
-35 000,00 kč
-neinvestiční transfery obcí
-0,00 kč
-20 000,00 kč
-20 000,00 kč
-3636
-124 800,00 kč
-179 800,00 kč
-180 200,00 kč
-neinvestiční transfery fyzickým osobám
-0,00 kč
-36 000,00 kč
-36 000,00 kč
-neinvestiční transfery spolkům
-230 000,00 kč
-188 000,00 kč
-188 000,00 kč
-ostatní neinvestiční transfery fyzickým osobám
-0,00 kč
-6 000,00 kč
-6 000,00 kč
-3749
-230 000,00 kč
-230 000,00 kč
-230 000,00 kč
-služby peněžních ústavů
-2 000,00 kč
-2 000,00 kč
-2 000,00 kč
-6310
-2 000,00 kč
-2 000,00 kč
-2 000,00 kč
-366 800,00 kč
-421 800,00 kč
-422 200,00 kč
-rozpočet
-rozpočet
-2026
-2027
-para název položky
-členské příspěvky
-173 000,00 kč
-173 000,00 kč
-280 000,00 kč
-zástřelné
-160 000,00 kč
-160 000,00 kč
-160 000,00 kč
-333 000,00 kč
-333 000,00 kč
-440 000,00 kč
-příjem z úroků
-100,00 kč
-100,00 kč
-100,00 kč
-6310
-100,00 kč
-100,00 kč
-100,00 kč
-333 100,00 kč
-333 100,00 kč
-440 100,00 kč
-rozpočet
-rozpočet
-2026
-2027
-para název položky
-33 700,00 kč
-88 700,00 kč
--17 900,00 kč
-33 700,00 kč
-88 700,00 kč
--17 900,00 kč
-vyvěšeno:
-změna stavu krátkodobých prostředků 
-celkem
-neinvestiční transfery od obcí
-obecné příjmy a výdaje z finančních operací
-návrh rozpočtu dobrovolného svazku obcí pro rok 2027
-rozpočet po 
-změnách 2026
-rozpočet po 
-změnách 2026
-rozpočet po 
-změnách 2026
-celkem
-financování
-výdaje
-ostatní záležitosti pozemních komunikací
-územní rozvoj
-ostatní činnosti k ochraně přírody a krajiny
-obecné příjmy a výdaje z finančních operací
-celkem
-příjmy
-
-" data-title="NÁVRH – Rozpočet na rok 2027" data-keywords="navrh" data-attachment="NÁVRH – Rozpočet na rok 2027" data-text-row-id="text-1044-39073819"><td>2026-11-11 12:20:52 +0100</td><td>39073819</td><td>NÁVRH – Rozpočet na rok 2027<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td>NÁVRH – Rozpočet na rok 2027</td><td><button onclick="toggle('text-1044-39073819')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/39073819">odkaz</a></td></tr>
-<tr id="text-1044-39073819" class="text-row" style="display:none"><td colspan="9"><pre>
-Období
-SOMR - Svazek obcí Mníšeckého regionu
-Rozpočet
-Rozpočet
-2026
-2027
-Vymezení paragrafu
-PARA Název položky
-Ostatní osobní výdaje
-10 000,00 Kč
-10 000,00 Kč
-10 000,00 Kč
-2219
-10 000,00 Kč
-10 000,00 Kč
-10 000,00 Kč
-Ostatní osobní výdaje
-78 000,00 Kč
-78 000,00 Kč
-78 000,00 Kč
-Zákonné pojistné zaměstnanci
-0,00 Kč
-300,00 Kč
-400,00 Kč
-Poštovní služby
-1 000,00 Kč
-1 000,00 Kč
-1 000,00 Kč
-Služby elektronických komunikací
-1 800,00 Kč
-1 800,00 Kč
-1 800,00 Kč
-Zpracování dat - služby IT
-20 000,00 Kč
-19 700,00 Kč
-20 000,00 Kč
-Nákup ostatní služeb
-24 000,00 Kč
-24 000,00 Kč
-24 000,00 Kč
-Cestovné
-0,00 Kč
-35 000,00 Kč
-35 000,00 Kč
-Neinvestiční transfery obcí
-0,00 Kč
-20 000,00 Kč
-20 000,00 Kč
-3636
-124 800,00 Kč
-179 800,00 Kč
-180 200,00 Kč
-Neinvestiční transfery fyzickým osobám
-0,00 Kč
-36 000,00 Kč
-36 000,00 Kč
-Neinvestiční transfery spolkům
-230 000,00 Kč
-188 000,00 Kč
-188 000,00 Kč
-Ostatní neinvestiční transfery fyzickým osobám
-0,00 Kč
-6 000,00 Kč
-6 000,00 Kč
-3749
-230 000,00 Kč
-230 000,00 Kč
-230 000,00 Kč
-Služby peněžních ústavů
-2 000,00 Kč
-2 000,00 Kč
-2 000,00 Kč
-6310
-2 000,00 Kč
-2 000,00 Kč
-2 000,00 Kč
-366 800,00 Kč
-421 800,00 Kč
-422 200,00 Kč
-Rozpočet
-Rozpočet
-2026
-2027
-PARA Název položky
-Členské příspěvky
-173 000,00 Kč
-173 000,00 Kč
-280 000,00 Kč
-Zástřelné
-160 000,00 Kč
-160 000,00 Kč
-160 000,00 Kč
-333 000,00 Kč
-333 000,00 Kč
-440 000,00 Kč
-Příjem z úroků
-100,00 Kč
-100,00 Kč
-100,00 Kč
-6310
-100,00 Kč
-100,00 Kč
-100,00 Kč
-333 100,00 Kč
-333 100,00 Kč
-440 100,00 Kč
-Rozpočet
-Rozpočet
-2026
-2027
-PARA Název položky
-33 700,00 Kč
-88 700,00 Kč
--17 900,00 Kč
-33 700,00 Kč
-88 700,00 Kč
--17 900,00 Kč
-Vyvěšeno:
-Změna stavu krátkodobých prostředků 
-Celkem
-Neinvestiční transfery od obcí
-Obecné příjmy a výdaje z finančních operací
-Návrh rozpočtu dobrovolného svazku obcí pro rok 2027
-Rozpočet po 
-změnách 2026
-Rozpočet po 
-změnách 2026
-Rozpočet po 
-změnách 2026
-Celkem
-Financování
-VÝDAJE
-Ostatní záležitosti pozemních komunikací
-Územní rozvoj
-Ostatní činnosti k ochraně přírody a krajiny
-Obecné příjmy a výdaje z finančních operací
-Celkem
-PŘÍJMY
-
-</pre><br><button onclick="toggle('text-1044-39073819')">Zpět</button></td></tr>
-<tr style="font-weight:bold" data-created-at="2026-11-12 01:21:19 +0100" data-relevance="false" data-text="somr – návrh rozpočtu pro rok 2027 
-návrh rozpočtu dobrovolného svazku obcí pro rok 2027
-období
-somr - svazek obcí mníšeckého regionu
-výdaje
-rozpočet
-rozpočet
-2026
-2027
-vymezení paragrafu
-para název položky
-ostatní záležitosti pozemních komunikací
-ostatní osobní výdaje
-10,000.00 kč
-10,000.00 kč
-10,000.00 kč
-2219
-10,000.00 kč
-10,000.00 kč
-10,000.00 kč
-územní rozvoj
-ostatní osobní výdaje
-78,000.00 kč
-78,000.00 kč
-78,000.00 kč
-zákonné pojistné zaměstnanci
-0.00 kč
-300.00 kč
-400.00 kč
-poštovní služby
-1,000.00 kč
-1,000.00 kč
-1,000.00 kč
-služby elektronických komunikací
-1,800.00 kč
-1,800.00 kč
-1,800.00 kč
-zpracování dat - služby it
-20,000.00 kč
-19,700.00 kč
-20,000.00 kč
-nákup ostatní služeb
-24,000.00 kč
-24,000.00 kč
-24,000.00 kč
-cestovné
-0.00 kč
-35,000.00 kč
-35,000.00 kč
-neinvestiční transfery obcí
-0.00 kč
-20,000.00 kč
-20,000.00 kč
-3636
-124,800.00 kč
-179,800.00 kč
-180,200.00 kč
-ostatní činnosti k ochraně přírody a krajiny
-neinvestiční transfery fyzickým osobám
-0.00 kč
-36,000.00 kč
-36,000.00 kč
-neinvestiční transfery spolkům
-230,000.00 kč
-188,000.00 kč
-188,000.00 kč
-ostatní neinvestiční transfery fyzickým osobám
-0.00 kč
-6,000.00 kč
-6,000.00 kč
-3749
-230,000.00 kč
-230,000.00 kč
-230,000.00 kč
-obecné příjmy a výdaje z finančních operací
-služby peněžních ústavů
-2,000.00 kč
-2,000.00 kč
-2,000.00 kč
-6310
-2,000.00 kč
-2,000.00 kč
-2,000.00 kč
-celkem
-366,800.00 kč
-421,800.00 kč
-422,200.00 kč
-příjmy
-rozpočet
-rozpočet
-2026
-2027
-para název položky
-neinvestiční transfery od obcí
-členské příspěvky
-173,000.00 kč
-173,000.00 kč
-280,000.00 kč
-zástřelné
-160,000.00 kč
-160,000.00 kč
-160,000.00 kč
-333,000.00 kč
-333,000.00 kč
-440,000.00 kč
-obecné příjmy a výdaje z finančních operací
-příjem z úroků
-100.00 kč
-100.00 kč
-100.00 kč
-6310
-100.00 kč
-100.00 kč
-100.00 kč
-celkem
-333,100.00 kč
-333,100.00 kč
-440,100.00 kč
-financování
-rozpočet
-rozpočet
-2026
-2027
-změna stavu krátkodobých prostředků 
-para název položky
-33,700.00 kč
-88,700.00 kč
--17,900.00 kč
-celkem
-33,700.00 kč
-88,700.00 kč
--17,900.00 kč
-vyvěšeno:
-rozpočet po 
-změnách 2026
-rozpočet po 
-změnách 2026
-rozpočet po 
-změnách 2026
-
-" data-title="SOMR – návrh rozpočtu pro rok 2027" data-keywords="navrh" data-attachment="SOMR-navrh-rozpoctu-pro-rok-2027" data-text-row-id="text-1044-39126443"><td>2026-11-12 01:21:19 +0100</td><td>39126443</td><td>SOMR – návrh rozpočtu pro rok 2027<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td>SOMR-navrh-rozpoctu-pro-rok-2027</td><td><button onclick="toggle('text-1044-39126443')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/39126443">odkaz</a></td></tr>
-<tr id="text-1044-39126443" class="text-row" style="display:none"><td colspan="9"><pre>
-Návrh rozpočtu dobrovolného svazku obcí pro rok 2027
-Období
-SOMR - Svazek obcí Mníšeckého regionu
-VÝDAJE
-Rozpočet
-Rozpočet
-2026
-2027
-Vymezení paragrafu
-PARA Název položky
-Ostatní záležitosti pozemních komunikací
-Ostatní osobní výdaje
-10,000.00 Kč
-10,000.00 Kč
-10,000.00 Kč
-2219
-10,000.00 Kč
-10,000.00 Kč
-10,000.00 Kč
-Územní rozvoj
-Ostatní osobní výdaje
-78,000.00 Kč
-78,000.00 Kč
-78,000.00 Kč
-Zákonné pojistné zaměstnanci
-0.00 Kč
-300.00 Kč
-400.00 Kč
-Poštovní služby
-1,000.00 Kč
-1,000.00 Kč
-1,000.00 Kč
-Služby elektronických komunikací
-1,800.00 Kč
-1,800.00 Kč
-1,800.00 Kč
-Zpracování dat - služby IT
-20,000.00 Kč
-19,700.00 Kč
-20,000.00 Kč
-Nákup ostatní služeb
-24,000.00 Kč
-24,000.00 Kč
-24,000.00 Kč
-Cestovné
-0.00 Kč
-35,000.00 Kč
-35,000.00 Kč
-Neinvestiční transfery obcí
-0.00 Kč
-20,000.00 Kč
-20,000.00 Kč
-3636
-124,800.00 Kč
-179,800.00 Kč
-180,200.00 Kč
-Ostatní činnosti k ochraně přírody a krajiny
-Neinvestiční transfery fyzickým osobám
-0.00 Kč
-36,000.00 Kč
-36,000.00 Kč
-Neinvestiční transfery spolkům
-230,000.00 Kč
-188,000.00 Kč
-188,000.00 Kč
-Ostatní neinvestiční transfery fyzickým osobám
-0.00 Kč
-6,000.00 Kč
-6,000.00 Kč
-3749
-230,000.00 Kč
-230,000.00 Kč
-230,000.00 Kč
-Obecné příjmy a výdaje z finančních operací
-Služby peněžních ústavů
-2,000.00 Kč
-2,000.00 Kč
-2,000.00 Kč
-6310
-2,000.00 Kč
-2,000.00 Kč
-2,000.00 Kč
-Celkem
-366,800.00 Kč
-421,800.00 Kč
-422,200.00 Kč
-PŘÍJMY
-Rozpočet
-Rozpočet
-2026
-2027
-PARA Název položky
-Neinvestiční transfery od obcí
-Členské příspěvky
-173,000.00 Kč
-173,000.00 Kč
-280,000.00 Kč
-Zástřelné
-160,000.00 Kč
-160,000.00 Kč
-160,000.00 Kč
-333,000.00 Kč
-333,000.00 Kč
-440,000.00 Kč
-Obecné příjmy a výdaje z finančních operací
-Příjem z úroků
-100.00 Kč
-100.00 Kč
-100.00 Kč
-6310
-100.00 Kč
-100.00 Kč
-100.00 Kč
-Celkem
-333,100.00 Kč
-333,100.00 Kč
-440,100.00 Kč
-Financování
-Rozpočet
-Rozpočet
-2026
-2027
-Změna stavu krátkodobých prostředků 
-PARA Název položky
-33,700.00 Kč
-88,700.00 Kč
--17,900.00 Kč
-Celkem
-33,700.00 Kč
-88,700.00 Kč
--17,900.00 Kč
-Vyvěšeno:
-Rozpočet po 
-změnách 2026
-Rozpočet po 
-změnách 2026
-Rozpočet po 
-změnách 2026
-
-</pre><br><button onclick="toggle('text-1044-39126443')">Zpět</button></td></tr>
 <tr style="font-weight:bold" data-created-at="2026-11-12 19:01:24 +0100" data-relevance="false" data-text="návrh rozpočtu 2027 
 javascript je vypnutý. pro plnou funkčnost webu jej doporučujeme zapnout. pro navigaci přejděte na 
 mapa webu. 
@@ -1967820,6 +1966784,176 @@ návrh rozpočtu bude projednán na jednání starostů dne : 17.12.2026
 Rozpočet je přebytkový  , přebytek  bude uložen  na účtu DSO Poberounské odpady 
 
 </pre><br><button onclick="toggle('text-1044-41400335')">Zpět</button></td></tr>
+<tr style="font-weight:bold" data-created-at="2026-12-07 09:42:58 +0100" data-relevance="false" data-text="návrh rozpočtu města řevnice na rok 2027 
+příjmy
+daňové příjmy a poplatky
+nedaňové příjmy
+kapitálové příjmy
+příjaté transfery
+celkem
+233 948,06
+výdaje 
+příslušné paragrafy
+1xxx
+21xx, 22xx
+23xx
+31xx, 32xx
+33xx,34xx
+35xx
+bytové a nebytové hospodářství, komunální služby
+36xx
+372x
+374x, 376x
+4xxx
+5xxx
+61xx, 62xx
+63xx, 64xx
+celkem
+schodek rozpočtu v tisích kč
+-46 850,00
+financování
+53 000,00
+uhrazené půjčky dlouhodobě přijaté
+6 150,00
+celkem 
+46 850,00
+saldo příjmů a výdajů včetně financování
+0,00
+8124
+v tisících kč
+financování z prostředků z minulých období
+v tisících kč
+třída
+8115
+13 893,34
+19 000,62
+280 798,06
+64 274,55
+38 369,59
+116 303,91
+15 000,00
+28 046,00
+15 858,76
+12 034,00
+42 774,77
+6 746,04
+150,00
+107 276,00
+17 275,56
+2 017,00
+9 210,97
+odpadové hospodářství a sběrný dvůr
+zeleň a protipovodňový plán
+sociální záležitosti
+bezpečnost a požární ochrana
+vnitřní správa
+finanční operace
+návrh rozpočtu města řevnice na rok 2027
+lesní hospodářství + útulku pro zvířata
+komunikace a dopravní obslužnost
+vodní hospodářství
+školství
+kultura a mládež
+zdravotnictví
+v tisících kč
+6 515,00
+
+" data-title="Návrh rozpočtu města Řevnice na rok 2027" data-keywords="navrh" data-attachment="rozpočet 2027 návrh" data-text-row-id="text-1044-41462781"><td>2026-12-07 09:42:58 +0100</td><td>41462781</td><td>Návrh rozpočtu města Řevnice na rok 2027<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td>rozpočet 2027 návrh</td><td><button onclick="toggle('text-1044-41462781')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/41462781">odkaz</a></td></tr>
+<tr id="text-1044-41462781" class="text-row" style="display:none"><td colspan="9"><pre>
+PŘÍJMY
+Daňové příjmy a poplatky
+Nedaňové příjmy
+Kapitálové příjmy
+Příjaté transfery
+CELKEM
+233 948,06
+VÝDAJE 
+Příslušné paragrafy
+1xxx
+21xx, 22xx
+23xx
+31xx, 32xx
+33xx,34xx
+35xx
+Bytové a nebytové hospodářství, komunální služby
+36xx
+372x
+374x, 376x
+4xxx
+5xxx
+61xx, 62xx
+63xx, 64xx
+CELKEM
+Schodek rozpočtu v tisích Kč
+-46 850,00
+FINANCOVÁNÍ
+53 000,00
+Uhrazené půjčky dlouhodobě přijaté
+6 150,00
+CELKEM 
+46 850,00
+Saldo příjmů a výdajů včetně financování
+0,00
+8124
+V tisících Kč
+Financování z prostředků z minulých období
+V tisících Kč
+Třída
+8115
+13 893,34
+19 000,62
+280 798,06
+64 274,55
+38 369,59
+116 303,91
+15 000,00
+28 046,00
+15 858,76
+12 034,00
+42 774,77
+6 746,04
+150,00
+107 276,00
+17 275,56
+2 017,00
+9 210,97
+Odpadové hospodářství a sběrný dvůr
+Zeleň a protipovodňový plán
+Sociální záležitosti
+Bezpečnost a požární ochrana
+Vnitřní správa
+Finanční operace
+Návrh rozpočtu města Řevnice na rok 2027
+Lesní hospodářství + útulku pro zvířata
+Komunikace a dopravní obslužnost
+Vodní hospodářství
+Školství
+Kultura a mládež
+Zdravotnictví
+V tisících Kč
+6 515,00
+
+</pre><br><button onclick="toggle('text-1044-41462781')">Zpět</button></td></tr>
+<tr style="font-weight:bold" data-created-at="2026-12-07 19:01:39 +0100" data-relevance="false" data-text="zdiměřice u prahy - návrh stanovení místní úpravy provozu na pozemních komunikacích na komunikaci silnici č. iii/0033 ul. hrnčířská a místní komunikaci (dále jen mk) ul. malebná 
+digitálně podepsal ing. david bartůšek
+lucie 
+kovářová
+digitálně podepsal 
+lucie kovářová 
+datum: 2026.12.02 
+09:51:40 +01&amp;#39;00&amp;#39;
+
+" data-title="Zdiměřice u Prahy - návrh stanovení místní úpravy provozu na pozemních komunikacích na komunikaci silnici č. III/0033 ul. Hrnčířská a místní komunikaci (dále jen MK) ul. Malebná" data-keywords="navrh" data-attachment="2026-DIO2.pdf" data-text-row-id="text-1044-41500834"><td>2026-12-07 19:01:39 +0100</td><td>41500834</td><td>Zdiměřice u Prahy - návrh stanovení místní úpravy provozu na pozemních komunikacích na komunikaci silnici č. III/0033 ul. Hrnčířská a místní komunikaci (dále jen MK) ul. Malebná<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td>2026-DIO2.pdf</td><td><button onclick="toggle('text-1044-41500834')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/41500834">odkaz</a></td></tr>
+<tr id="text-1044-41500834" class="text-row" style="display:none"><td colspan="9"><pre>
+Digitálně podepsal Ing. David Bartůšek
+Lucie 
+Kovářová
+Digitálně podepsal 
+Lucie Kovářová 
+Datum: 2026.12.02 
+09:51:40 +01&amp;#39;00&amp;#39;
+
+</pre><br><button onclick="toggle('text-1044-41500834')">Zpět</button></td></tr>
 </table>
 <h2>Dashboard 1186 MČ Praha - Čakovice</h2>
 <table id="table-1186" class="sortable" data-asc="false" border=1 cellpadding=6>
