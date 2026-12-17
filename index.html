@@ -1,5 +1,5 @@
 <!doctype html>
-<html><head><meta charset='utf-8'><title>Edesky results (cyklo, navrh, oop)</title><script>function parseCreatedDate(value){if(!value){return null;}var d=new Date(value);if(Number.isNaN(d.getTime())){var iso = value.trim(); if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) { d = new Date(iso + 'T00:00:00Z'); } else if (/^\d{4}-\d{2}-\d{2}T/.test(iso)) { d = new Date(iso); } else { return null;}}return d;}function ageInDays(value, now){var created=parseCreatedDate(value); if(!created || Number.isNaN(created.getTime())) return null; var diff = now.getTime() - created.getTime(); return Math.max(0, Math.floor(diff / 86400000));}function toggle(id){var e=document.getElementById(id);if(e.style.display=='none'){e.style.display='table-row';}else{e.style.display='none';}}function sortTable(tableId,col){var table=document.getElementById(tableId);var tbody=table.tBodies[0];var rows=Array.from(tbody.rows).filter(r=>!r.classList.contains('hidden-text')&&!r.classList.contains('text-row'));var asc=table.dataset.asc==='true'?false:true;rows.sort((a,b)=>{var x=(a.dataset.valueForSort||a.cells[col]?.innerText||'').trim().toLowerCase();var y=(b.dataset.valueForSort||b.cells[col]?.innerText||'').trim().toLowerCase();var xn=parseFloat(x.replace(/[^0-9\.]/g,''));var yn=parseFloat(y.replace(/[^0-9\.]/g,''));if(!isNaN(xn)&&!isNaN(yn)){x=xn;y=yn;}if(x<y)return asc?-1:1; if(x>y)return asc?1:-1; return 0;});rows.forEach(r=>tbody.appendChild(r));table.dataset.asc=asc;};function refreshRecentBadges(){var now=new Date();document.querySelectorAll('tr[data-created-at]').forEach(function(row){var value=row.dataset.createdAt || row.getAttribute('data-created-at');var days=ageInDays(value, now);var badge=row.querySelector('.recent-badge');if(!badge) return;var recent = days !== null && days <= 30;var rel=(row.dataset.relevance||'').toLowerCase();badge.textContent = recent ? 'Nedávno (' + days + 'd)' : 'Starší (' + (days===null ? '—' : days + 'd') + ')';badge.classList.toggle('recent-badge', recent);badge.classList.toggle('stale-badge', !recent);row.classList.toggle('recent-row', recent && rel === 'true');});}function filterTables(){var q=document.getElementById('filter-q').value.toLowerCase();var rsel=document.getElementById('filter-relevance').value;var recentOnly=document.getElementById('filter-recent').checked;var tables=document.querySelectorAll('table.sortable');tables.forEach(table=>{Array.from(table.tBodies[0].rows).forEach(row=>{if(row.classList.contains('hidden-text')||row.classList.contains('text-row')) return;var text=(row.dataset.title||'')+' '+(row.dataset.text||'')+' '+(row.dataset.keywords||'')+' '+(row.dataset.attachment||'');var rel=(row.dataset.relevance||'').toLowerCase();var createdAt=row.dataset.createdAt || row.getAttribute('data-created-at');var days=ageInDays(createdAt, new Date());var recent = days !== null && days <= 30;var ok=true; if(q && text.toLowerCase().indexOf(q)===-1) ok=false; if(rsel==='true'&&rel!=='true') ok=false; if(rsel==='false'&&rel!=='false') ok=false; if(recentOnly && !recent) ok=false; row.style.display=ok?'':'none';var textRowId=row.dataset.textRowId;if(textRowId){var textRow=document.getElementById(textRowId);if(textRow){textRow.style.display='none';}}});});}document.addEventListener('DOMContentLoaded', function(){refreshRecentBadges(); filterTables();});</script><style>body{font-family:Segoe UI,Arial,sans-serif;background:#f4f6fa;color:#1f1f1f;margin:0;padding:20px;}h1,h2{font-family:Inter,Segoe UI,Arial,sans-serif;}table{width:100%;border-collapse:collapse;margin-bottom:20px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,0.08);}th,td{border:1px solid #d6dde6;padding:8px;text-align:left;}th{background:#1f497d;color:#fff;cursor:pointer;position:relative;}th:hover{background:#16406b;}tr:nth-child(even){background:#f9fbff;}tr.recent-row[data-relevance='true']{background:#ebfff5;border-left:4px solid #1fa76b;}button{background:#1f4e79;color:#fff;border:none;border-radius:4px;padding:5px 9px;cursor:pointer;}button:hover{background:#12325a;} .controls{margin:0 0 10px;display:flex;gap:8px;flex-wrap:wrap;} .controls input,.controls select{padding:6px 8px;border-radius:4px;border:1px solid #ccc;} .recent-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dff7ea;color:#0f6b42;margin-left:8px;} .stale-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#eef1f6;color:#53637d;margin-left:8px;}pre{background:#eef3ff;border:1px solid #cdd5e8;padding:10px;border-radius:5px;white-space:pre-wrap;word-break:break-word;}</style></head><body><h1>Edesky results (cyklo, navrh, oop) — generated 2026-12-17T12:28:57.644310+00:00Z</h1>
+<html><head><meta charset='utf-8'><title>Edesky results (cyklo, navrh, oop)</title><script>function parseCreatedDate(value){if(!value){return null;}var d=new Date(value);if(Number.isNaN(d.getTime())){var iso = value.trim(); if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) { d = new Date(iso + 'T00:00:00Z'); } else if (/^\d{4}-\d{2}-\d{2}T/.test(iso)) { d = new Date(iso); } else { return null;}}return d;}function ageInDays(value, now){var created=parseCreatedDate(value); if(!created || Number.isNaN(created.getTime())) return null; var diff = now.getTime() - created.getTime(); return Math.max(0, Math.floor(diff / 86400000));}function toggle(id){var e=document.getElementById(id);if(e.style.display=='none'){e.style.display='table-row';}else{e.style.display='none';}}function sortTable(tableId,col){var table=document.getElementById(tableId);var tbody=table.tBodies[0];var rows=Array.from(tbody.rows).filter(r=>!r.classList.contains('hidden-text')&&!r.classList.contains('text-row'));var asc=table.dataset.asc==='true'?false:true;rows.sort((a,b)=>{var x=(a.dataset.valueForSort||a.cells[col]?.innerText||'').trim().toLowerCase();var y=(b.dataset.valueForSort||b.cells[col]?.innerText||'').trim().toLowerCase();var xn=parseFloat(x.replace(/[^0-9\.]/g,''));var yn=parseFloat(y.replace(/[^0-9\.]/g,''));if(!isNaN(xn)&&!isNaN(yn)){x=xn;y=yn;}if(x<y)return asc?-1:1; if(x>y)return asc?1:-1; return 0;});rows.forEach(r=>tbody.appendChild(r));table.dataset.asc=asc;};function refreshRecentBadges(){var now=new Date();document.querySelectorAll('tr[data-created-at]').forEach(function(row){var value=row.dataset.createdAt || row.getAttribute('data-created-at');var days=ageInDays(value, now);var badge=row.querySelector('.recent-badge');if(!badge) return;var recent = days !== null && days <= 30;var rel=(row.dataset.relevance||'').toLowerCase();badge.textContent = recent ? 'Nedávno (' + days + 'd)' : 'Starší (' + (days===null ? '—' : days + 'd') + ')';badge.classList.toggle('recent-badge', recent);badge.classList.toggle('stale-badge', !recent);row.classList.toggle('recent-row', recent && rel === 'true');});}function filterTables(){var q=document.getElementById('filter-q').value.toLowerCase();var rsel=document.getElementById('filter-relevance').value;var recentOnly=document.getElementById('filter-recent').checked;var tables=document.querySelectorAll('table.sortable');tables.forEach(table=>{Array.from(table.tBodies[0].rows).forEach(row=>{if(row.classList.contains('hidden-text')||row.classList.contains('text-row')) return;var text=(row.dataset.title||'')+' '+(row.dataset.text||'')+' '+(row.dataset.keywords||'')+' '+(row.dataset.attachment||'');var rel=(row.dataset.relevance||'').toLowerCase();var createdAt=row.dataset.createdAt || row.getAttribute('data-created-at');var days=ageInDays(createdAt, new Date());var recent = days !== null && days <= 30;var ok=true; if(q && text.toLowerCase().indexOf(q)===-1) ok=false; if(rsel==='true'&&rel!=='true') ok=false; if(rsel==='false'&&rel!=='false') ok=false; if(recentOnly && !recent) ok=false; row.style.display=ok?'':'none';var textRowId=row.dataset.textRowId;if(textRowId){var textRow=document.getElementById(textRowId);if(textRow){textRow.style.display='none';}}});});}document.addEventListener('DOMContentLoaded', function(){refreshRecentBadges(); filterTables();});</script><style>body{font-family:Segoe UI,Arial,sans-serif;background:#f4f6fa;color:#1f1f1f;margin:0;padding:20px;}h1,h2{font-family:Inter,Segoe UI,Arial,sans-serif;}table{width:100%;border-collapse:collapse;margin-bottom:20px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,0.08);}th,td{border:1px solid #d6dde6;padding:8px;text-align:left;}th{background:#1f497d;color:#fff;cursor:pointer;position:relative;}th:hover{background:#16406b;}tr:nth-child(even){background:#f9fbff;}tr.recent-row[data-relevance='true']{background:#ebfff5;border-left:4px solid #1fa76b;}button{background:#1f4e79;color:#fff;border:none;border-radius:4px;padding:5px 9px;cursor:pointer;}button:hover{background:#12325a;} .controls{margin:0 0 10px;display:flex;gap:8px;flex-wrap:wrap;} .controls input,.controls select{padding:6px 8px;border-radius:4px;border:1px solid #ccc;} .recent-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dff7ea;color:#0f6b42;margin-left:8px;} .stale-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#eef1f6;color:#53637d;margin-left:8px;}pre{background:#eef3ff;border:1px solid #cdd5e8;padding:10px;border-radius:5px;white-space:pre-wrap;word-break:break-word;}</style></head><body><h1>Edesky results (cyklo, navrh, oop) — generated 2026-12-17T12:46:46.792638+00:00Z</h1>
 <div class="controls"><label>Filtr text: <input id="filter-q" type="text" oninput="filterTables()" placeholder="hledat..." /></label><label>Relevance: <select id="filter-relevance" onchange="filterTables()"><option value="all">vše</option><option value="true">jen true</option><option value="false">jen false</option></select></label><label><input id="filter-recent" type="checkbox" onchange="filterTables()" checked /> jen posledních 30 dní</label></div><h2>Dashboard 109 Praha 1</h2>
 <table id="table-109" class="sortable" data-asc="false" border=1 cellpadding=6>
 <tr><th onclick="sortTable('table-109',0)">Datum vytvoření 🔽</th><th onclick="sortTable('table-109',1)">Edesky ID</th><th onclick="sortTable('table-109',2)">Název zápisu</th><th onclick="sortTable('table-109',3)">Vyhledaná klíčová slova</th><th onclick="sortTable('table-109',4)">Relevantní pro cyklistiku</th><th onclick="sortTable('table-109',5)">Nalezené výrazy</th><th onclick="sortTable('table-109',6)">Příloha</th><th onclick="sortTable('table-109',7)">Text přílohy</th><th>Odkaz</th></tr>
@@ -1772259,6 +1772259,828 @@ KSÚS Středočeského kraje
 Spolek přátel dopravy, z.s.
 
 </pre><br><button onclick="toggle('text-1043-40443688')">Zpět</button></td></tr>
+<tr style="font-weight:bold" data-created-at="2026-11-27 00:21:10 +0100" data-relevance="false" data-text="veřejná vyhláška - návrh opatření obecné povahy pro stanovení místní úpravy provozu na pozemních komunikacích, komunikace ii/508 
+spis. zn.:            -muri
+č.j.:            -muri/osad                  
+                   26.11.2026
+č.ev.:            
+vyřizuje: marie růžičková dis.
+obec hrusice
+ke hřišti 142
+251 66 hrusice
+         
+                     veřejná vyhláška
+oznámení o návrhu opatření obecné povahy pro stanovení místní úpravy provozu na pozemních 
+komunikacích
+a výzva k uplatnění připomínek a námitek
+odbor správních agend a dopravy městského úřadu v říčanech jako příslušný orgán státní správy           
+ve věcech provozu na pozemních komunikacích dle § 124 odst. 6 zákona č. 361/2000 sb., o provozu    
+na pozemních komunikacích, ve znění pozdějších předpisů, (dále jen „zákon o silničním provozu“) 
+ve smyslu § 77 odst. 1   písm. c) zákona o silničním provozu, vyjádření policie čr křpsk di praha venkov 
+- jih ze dne 19.11.2026, č.j. krps-299971-2/čj-2026-011406, vyjádření ksús středočeského kraje ze 
+dne 30.10.2026, č.j. 7265/26/ksús/kht/pic, na základě § 171 a násl. § 173 zákona č. 500/2004 sb. 
+správní řád, ve znění pozdějších předpisů (dále jen „správní řád“), předkládá návrh opatření obecné 
+povahy pro
+stanovení místní úpravy provozu na pozemní komunikaci
+místo: 
+pozemní komunikace ii/508 v úseku od nadjezdu nad dálnici d1 po křížení 
+s ulicí hubačovská v k. ú. hrusice, mirošovice u říčan
+důvod:
+snížení maximální povolené rychlosti na 70 km/hod a zákaz předjíždění 
+v místech, kde je zvýšený počet chodců ve vozovce a vozidel vjíždějících na pozemní komunikaci ze 
+sousedních nemovitostí nebo místních komunikacích 
+dopravní značení: 
+b 20a
+nejvyšší dovolená rychlost „70“
+b 21a
+zákaz předjíždění
+odstraní se:
+b 20a
+nejvyšší dovolená rychlost „70“
+a 12a
+chodci 
+
+č. ev.:            
+2
+dopravní značení bude provedeno dle zpracování dopravně inženýrského opatření, které 
+vypracovala obec hrusice 
+- viz. příloha 
+podmínky:
+- dopravní značení bude provedeno podle přiložené situace odbornou firmou. 
+- dopravní značení a dopravní zařízení bude instalováno v souladu s vyhláškou č. 294/2015 sb., kterou 
+se provádějí pravidla provozu na pozemních komunikacích, dle čsn en 12899-1, čsn en 1436, dle tp 
+65 „zásady pro dopravní značení na pozemních komunikacích“, tp 133 „zásady pro vodorovné 
+dopravní značení na pozemních komunikacích“.
+odůvodnění
+odbor správních agend a dopravy městského úřadu v říčanech jako příslušný orgán státní správy 
+obdržel dne 20.11.2026 podnět od žadatele obec hrusice, ke hřišti 142, 251 66 hrusice, ič: 00240222, 
+o vydání stanovení místní úpravy provozu na pozemní komunikaci ii/508 v úseku od nadjezdu nad 
+dálnici d1 po křížení s ulicí hubačovská v k. ú. hrusice, mirošovice u říčan. důvodem stanovení místní 
+úpravy provozu spočívající ke snížení maximální povolené rychlosti na 70 km/hod a zákazu předjíždění 
+v místech, kde je zvýšený počet chodců a vozidel vjíždějících na pozemní komunikaci ze sousedních 
+nemovitostí nebo místních komunikacích.
+k návrhu místní úpravy provozu vydal dotčený orgán policie čr, krajské ředitelství policie 
+středočeského kraje, územní odbor praha venkov - jih, di, stanovisko ze dne 19.11.2026, č.j. krps-
+299971-2/čj-2026-011406. součástí podnětu bylo také stanovisko ksús středočeského kraje ze dne 
+30.10.2026, č.j. 7265/26/ksús/kht/pic.
+odbor správních agend a dopravy městského úřadu v říčanech jako příslušný orgán státní správy 
+podnět ke stanovení místní úpravy provozu shledal důvodným a pro místní úpravu provozu na pozemní 
+komunikaci ii/508 v úseku od nadjezdu nad dálnici d1 po křížení s ulicí hubačovská v k. ú. hrusice, 
+mirošovice u říčan vydal návrh, neboť s ohledem na bezpečnost silničního provozu a osob byla 
+navržena úprava předmětného dopravního značení. navržené dopravní opatření považuje měú 
+říčany, odbor správních agend a dopravy, za smysluplné, přiměřené a proporcionální, odpovídá 
+obecným požadavkům na bezpečnost silničního provozu.
+vzhledem k tomu, že stanovení místní úpravy provozu dle žádosti splňuje všechny požadavky právních 
+předpisů a při jejím posuzování nebyla zjištěna žádná skutečnost, která by stanovení místní úpravy 
+provozu znemožnila, ssú na jejím základě vypracoval návrh oop.
+poučení
+   v souladu s ust. § 172 odst. 4 správního řádu může kdokoli k návrhu uplatnit písemné připomínky, 
+jestliže se domnívá, že jeho práva a povinnosti mohou být tímto opatřením přímo dotčeny. v souladu 
+s dikcí ust. § 172 odst. 5 správního řádu mohou k tomuto návrhu podat písemné odůvodněné námitky 
+vlastníci nemovitostí, jejichž práva, povinnosti nebo zájmy mohou být tímto návrhem přímo dotčeni.
+   připomínky a námitky lze uplatnit u odboru správních agend a dopravy městského úřadu v říčanech, 
+komenského nám. 1619, 251 01 říčany ve lhůtě 30 dnů ode dne zveřejnění. zmeškání úkonu nelze 
+prominout.
+odbor správních agend a dopravy městského úřadu v říčanech a policie čr krajské ředitelství policie 
+středočeského kraje si vyhrazuje právo toto ustanovení změnit, upravit, doplnit, popřípadě zrušit, 
+
+č. ev.:            
+3
+pokud si to bude vyžadovat veřejný zájem nebo v případě, že dopravní značení bude umístěno 
+v rozporu se stanovenými podmínkami.
+        marie růžičková dis. 
+    oprávněná úřední osoba 
+    „otisk úředního razítka“
+přílohy:
+- dle textu
+toto oznámení musí být vyvěšeno po dobu 15 dnů.
+vyvěšeno dne: …………………………………… sejmuto dne: ……………………………………..
+razítko a podpis orgánu, který potvrzuje vyvěšení a sejmutí:
+s žádostí o zveřejnění na úřední desce:
+obec hrusice
+obec mirošovice
+město říčany  
+obdrží:
+adresát 
+policie čr di praha venkov – jih
+ksús středočeského kraje
+
+" data-title="Veřejná vyhláška - návrh opatření obecné povahy pro stanovení místní úpravy provozu na pozemních komunikacích, komunikace II/508" data-keywords="navrh" data-attachment="DZ_Hrusice,_II_508_-_návrh" data-text-row-id="text-1043-40509282"><td>2026-11-27 00:21:10 +0100</td><td>40509282</td><td>Veřejná vyhláška - návrh opatření obecné povahy pro stanovení místní úpravy provozu na pozemních komunikacích, komunikace II/508<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td>DZ_Hrusice,_II_508_-_návrh</td><td><button onclick="toggle('text-1043-40509282')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/40509282">odkaz</a></td></tr>
+<tr id="text-1043-40509282" class="text-row" style="display:none"><td colspan="9"><pre>
+Spis. zn.:            -MURI
+Č.j.:            -MURI/OSAD                  
+                   26.11.2026
+Č.ev.:            
+Vyřizuje: Marie Růžičková DiS.
+Obec Hrusice
+Ke Hřišti 142
+251 66 Hrusice
+         
+                     VEŘEJNÁ VYHLÁŠKA
+oznámení o návrhu opatření obecné povahy pro stanovení místní úpravy provozu na pozemních 
+komunikacích
+a výzva k uplatnění připomínek a námitek
+Odbor správních agend a dopravy Městského úřadu v Říčanech jako příslušný orgán státní správy           
+ve věcech provozu na pozemních komunikacích dle § 124 odst. 6 zákona č. 361/2000 Sb., o provozu    
+na pozemních komunikacích, ve znění pozdějších předpisů, (dále jen „zákon o silničním provozu“) 
+ve smyslu § 77 odst. 1   písm. c) zákona o silničním provozu, vyjádření Policie ČR KŘPSK DI Praha venkov 
+- JIH ze dne 19.11.2026, č.j. KRPS-299971-2/ČJ-2026-011406, vyjádření KSÚS Středočeského kraje ze 
+dne 30.10.2026, č.j. 7265/26/KSÚS/KHT/PIC, na základě § 171 a násl. § 173 zákona č. 500/2004 Sb. 
+správní řád, ve znění pozdějších předpisů (dále jen „správní řád“), předkládá návrh opatření obecné 
+povahy pro
+stanovení místní úpravy provozu na pozemní komunikaci
+Místo: 
+pozemní komunikace II/508 v úseku od nadjezdu nad dálnici D1 po křížení 
+s ulicí Hubačovská v k. ú. Hrusice, Mirošovice u Říčan
+Důvod:
+snížení maximální povolené rychlosti na 70 km/hod a zákaz předjíždění 
+v místech, kde je zvýšený počet chodců ve vozovce a vozidel vjíždějících na pozemní komunikaci ze 
+sousedních nemovitostí nebo místních komunikacích 
+Dopravní značení: 
+B 20a
+nejvyšší dovolená rychlost „70“
+B 21a
+zákaz předjíždění
+Odstraní se:
+B 20a
+nejvyšší dovolená rychlost „70“
+A 12a
+chodci 
+
+Č. ev.:            
+2
+Dopravní značení bude provedeno dle zpracování Dopravně inženýrského opatření, které 
+vypracovala obec Hrusice 
+- viz. příloha 
+Podmínky:
+- Dopravní značení bude provedeno podle přiložené situace odbornou firmou. 
+- Dopravní značení a dopravní zařízení bude instalováno v souladu s vyhláškou č. 294/2015 Sb., kterou 
+se provádějí pravidla provozu na pozemních komunikacích, dle ČSN EN 12899-1, ČSN EN 1436, dle TP 
+65 „Zásady pro dopravní značení na pozemních komunikacích“, TP 133 „zásady pro vodorovné 
+dopravní značení na pozemních komunikacích“.
+Odůvodnění
+Odbor správních agend a dopravy Městského úřadu v Říčanech jako příslušný orgán státní správy 
+obdržel dne 20.11.2026 podnět od žadatele Obec Hrusice, Ke Hřišti 142, 251 66 Hrusice, IČ: 00240222, 
+o vydání stanovení místní úpravy provozu na pozemní komunikaci II/508 v úseku od nadjezdu nad 
+dálnici D1 po křížení s ulicí Hubačovská v k. ú. Hrusice, Mirošovice u Říčan. Důvodem stanovení místní 
+úpravy provozu spočívající ke snížení maximální povolené rychlosti na 70 km/hod a zákazu předjíždění 
+v místech, kde je zvýšený počet chodců a vozidel vjíždějících na pozemní komunikaci ze sousedních 
+nemovitostí nebo místních komunikacích.
+K návrhu místní úpravy provozu vydal dotčený orgán Policie ČR, Krajské ředitelství Policie 
+Středočeského kraje, územní odbor Praha venkov - JIH, DI, stanovisko ze dne 19.11.2026, č.j. KRPS-
+299971-2/ČJ-2026-011406. Součástí podnětu bylo také stanovisko KSÚS Středočeského kraje ze dne 
+30.10.2026, č.j. 7265/26/KSÚS/KHT/PIC.
+Odbor správních agend a dopravy Městského úřadu v Říčanech jako příslušný orgán státní správy 
+podnět ke stanovení místní úpravy provozu shledal důvodným a pro místní úpravu provozu na pozemní 
+komunikaci II/508 v úseku od nadjezdu nad dálnici D1 po křížení s ulicí Hubačovská v k. ú. Hrusice, 
+Mirošovice u Říčan vydal návrh, neboť s ohledem na bezpečnost silničního provozu a osob byla 
+navržena úprava předmětného dopravního značení. Navržené dopravní opatření považuje MěÚ 
+Říčany, Odbor správních agend a dopravy, za smysluplné, přiměřené a proporcionální, odpovídá 
+obecným požadavkům na bezpečnost silničního provozu.
+Vzhledem k tomu, že stanovení místní úpravy provozu dle žádosti splňuje všechny požadavky právních 
+předpisů a při jejím posuzování nebyla zjištěna žádná skutečnost, která by stanovení místní úpravy 
+provozu znemožnila, SSÚ na jejím základě vypracoval návrh OOP.
+Poučení
+   V souladu s ust. § 172 odst. 4 správního řádu může kdokoli k návrhu uplatnit písemné připomínky, 
+jestliže se domnívá, že jeho práva a povinnosti mohou být tímto opatřením přímo dotčeny. V souladu 
+s dikcí ust. § 172 odst. 5 správního řádu mohou k tomuto návrhu podat písemné odůvodněné námitky 
+vlastníci nemovitostí, jejichž práva, povinnosti nebo zájmy mohou být tímto návrhem přímo dotčeni.
+   Připomínky a námitky lze uplatnit u Odboru správních agend a dopravy Městského úřadu v Říčanech, 
+Komenského nám. 1619, 251 01 Říčany ve lhůtě 30 dnů ode dne zveřejnění. Zmeškání úkonu nelze 
+prominout.
+Odbor správních agend a dopravy Městského úřadu v Říčanech a Policie ČR Krajské ředitelství Policie 
+Středočeského kraje si vyhrazuje právo toto ustanovení změnit, upravit, doplnit, popřípadě zrušit, 
+
+Č. ev.:            
+3
+pokud si to bude vyžadovat veřejný zájem nebo v případě, že dopravní značení bude umístěno 
+v rozporu se stanovenými podmínkami.
+        Marie Růžičková DiS. 
+    oprávněná úřední osoba 
+    „otisk úředního razítka“
+Přílohy:
+- dle textu
+Toto oznámení musí být vyvěšeno po dobu 15 dnů.
+Vyvěšeno dne: …………………………………… Sejmuto dne: ……………………………………..
+Razítko a podpis orgánu, který potvrzuje vyvěšení a sejmutí:
+S žádostí o zveřejnění na úřední desce:
+Obec Hrusice
+Obec Mirošovice
+Město Říčany  
+Obdrží:
+Adresát 
+Policie ČR DI Praha venkov – JIH
+KSÚS Středočeského kraje
+
+</pre><br><button onclick="toggle('text-1043-40509282')">Zpět</button></td></tr>
+<tr style="font-weight:bold" data-created-at="2026-11-27 05:35:30 +0100" data-relevance="false" data-text="návrh rozpočtu na rok 2027-svazek obcí pod beckovem 
+návrh rozpočtu na rok 2027 – svazek obcí pod beckovem  
+par. 
+položka  
+text 
+ 
+ 
+ 
+ 
+schválený rozpočet 2026 
+upravený rozpočet 2026  
+návrh rozpočtu 2027 
+příjmy (v kč) 
+4121 
+ 
+neinvestiční přijaté transfery od obcí 
+           4 737 733,00 
+ 
+ 
+5 082 233,00 
+ 
+         36 348 280,00 
+ 
+4221 
+ 
+investiční přijaté transfery od obcí 
+           1 262 267,00 
+ 
+ 
+6 000 000,00                            18 500 000,00 
+  
+4222 
+ 
+investiční přijaté transfery od krajů         
+            0,00 
+ 
+            10 000 000,00 
+ 
+ 
+            0,00 
+ 
+ 
+ 
+4116   
+ostatní neinvestiční přijaté transfery ze sr 
+            0,00 
+ 
+ 
+ 
+ 0,00 
+ 
+           6 000 000,00 
+ 
+ 
+4216 
+ 
+ostatní investiční přijaté transfery ze sr      122 000 000,00  
+ 
+            24 373 253,00                            14 000 000,00 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+    
+ 
+ 
+ 
+příjmy celkem  
+ 
+ 
+      128 000 000,00 
+ 
+            45 455 486,00 
+ 
+        74 848 280,00 
+výdaje (v kč) 
+3113 
+5xxx 
+ 
+neinvestiční výdaje 
+ 
+ 
+            4 737 733,00 
+ 
+ 
+5 113 486,00 
+ 
+        42 348 280,00 
+ 
+3113 
+6xxx 
+ 
+výstavba zš 
+ 
+ 
+ 
+       122 000 000,00 
+                        282 440 445,90 
+ 
+        14 000 000,00 
+ 
+ 
+ 
+ 
+ 
+ 
+výdaje celkem   
+ 
+ 
+       126 737 733,00 
+ 
+          287 553 931,90 
+ 
+        56 348 280,00 
+ 
+ 
+   
+ 
+financování (v kč) 
+8115   
+změny stavu krátkodobých prostředků  
+na bankovních účtech   
+ 
+          
+             0,00 
+ 
+          117 220 253,00                                             0,00 
+8123   
+dlouhodobé přijaté půjčené prostředky  
+             0,00   
+                        130 878 192,90 
+                                        0,00 
+8124 
+uhrazené splátky dlouhodobých přijatých 
+půjčených prostředků  
+ 
+         - 1 262 267,00 
+    
+           - 6 000 000,00  
+                    - 18 500 000,0 
+ 
+ 
+               
+ 
+     
+mgr. jan havlíček v.r., předseda svazku 
+
+" data-title="Návrh rozpočtu na rok 2027-Svazek obcí pod Beckovem" data-keywords="navrh" data-attachment="návrh rozpočtu na rok 2027-svazek obcí pod beckovem.pdf, (dokument PDF, 124 kB)" data-text-row-id="text-1043-40527246"><td>2026-11-27 05:35:30 +0100</td><td>40527246</td><td>Návrh rozpočtu na rok 2027-Svazek obcí pod Beckovem<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td>návrh rozpočtu na rok 2027-svazek obcí pod beckovem.pdf, (dokument PDF, 124 kB)</td><td><button onclick="toggle('text-1043-40527246')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/40527246">odkaz</a></td></tr>
+<tr id="text-1043-40527246" class="text-row" style="display:none"><td colspan="9"><pre>
+NÁVRH ROZPOČTU NA ROK 2027 – SVAZEK OBCÍ POD BECKOVEM  
+Par. 
+Položka  
+Text 
+ 
+ 
+ 
+ 
+Schválený rozpočet 2026 
+Upravený rozpočet 2026  
+Návrh rozpočtu 2027 
+Příjmy (v Kč) 
+4121 
+ 
+Neinvestiční přijaté transfery od obcí 
+           4 737 733,00 
+ 
+ 
+5 082 233,00 
+ 
+         36 348 280,00 
+ 
+4221 
+ 
+Investiční přijaté transfery od obcí 
+           1 262 267,00 
+ 
+ 
+6 000 000,00                            18 500 000,00 
+  
+4222 
+ 
+Investiční přijaté transfery od krajů         
+            0,00 
+ 
+            10 000 000,00 
+ 
+ 
+            0,00 
+ 
+ 
+ 
+4116   
+Ostatní neinvestiční přijaté transfery ze SR 
+            0,00 
+ 
+ 
+ 
+ 0,00 
+ 
+           6 000 000,00 
+ 
+ 
+4216 
+ 
+Ostatní investiční přijaté transfery ze SR      122 000 000,00  
+ 
+            24 373 253,00                            14 000 000,00 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+    
+ 
+ 
+ 
+Příjmy celkem  
+ 
+ 
+      128 000 000,00 
+ 
+            45 455 486,00 
+ 
+        74 848 280,00 
+Výdaje (v Kč) 
+3113 
+5xxx 
+ 
+Neinvestiční výdaje 
+ 
+ 
+            4 737 733,00 
+ 
+ 
+5 113 486,00 
+ 
+        42 348 280,00 
+ 
+3113 
+6xxx 
+ 
+Výstavba ZŠ 
+ 
+ 
+ 
+       122 000 000,00 
+                        282 440 445,90 
+ 
+        14 000 000,00 
+ 
+ 
+ 
+ 
+ 
+ 
+Výdaje celkem   
+ 
+ 
+       126 737 733,00 
+ 
+          287 553 931,90 
+ 
+        56 348 280,00 
+ 
+ 
+   
+ 
+Financování (v Kč) 
+8115   
+Změny stavu krátkodobých prostředků  
+na bankovních účtech   
+ 
+          
+             0,00 
+ 
+          117 220 253,00                                             0,00 
+8123   
+Dlouhodobé přijaté půjčené prostředky  
+             0,00   
+                        130 878 192,90 
+                                        0,00 
+8124 
+Uhrazené splátky dlouhodobých přijatých 
+půjčených prostředků  
+ 
+         - 1 262 267,00 
+    
+           - 6 000 000,00  
+                    - 18 500 000,0 
+ 
+ 
+               
+ 
+     
+Mgr. Jan Havlíček v.r., předseda Svazku 
+
+</pre><br><button onclick="toggle('text-1043-40527246')">Zpět</button></td></tr>
+<tr style="font-weight:bold" data-created-at="2026-11-27 05:35:31 +0100" data-relevance="false" data-text="návrh střednědobého výhledu rozpočtu na roky 2027-2029 - svazek obcí pod beckovem 
+návrh střednědobého výhledu rozpočtu na roky 2027 – 2029 svazek obcí pod beckovem 
+par. 
+položka  
+text 
+ 
+ 
+ 
+ 
+ 
+ 
+2027 
+ 
+ 
+      2028 
+ 
+ 
+       2029 
+ 
+příjmy (v kč) 
+4121 
+ 
+neinvestiční přijaté transfery od obcí 
+ 
+   36 348 280,00    
+   
+33 000 000,00  
+ 
+33 000 000,00 
+ 
+4221 
+ 
+investiční přijaté transfery od obcí 
+ 
+   18 500 000,00 
+ 
+23 000 000,00  
+ 
+23 000 000,00 
+ 
+4116 
+ 
+ostatní neinvestiční transfery ze sr 
+ 
+     6 000 000,00  
+ 
+ 
+   0,00  
+ 
+ 
+   0,00 
+ 
+ 
+     
+ 
+4216 
+ 
+ostatní investiční přijaté transfery ze sr 
+   14 000 000,00 
+ 
+ 
+   0,00  
+ 
+ 
+   0,00 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+    
+ 
+ 
+ 
+příjmy celkem  
+ 
+ 
+                 74 848 280,00  
+ 
+56 000 000,00  
+ 
+56 000 000,00 
+ 
+výdaje (v kč) 
+3113 
+5xxx 
+ 
+neinvestiční výdaje 
+ 
+ 
+                 42 348 280,00  
+ 
+ 33 000 000,00   
+             33 000 000,00 
+3113 
+6xxx 
+ 
+výstavba zš 
+ 
+ 
+ 
+                 14 000 000,00                      
+ 
+    0,00  
+ 
+ 
+  0,00  
+ 
+ 
+ 
+ 
+výdaje celkem   
+ 
+ 
+                 56 348 280,00  
+ 
+33 000 000,00  
+             33 000 000,00 
+ 
+financování (v kč) 
+ 
+                    
+8124 
+uhrazené splátky dlouhodobých přijatých            - 18 500 000,00 
+             - 23 000 000,00   
+          - 23 000 000,00 
+ 
+půjčených prostředků 
+ 
+ 
+
+ 
+ 
+ 
+               
+ 
+     
+ 
+mgr. jan havlíček, předseda svazku 
+
+" data-title="Návrh střednědobého výhledu rozpočtu na roky 2027-2029 - Svazek obcí pod Beckovem" data-keywords="navrh" data-attachment="návrh střednědobého výhledu rozpočtu na roky 2027-2029 svazek obcí pod beckovem.pdf, (dokument PDF, 120 kB)" data-text-row-id="text-1043-40527247"><td>2026-11-27 05:35:31 +0100</td><td>40527247</td><td>Návrh střednědobého výhledu rozpočtu na roky 2027-2029 - Svazek obcí pod Beckovem<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td>návrh střednědobého výhledu rozpočtu na roky 2027-2029 svazek obcí pod beckovem.pdf, (dokument PDF, 120 kB)</td><td><button onclick="toggle('text-1043-40527247')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/40527247">odkaz</a></td></tr>
+<tr id="text-1043-40527247" class="text-row" style="display:none"><td colspan="9"><pre>
+NÁVRH STŘEDNĚDOBÉHO VÝHLEDU ROZPOČTU NA ROKY 2027 – 2029 SVAZEK OBCÍ POD BECKOVEM 
+Par. 
+Položka  
+Text 
+ 
+ 
+ 
+ 
+ 
+ 
+2027 
+ 
+ 
+      2028 
+ 
+ 
+       2029 
+ 
+Příjmy (v Kč) 
+4121 
+ 
+Neinvestiční přijaté transfery od obcí 
+ 
+   36 348 280,00    
+   
+33 000 000,00  
+ 
+33 000 000,00 
+ 
+4221 
+ 
+Investiční přijaté transfery od obcí 
+ 
+   18 500 000,00 
+ 
+23 000 000,00  
+ 
+23 000 000,00 
+ 
+4116 
+ 
+Ostatní neinvestiční transfery ze SR 
+ 
+     6 000 000,00  
+ 
+ 
+   0,00  
+ 
+ 
+   0,00 
+ 
+ 
+     
+ 
+4216 
+ 
+Ostatní investiční přijaté transfery ze SR 
+   14 000 000,00 
+ 
+ 
+   0,00  
+ 
+ 
+   0,00 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+    
+ 
+ 
+ 
+Příjmy celkem  
+ 
+ 
+                 74 848 280,00  
+ 
+56 000 000,00  
+ 
+56 000 000,00 
+ 
+Výdaje (v Kč) 
+3113 
+5xxx 
+ 
+Neinvestiční výdaje 
+ 
+ 
+                 42 348 280,00  
+ 
+ 33 000 000,00   
+             33 000 000,00 
+3113 
+6xxx 
+ 
+Výstavba ZŠ 
+ 
+ 
+ 
+                 14 000 000,00                      
+ 
+    0,00  
+ 
+ 
+  0,00  
+ 
+ 
+ 
+ 
+Výdaje celkem   
+ 
+ 
+                 56 348 280,00  
+ 
+33 000 000,00  
+             33 000 000,00 
+ 
+Financování (v Kč) 
+ 
+                    
+8124 
+Uhrazené splátky dlouhodobých přijatých            - 18 500 000,00 
+             - 23 000 000,00   
+          - 23 000 000,00 
+ 
+půjčených prostředků 
+ 
+ 
+
+ 
+ 
+ 
+               
+ 
+     
+ 
+Mgr. Jan Havlíček, předseda Svazku 
+
+</pre><br><button onclick="toggle('text-1043-40527247')">Zpět</button></td></tr>
 <tr style="font-weight:bold" data-created-at="2026-11-27 06:36:23 +0100" data-relevance="false" data-text="56_26_svazek obcí pod beckovem_návrh výhledu na 2027-2029 
 návrh střednědobého výhledu rozpočtu na roky 2027 – 2029 svazek obcí pod beckovem 
 par. 
@@ -1849501,36 +1850323,18 @@ Sousední obce
  
 
 </pre><br><button onclick="toggle('text-1043-42066540')">Zpět</button></td></tr>
-<tr style="font-weight:bold" data-created-at="2026-12-17 13:10:41 +0100" data-relevance="false" data-text="návrh rozpočtu na rok 2026 
-
-" data-title="Návrh rozpočtu na rok 2026" data-keywords="navrh" data-attachment="Rozpocet_seskupenyk zverejnění.pdf" data-text-row-id="text-1043-42102859"><td>2026-12-17 13:10:41 +0100</td><td>42102859</td><td>Návrh rozpočtu na rok 2026<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td>Rozpocet_seskupenyk zverejnění.pdf</td><td><button onclick="toggle('text-1043-42102859')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/42102859">odkaz</a></td></tr>
-<tr id="text-1043-42102859" class="text-row" style="display:none"><td colspan="9"><pre>
-
-</pre><br><button onclick="toggle('text-1043-42102859')">Zpět</button></td></tr>
 <tr style="font-weight:bold" data-created-at="2026-12-17 13:10:42 +0100" data-relevance="false" data-text="návrh střednědobého výhledu rozpočtu na roky 2026-2028 
 
 " data-title="Návrh střednědobého výhledu rozpočtu na roky 2026-2028" data-keywords="navrh" data-attachment="Strednedoby_vyhled_ro.pdf" data-text-row-id="text-1043-42102860"><td>2026-12-17 13:10:42 +0100</td><td>42102860</td><td>Návrh střednědobého výhledu rozpočtu na roky 2026-2028<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td>Strednedoby_vyhled_ro.pdf</td><td><button onclick="toggle('text-1043-42102860')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/42102860">odkaz</a></td></tr>
 <tr id="text-1043-42102860" class="text-row" style="display:none"><td colspan="9"><pre>
 
 </pre><br><button onclick="toggle('text-1043-42102860')">Zpět</button></td></tr>
-<tr style="font-weight:bold" data-created-at="2026-12-17 13:10:44 +0100" data-relevance="false" data-text="návrh závěrečného účtu obce zlonín za rok 2025 
-
-" data-title="Návrh závěrečného účtu Obce Zlonín za rok 2025" data-keywords="navrh" data-attachment="Vykaz_zisku_a_ztraty_2025-12.pdf" data-text-row-id="text-1043-42102863"><td>2026-12-17 13:10:44 +0100</td><td>42102863</td><td>Návrh závěrečného účtu Obce Zlonín za rok 2025<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td>Vykaz_zisku_a_ztraty_2025-12.pdf</td><td><button onclick="toggle('text-1043-42102863')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/42102863">odkaz</a></td></tr>
-<tr id="text-1043-42102863" class="text-row" style="display:none"><td colspan="9"><pre>
-
-</pre><br><button onclick="toggle('text-1043-42102863')">Zpět</button></td></tr>
 <tr style="font-weight:bold" data-created-at="2026-12-17 13:10:50 +0100" data-relevance="false" data-text="návrh rozpočtu na rok 2027 - svazek obcí pod beckovem 
 
 " data-title="Návrh rozpočtu na rok 2027 - Svazek obcí Pod Beckovem" data-keywords="navrh" data-attachment="Pod Beckovem_NÁVRH ROZPOČTU NA ROK 2027.pdf" data-text-row-id="text-1043-42102874"><td>2026-12-17 13:10:50 +0100</td><td>42102874</td><td>Návrh rozpočtu na rok 2027 - Svazek obcí Pod Beckovem<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td>Pod Beckovem_NÁVRH ROZPOČTU NA ROK 2027.pdf</td><td><button onclick="toggle('text-1043-42102874')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/42102874">odkaz</a></td></tr>
 <tr id="text-1043-42102874" class="text-row" style="display:none"><td colspan="9"><pre>
 
 </pre><br><button onclick="toggle('text-1043-42102874')">Zpět</button></td></tr>
-<tr style="font-weight:bold" data-created-at="2026-12-17 13:10:50 +0100" data-relevance="false" data-text="návrh střednědobého výhledu rozpočtu na roky 2027-2029 svazek obcí pod beckovem 
-
-" data-title="Návrh střednědobého výhledu rozpočtu na roky 2027-2029 Svazek obcí pod Beckovem" data-keywords="navrh" data-attachment="Pod Beckovem_NÁVRH SVR NA 2027-2029.pdf" data-text-row-id="text-1043-42102873"><td>2026-12-17 13:10:50 +0100</td><td>42102873</td><td>Návrh střednědobého výhledu rozpočtu na roky 2027-2029 Svazek obcí pod Beckovem<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td>Pod Beckovem_NÁVRH SVR NA 2027-2029.pdf</td><td><button onclick="toggle('text-1043-42102873')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/42102873">odkaz</a></td></tr>
-<tr id="text-1043-42102873" class="text-row" style="display:none"><td colspan="9"><pre>
-
-</pre><br><button onclick="toggle('text-1043-42102873')">Zpět</button></td></tr>
 <tr style="font-weight:bold" data-created-at="2026-12-17 13:16:55 +0100" data-relevance="false" data-text="veřejná vzhláška - veřejné projednání návrhu změny č.2 úrp 
 
 " data-title="Veřejná vzhláška - veřejné projednání návrhu Změny č.2 ÚRP" data-keywords="navrh" data-attachment="VV - veřejné projednání návrhu Změny č.2 ÚRP" data-text-row-id="text-1043-42103229"><td>2026-12-17 13:16:55 +0100</td><td>42103229</td><td>Veřejná vzhláška - veřejné projednání návrhu Změny č.2 ÚRP<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td>VV - veřejné projednání návrhu Změny č.2 ÚRP</td><td><button onclick="toggle('text-1043-42103229')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/42103229">odkaz</a></td></tr>
@@ -1996660,9 +1997464,6 @@ sídlo: Zborovská č. p. 13, 150 00 Praha 5
 <tr style="font-weight:bold" data-created-at="2026-11-15 00:05:33 +0100" data-relevance="false" data-text="černošice - oznámení o zveřejnění návrhu územního opatření o stavební uzávěře ve vymezeném území, černošice - dolní mokropsy " data-title="Černošice - Oznámení o zveřejnění návrhu územního opatření o stavební uzávěře ve vymezeném území, Černošice - Dolní Mokropsy" data-keywords="navrh" data-attachment="" data-text-row-id=""><td>2026-11-15 00:05:33 +0100</td><td>39391698</td><td>Černošice - Oznámení o zveřejnění návrhu územního opatření o stavební uzávěře ve vymezeném území, Černošice - Dolní Mokropsy<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td></td><td></td><td><a href="https://edesky.cz/dokument/39391698">odkaz</a></td></tr>
 <tr style="font-weight:bold" data-created-at="2026-11-15 00:05:33 +0100" data-relevance="false" data-text="chýně - oznámení o zveřejnění návrhu zprávy o uplatňování územního plánu chýně za období 2021 - 2026 " data-title="Chýně - Oznámení o zveřejnění návrhu Zprávy o uplatňování Územního plánu Chýně za období 2021 - 2026" data-keywords="navrh" data-attachment="" data-text-row-id=""><td>2026-11-15 00:05:33 +0100</td><td>39391699</td><td>Chýně - Oznámení o zveřejnění návrhu Zprávy o uplatňování Územního plánu Chýně za období 2021 - 2026<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td></td><td></td><td><a href="https://edesky.cz/dokument/39391699">odkaz</a></td></tr>
 <tr style="font-weight:bold" data-created-at="2026-11-15 00:05:33 +0100" data-relevance="false" data-text="červený újezd - návrh stanovení místní provozu na pozemních komunikacích na silnici č. iii/0056, ulic na dráze a za statkem a na pozemcích parc. č. 660 a 304/2 " data-title="Červený Újezd - návrh stanovení místní provozu na pozemních komunikacích na silnici č. III/0056, ulic Na Dráze a Za Statkem a na pozemcích parc. č. 660 a 304/2" data-keywords="navrh" data-attachment="" data-text-row-id=""><td>2026-11-15 00:05:33 +0100</td><td>39391713</td><td>Červený Újezd - návrh stanovení místní provozu na pozemních komunikacích na silnici č. III/0056, ulic Na Dráze a Za Statkem a na pozemcích parc. č. 660 a 304/2<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td></td><td></td><td><a href="https://edesky.cz/dokument/39391713">odkaz</a></td></tr>
-<tr style="font-weight:bold" data-created-at="2026-11-15 00:05:33 +0100" data-relevance="false" data-text="dolní břežany - návrh stanovení místní úpravy provozu na veřejně přístupné účelové komunikaci (dále jen vpúk) „dolní břežany - parkoviště prodejny penny umístěné na pozemcích parc. č. 241/195, 241/191 a 241/192 " data-title="Dolní Břežany - návrh stanovení místní úpravy provozu na veřejně přístupné účelové komunikaci (dále jen VPÚK) „Dolní Břežany - parkoviště prodejny PENNY umístěné na pozemcích parc. č. 241/195, 241/191 a 241/192" data-keywords="navrh" data-attachment="" data-text-row-id=""><td>2026-11-15 00:05:33 +0100</td><td>39391728</td><td>Dolní Břežany - návrh stanovení místní úpravy provozu na veřejně přístupné účelové komunikaci (dále jen VPÚK) „Dolní Břežany - parkoviště prodejny PENNY umístěné na pozemcích parc. č. 241/195, 241/191 a 241/192<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td></td><td></td><td><a href="https://edesky.cz/dokument/39391728">odkaz</a></td></tr>
-<tr style="font-weight:bold" data-created-at="2026-11-15 00:05:33 +0100" data-relevance="false" data-text="velké přílepy - návrh stanovení místní úpravy provozu na pozemní komunikaci na místní komunikaci ulice okružní " data-title="Velké Přílepy - návrh stanovení místní úpravy provozu na pozemní komunikaci na místní komunikaci ulice Okružní" data-keywords="navrh" data-attachment="" data-text-row-id=""><td>2026-11-15 00:05:33 +0100</td><td>39391735</td><td>Velké Přílepy - návrh stanovení místní úpravy provozu na pozemní komunikaci na místní komunikaci ulice Okružní<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td></td><td></td><td><a href="https://edesky.cz/dokument/39391735">odkaz</a></td></tr>
-<tr style="font-weight:bold" data-created-at="2026-11-15 00:05:33 +0100" data-relevance="false" data-text="jesenice u prahy - návrh stanovení místní úpravy provozu na pozemních komunikacích na místní komunikaci (dále jen mk) ul. průhonická, zdiměřická, u parku, sadová, racková, čejková a plavecká " data-title="Jesenice u Prahy - návrh stanovení místní úpravy provozu na pozemních komunikacích na místní komunikaci (dále jen MK) ul. Průhonická, Zdiměřická, U parku, Sadová, Racková, Čejková a Plavecká" data-keywords="navrh" data-attachment="" data-text-row-id=""><td>2026-11-15 00:05:33 +0100</td><td>39391737</td><td>Jesenice u Prahy - návrh stanovení místní úpravy provozu na pozemních komunikacích na místní komunikaci (dále jen MK) ul. Průhonická, Zdiměřická, U parku, Sadová, Racková, Čejková a Plavecká<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td></td><td></td><td><a href="https://edesky.cz/dokument/39391737">odkaz</a></td></tr>
 <tr style="font-weight:bold" data-created-at="2026-11-15 00:05:34 +0100" data-relevance="false" data-text="oznámení návrhu opatření obecné povahy_litovicko šárecký potok_stanovení záplavových území " data-title="Oznámení návrhu opatření obecné povahy_Litovicko Šárecký potok_stanovení záplavových území" data-keywords="navrh" data-attachment="" data-text-row-id=""><td>2026-11-15 00:05:34 +0100</td><td>39391748</td><td>Oznámení návrhu opatření obecné povahy_Litovicko Šárecký potok_stanovení záplavových území<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td></td><td></td><td><a href="https://edesky.cz/dokument/39391748">odkaz</a></td></tr>
 <tr style="font-weight:bold" data-created-at="2026-11-15 00:05:34 +0100" data-relevance="false" data-text="úřad pro civilní letectví - návrh oop - ochranné pásmo leteckého radiového zaměřovače vdf pa100 letiště praha (lkpr) " data-title="Úřad pro civilní letectví - Návrh OOP - Ochranné pásmo Leteckého radiového zaměřovače VDF PA100 Letiště Praha (LKPR)" data-keywords="navrh, oop" data-attachment="" data-text-row-id=""><td>2026-11-15 00:05:34 +0100</td><td>39391750</td><td>Úřad pro civilní letectví - Návrh OOP - Ochranné pásmo Leteckého radiového zaměřovače VDF PA100 Letiště Praha (LKPR)<span class='recent-badge'>Nedávno</span></td><td>navrh, oop</td><td>false</td><td></td><td></td><td></td><td><a href="https://edesky.cz/dokument/39391750">odkaz</a></td></tr>
 <tr style="font-weight:bold" data-created-at="2026-11-16 16:38:59 +0100" data-relevance="false" data-text="návrh rozpočtu dso údolí vltavy na rok 2027 
@@ -2069883,6 +2070684,24 @@ Vokoři dne 10 -12- 2076
 m rozpočtu je výdaj cel
 
 </pre><br><button onclick="toggle('text-1044-42019332')">Zpět</button></td></tr>
+<tr style="font-weight:bold" data-created-at="2026-12-17 13:29:29 +0100" data-relevance="false" data-text="návrh rozpočtu dso na rok 2026 
+
+" data-title="Návrh rozpočtu DSO na rok 2026" data-keywords="navrh" data-attachment="Návrh rozpočtu DSO na rok 2026" data-text-row-id="text-1044-42103702"><td>2026-12-17 13:29:29 +0100</td><td>42103702</td><td>Návrh rozpočtu DSO na rok 2026<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td>Návrh rozpočtu DSO na rok 2026</td><td><button onclick="toggle('text-1044-42103702')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/42103702">odkaz</a></td></tr>
+<tr id="text-1044-42103702" class="text-row" style="display:none"><td colspan="9"><pre>
+
+</pre><br><button onclick="toggle('text-1044-42103702')">Zpět</button></td></tr>
+<tr style="font-weight:bold" data-created-at="2026-12-17 13:29:30 +0100" data-relevance="false" data-text="návrh střednědobého výhledu dso 2026-2028 
+
+" data-title="Návrh střednědobého výhledu DSO 2026-2028" data-keywords="navrh" data-attachment="Návrh střednědobého výhledu DSO 2026-2028" data-text-row-id="text-1044-42103703"><td>2026-12-17 13:29:30 +0100</td><td>42103703</td><td>Návrh střednědobého výhledu DSO 2026-2028<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td>Návrh střednědobého výhledu DSO 2026-2028</td><td><button onclick="toggle('text-1044-42103703')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/42103703">odkaz</a></td></tr>
+<tr id="text-1044-42103703" class="text-row" style="display:none"><td colspan="9"><pre>
+
+</pre><br><button onclick="toggle('text-1044-42103703')">Zpět</button></td></tr>
+<tr style="font-weight:bold" data-created-at="2026-12-17 13:29:36 +0100" data-relevance="false" data-text="vrané nad vltavou - návrh stanovení místní úpravy provozu na komunikaci silnici č. iii/1043 a místní komunikaci ul. nádražní 
+
+" data-title="Vrané nad Vltavou - návrh stanovení místní úpravy provozu na komunikaci silnici č. III/1043 a místní komunikaci ul. Nádražní" data-keywords="navrh" data-attachment="2026-DIO2.pdf" data-text-row-id="text-1044-42103710"><td>2026-12-17 13:29:36 +0100</td><td>42103710</td><td>Vrané nad Vltavou - návrh stanovení místní úpravy provozu na komunikaci silnici č. III/1043 a místní komunikaci ul. Nádražní<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td>2026-DIO2.pdf</td><td><button onclick="toggle('text-1044-42103710')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/42103710">odkaz</a></td></tr>
+<tr id="text-1044-42103710" class="text-row" style="display:none"><td colspan="9"><pre>
+
+</pre><br><button onclick="toggle('text-1044-42103710')">Zpět</button></td></tr>
 </table>
 <h2>Dashboard 1186 MČ Praha - Čakovice</h2>
 <table id="table-1186" class="sortable" data-asc="false" border=1 cellpadding=6>
