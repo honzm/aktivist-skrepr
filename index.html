@@ -1,5 +1,5 @@
 <!doctype html>
-<html><head><meta charset='utf-8'><title>Edesky results (cyklo, navrh, oop)</title><script>function parseCreatedDate(value){if(!value){return null;}var d=new Date(value);if(Number.isNaN(d.getTime())){var iso = value.trim(); if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) { d = new Date(iso + 'T00:00:00Z'); } else if (/^\d{4}-\d{2}-\d{2}T/.test(iso)) { d = new Date(iso); } else { return null;}}return d;}function ageInDays(value, now){var created=parseCreatedDate(value); if(!created || Number.isNaN(created.getTime())) return null; var diff = now.getTime() - created.getTime(); return Math.max(0, Math.floor(diff / 86400000));}function toggle(id){var e=document.getElementById(id);if(e.style.display=='none'){e.style.display='table-row';}else{e.style.display='none';}}function sortTable(tableId,col){var table=document.getElementById(tableId);var tbody=table.tBodies[0];var rows=Array.from(tbody.rows).filter(r=>!r.classList.contains('hidden-text')&&!r.classList.contains('text-row'));var asc=table.dataset.asc==='true'?false:true;rows.sort((a,b)=>{var x=(a.dataset.valueForSort||a.cells[col]?.innerText||'').trim().toLowerCase();var y=(b.dataset.valueForSort||b.cells[col]?.innerText||'').trim().toLowerCase();var xn=parseFloat(x.replace(/[^0-9\.]/g,''));var yn=parseFloat(y.replace(/[^0-9\.]/g,''));if(!isNaN(xn)&&!isNaN(yn)){x=xn;y=yn;}if(x<y)return asc?-1:1; if(x>y)return asc?1:-1; return 0;});rows.forEach(r=>tbody.appendChild(r));table.dataset.asc=asc;};function refreshRecentBadges(){var now=new Date();document.querySelectorAll('tr[data-created-at]').forEach(function(row){var value=row.dataset.createdAt || row.getAttribute('data-created-at');var days=ageInDays(value, now);var badge=row.querySelector('.recent-badge');if(!badge) return;var recent = days !== null && days <= 30;var rel=(row.dataset.relevance||'').toLowerCase();badge.textContent = recent ? 'Nedávno (' + days + 'd)' : 'Starší (' + (days===null ? '—' : days + 'd') + ')';badge.classList.toggle('recent-badge', recent);badge.classList.toggle('stale-badge', !recent);row.classList.toggle('recent-row', recent && rel === 'true');});}function filterTables(){var q=document.getElementById('filter-q').value.toLowerCase();var rsel=document.getElementById('filter-relevance').value;var recentOnly=document.getElementById('filter-recent').checked;var tables=document.querySelectorAll('table.sortable');tables.forEach(table=>{Array.from(table.tBodies[0].rows).forEach(row=>{if(row.classList.contains('hidden-text')||row.classList.contains('text-row')) return;var text=(row.dataset.title||'')+' '+(row.dataset.text||'')+' '+(row.dataset.keywords||'')+' '+(row.dataset.attachment||'');var rel=(row.dataset.relevance||'').toLowerCase();var createdAt=row.dataset.createdAt || row.getAttribute('data-created-at');var days=ageInDays(createdAt, new Date());var recent = days !== null && days <= 30;var ok=true; if(q && text.toLowerCase().indexOf(q)===-1) ok=false; if(rsel==='true'&&rel!=='true') ok=false; if(rsel==='false'&&rel!=='false') ok=false; if(recentOnly && !recent) ok=false; row.style.display=ok?'':'none';var textRowId=row.dataset.textRowId;if(textRowId){var textRow=document.getElementById(textRowId);if(textRow){textRow.style.display='none';}}});});}document.addEventListener('DOMContentLoaded', function(){refreshRecentBadges(); filterTables();});</script><style>body{font-family:Segoe UI,Arial,sans-serif;background:#f4f6fa;color:#1f1f1f;margin:0;padding:20px;}h1,h2{font-family:Inter,Segoe UI,Arial,sans-serif;}table{width:100%;border-collapse:collapse;margin-bottom:20px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,0.08);}th,td{border:1px solid #d6dde6;padding:8px;text-align:left;}th{background:#1f497d;color:#fff;cursor:pointer;position:relative;}th:hover{background:#16406b;}tr:nth-child(even){background:#f9fbff;}tr.recent-row[data-relevance='true']{background:#ebfff5;border-left:4px solid #1fa76b;}button{background:#1f4e79;color:#fff;border:none;border-radius:4px;padding:5px 9px;cursor:pointer;}button:hover{background:#12325a;} .controls{margin:0 0 10px;display:flex;gap:8px;flex-wrap:wrap;} .controls input,.controls select{padding:6px 8px;border-radius:4px;border:1px solid #ccc;} .recent-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dff7ea;color:#0f6b42;margin-left:8px;} .stale-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#eef1f6;color:#53637d;margin-left:8px;}pre{background:#eef3ff;border:1px solid #cdd5e8;padding:10px;border-radius:5px;white-space:pre-wrap;word-break:break-word;}</style></head><body><h1>Edesky results (cyklo, navrh, oop) — generated 2026-12-20T11:58:33.721077+00:00Z</h1>
+<html><head><meta charset='utf-8'><title>Edesky results (cyklo, navrh, oop)</title><script>function parseCreatedDate(value){if(!value){return null;}var d=new Date(value);if(Number.isNaN(d.getTime())){var iso = value.trim(); if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) { d = new Date(iso + 'T00:00:00Z'); } else if (/^\d{4}-\d{2}-\d{2}T/.test(iso)) { d = new Date(iso); } else { return null;}}return d;}function ageInDays(value, now){var created=parseCreatedDate(value); if(!created || Number.isNaN(created.getTime())) return null; var diff = now.getTime() - created.getTime(); return Math.max(0, Math.floor(diff / 86400000));}function toggle(id){var e=document.getElementById(id);if(e.style.display=='none'){e.style.display='table-row';}else{e.style.display='none';}}function sortTable(tableId,col){var table=document.getElementById(tableId);var tbody=table.tBodies[0];var rows=Array.from(tbody.rows).filter(r=>!r.classList.contains('hidden-text')&&!r.classList.contains('text-row'));var asc=table.dataset.asc==='true'?false:true;rows.sort((a,b)=>{var x=(a.dataset.valueForSort||a.cells[col]?.innerText||'').trim().toLowerCase();var y=(b.dataset.valueForSort||b.cells[col]?.innerText||'').trim().toLowerCase();var xn=parseFloat(x.replace(/[^0-9\.]/g,''));var yn=parseFloat(y.replace(/[^0-9\.]/g,''));if(!isNaN(xn)&&!isNaN(yn)){x=xn;y=yn;}if(x<y)return asc?-1:1; if(x>y)return asc?1:-1; return 0;});rows.forEach(r=>tbody.appendChild(r));table.dataset.asc=asc;};function refreshRecentBadges(){var now=new Date();document.querySelectorAll('tr[data-created-at]').forEach(function(row){var value=row.dataset.createdAt || row.getAttribute('data-created-at');var days=ageInDays(value, now);var badge=row.querySelector('.recent-badge');if(!badge) return;var recent = days !== null && days <= 30;var rel=(row.dataset.relevance||'').toLowerCase();badge.textContent = recent ? 'Nedávno (' + days + 'd)' : 'Starší (' + (days===null ? '—' : days + 'd') + ')';badge.classList.toggle('recent-badge', recent);badge.classList.toggle('stale-badge', !recent);row.classList.toggle('recent-row', recent && rel === 'true');});}function filterTables(){var q=document.getElementById('filter-q').value.toLowerCase();var rsel=document.getElementById('filter-relevance').value;var recentOnly=document.getElementById('filter-recent').checked;var tables=document.querySelectorAll('table.sortable');tables.forEach(table=>{Array.from(table.tBodies[0].rows).forEach(row=>{if(row.classList.contains('hidden-text')||row.classList.contains('text-row')) return;var text=(row.dataset.title||'')+' '+(row.dataset.text||'')+' '+(row.dataset.keywords||'')+' '+(row.dataset.attachment||'');var rel=(row.dataset.relevance||'').toLowerCase();var createdAt=row.dataset.createdAt || row.getAttribute('data-created-at');var days=ageInDays(createdAt, new Date());var recent = days !== null && days <= 30;var ok=true; if(q && text.toLowerCase().indexOf(q)===-1) ok=false; if(rsel==='true'&&rel!=='true') ok=false; if(rsel==='false'&&rel!=='false') ok=false; if(recentOnly && !recent) ok=false; row.style.display=ok?'':'none';var textRowId=row.dataset.textRowId;if(textRowId){var textRow=document.getElementById(textRowId);if(textRow){textRow.style.display='none';}}});});}document.addEventListener('DOMContentLoaded', function(){refreshRecentBadges(); filterTables();});</script><style>body{font-family:Segoe UI,Arial,sans-serif;background:#f4f6fa;color:#1f1f1f;margin:0;padding:20px;}h1,h2{font-family:Inter,Segoe UI,Arial,sans-serif;}table{width:100%;border-collapse:collapse;margin-bottom:20px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,0.08);}th,td{border:1px solid #d6dde6;padding:8px;text-align:left;}th{background:#1f497d;color:#fff;cursor:pointer;position:relative;}th:hover{background:#16406b;}tr:nth-child(even){background:#f9fbff;}tr.recent-row[data-relevance='true']{background:#ebfff5;border-left:4px solid #1fa76b;}button{background:#1f4e79;color:#fff;border:none;border-radius:4px;padding:5px 9px;cursor:pointer;}button:hover{background:#12325a;} .controls{margin:0 0 10px;display:flex;gap:8px;flex-wrap:wrap;} .controls input,.controls select{padding:6px 8px;border-radius:4px;border:1px solid #ccc;} .recent-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dff7ea;color:#0f6b42;margin-left:8px;} .stale-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#eef1f6;color:#53637d;margin-left:8px;}pre{background:#eef3ff;border:1px solid #cdd5e8;padding:10px;border-radius:5px;white-space:pre-wrap;word-break:break-word;}</style></head><body><h1>Edesky results (cyklo, navrh, oop) — generated 2026-12-21T14:43:37.874118+00:00Z</h1>
 <div class="controls"><label>Filtr text: <input id="filter-q" type="text" oninput="filterTables()" placeholder="hledat..." /></label><label>Relevance: <select id="filter-relevance" onchange="filterTables()"><option value="all">vše</option><option value="true">jen true</option><option value="false">jen false</option></select></label><label><input id="filter-recent" type="checkbox" onchange="filterTables()" checked /> jen posledních 30 dní</label></div><h2>Dashboard 109 Praha 1</h2>
 <table id="table-109" class="sortable" data-asc="false" border=1 cellpadding=6>
 <tr><th onclick="sortTable('table-109',0)">Datum vytvoření 🔽</th><th onclick="sortTable('table-109',1)">Edesky ID</th><th onclick="sortTable('table-109',2)">Název zápisu</th><th onclick="sortTable('table-109',3)">Vyhledaná klíčová slova</th><th onclick="sortTable('table-109',4)">Relevantní pro cyklistiku</th><th onclick="sortTable('table-109',5)">Nalezené výrazy</th><th onclick="sortTable('table-109',6)">Příloha</th><th onclick="sortTable('table-109',7)">Text přílohy</th><th>Odkaz</th></tr>
@@ -110611,6 +110611,526 @@ nDL0UHuasema M řiČM
 po.
 
 </pre><br><button onclick="toggle('text-116-42135788')">Zpět</button></td></tr>
+<tr style="font-weight:bold" data-created-at="2026-12-20 13:28:18 +0100" data-relevance="false" data-text="oop - stanovení místní úpravy provozu na pozemních komunikací - modřanská, šífářská, p4 
+sp
+sp
+tramvajová zastávka hodkovičky
+odvodňovací žlab
+0,30
+koš
+a1-04
+ij4a
+ip22
+pozor!
+           pruhu
+           bus v jízdním
+           zastávka
+ip20a
+pouze taxi se
+zákazníkem
+taxi
+mp, izs
+ip6
+ip6
+ij4a
+modřanská
+mezi vodami
+šífařská
+mezi vodami
+c4a
+c4a
+ip6
+ip6
+ip6
+ip6
+tsk
+tsk
+4
+1
+2
+3
+a1-02
+ij4a
+ij4a
+bus
+bus
+bus
+bus
+ij9
+stk
+komunikace k2a (iii.třída) 
+komunikace k2b (iii.třída) 
+chodník k7 (iv. třída)  
+sp
+sp
+tramvajová zastávka hodkovičky
+odvodňovací žlab
+0,30
+c4c
+p4
+p4
+p4
+c4a
+c4a
+c4a
+c4a
+ip4b
+ij7
+ij7
+is6b
+nusle
+záběhlice
+městský okruh
+strašnice
+2 200m
+6t
+m
+3,9
+m
+3,9
+p 2
+p 2
+p 2
+p 2
+ij9
+stk
+koš
+zmenšená dz na vo
+ip20a
+pouze taxi se
+zákazníkem
+taxi
+mp, izs
+vjezd povolen
+ip20a
+pouze taxi se
+zákazníkem
+taxi
+mp, izs
+vjezd povolen
+a1-04
+ij4a
+ip22
+pozor!
+           pruhu
+           bus v jízdním
+           zastávka
+ip22
+pozor!
+           pruhu
+           bus v jízdním
+           zastávka
+ip20a
+pouze taxi se
+zákazníkem
+taxi
+mp, izs
+ij4a
+modřanská
+modřanská
+modřanská
+modřanská
+č.s. exilu
+c4a
+c4a
+ip6
+ip6
+ip6
+ip6
+ip20a
+pouze taxi se
+zákazníkem
+taxi
+mp, izs
+vjezd povolen
+a1-02
+e13
+130 m e13
+popis
+220 m
+ij4a
+ij4a
+bus
+bus
+bus
+bus
+ij9
+stk
+legenda
+současný stav
+polohopis - zaměření
+katastr - imip
+so 101 komunikace
+situace dz
+d.1.2.5
+1: 250, 1:500
+návrh
+obruba chodníková abo 15-10
+obruba chodníková abo 15-10 - zapuštěná
+obruba op3 - zapuštěná
+obruba op3
+obruba op4- zapuštěná
+obruba op4
+uliční vpust
+hodkovičky nad řekou 
+koordinované akce:
+hodkovičky tram zastávka
+obruba abo 2-15 - zapuštěná
+obruba abo 2-15
+obruba op3 - znovuosazená původní
+nové definitivní vodorovné značení (vdz)
+povrch - vozovka asfalt
+povrch - chodník - litý asfalt
+povrch - chodník - beton. dlažba 
+povrch - vozovka - běžná údržba, asfaltový kryt
+povrch - chodník hmatné prvky dlažba
+povrch - úprava zeleně 
+povrch - chodník lemování - beton. dlažba hladká 
+povrch - chodník kontrastní pás
+osa komunikace
+stavebník:
+stavba:
+výkres:
+místo stavby:
+vypracoval:
+číslo výkresu:
+měřítko:
+kontrola:
+zak. číslo:
+datum vyprac.:
+stupeň:
+dopravní   a  inženýrské  projekty,
+projektová,   inženýrská   a   konzultační   kancelář
+na záhonech 27 / 884,  141 00  praha 4                                          ičo 48592722
+dipro, spol. s r.o.
+r
+ing. daniel polič, ph.d.
+rds
+ing. jan zrzavý
+09 / 2026
+26 - 104 - 08
+u michelského lesa 1581/2
+eurovia cz a.s.
+ michle, 140 00 praha 4 
+praha 4 - hodkovičky, modřany
+pid - hodkovičky, č. akce 2960188
+ing. alena fejtová
+kolektiv
+odp. projektant / hip:
+ved. projektu:
+a1-04
+označník zastávky bus
+zastávkový přístřešek
+odpadkový koš
+situace dz modřanská 1:500
+situace dz modřanská přechod 1:250
+c4a
+ip20a
+pouze taxi se
+zákazníkem
+taxi
+mp, izs
+vjezd povolen
+nově navržené provizorní sdz
+rušené sdz
+stávající vdz
+rušené vdz
+ip22
+pozor!
+           pruhu
+           bus v jízdním
+           zastávka
+ip22
+pozor!
+           pruhu
+           bus v jízdním
+           zastávka
+ip20a
+pouze taxi se
+zákazníkem
+taxi
+mp, izs
+vjezd povolen
+ssz nový základ a stožár, vč. výstroje
+ssz nové zařízení
+so 404 ssz 4.660 modřanská - přechod u zastávky hodkovičky
+e13
+220 m
+220 m
+e13 &amp;quot;130 m&amp;quot; nahrazeno e13 &amp;quot;220m&amp;quot;
+ip22
+pozor!
+           pruhu
+           bus v jízdním
+           zastávka
+dz v základní velikosti
+umístěná na st. vo
+dz v základní velikosti
+umístěná na st. vo
+dz v základní velikosti
+umístěná na st. vo
+
+" data-title="OOP - stanovení místní úpravy provozu na pozemních komunikací - Modřanská, Šífářská, P4" data-keywords="oop" data-attachment="D.1.2.5_Situace_definitivniho_DZ_2026_11_20.pdf" data-text-row-id="text-116-42284333"><td>2026-12-20 13:28:18 +0100</td><td>42284333</td><td>OOP - stanovení místní úpravy provozu na pozemních komunikací - Modřanská, Šífářská, P4<span class='recent-badge'>Nedávno</span></td><td>oop</td><td>false</td><td></td><td>D.1.2.5_Situace_definitivniho_DZ_2026_11_20.pdf</td><td><button onclick="toggle('text-116-42284333')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/42284333">odkaz</a></td></tr>
+<tr id="text-116-42284333" class="text-row" style="display:none"><td colspan="9"><pre>
+SP
+SP
+TRAMVAJOVÁ ZASTÁVKA HODKOVIČKY
+Odvodňovací žlab
+0,30
+KOŠ
+A1-04
+IJ4a
+IP22
+POZOR!
+           PRUHU
+           BUS V JÍZDNÍM
+           ZASTÁVKA
+IP20a
+POUZE TAXI SE
+ZÁKAZNÍKEM
+TAXI
+MP, IZS
+IP6
+IP6
+IJ4a
+MODŘANSKÁ
+MEZI VODAMI
+ŠÍFAŘSKÁ
+MEZI VODAMI
+C4a
+C4a
+IP6
+IP6
+IP6
+IP6
+TSK
+TSK
+4
+1
+2
+3
+A1-02
+IJ4a
+IJ4a
+BUS
+BUS
+BUS
+BUS
+IJ9
+STK
+KOMUNIKACE K2a (III.TŘÍDA) 
+KOMUNIKACE K2b (III.TŘÍDA) 
+chodník K7 (IV. TŘÍDA)  
+SP
+SP
+TRAMVAJOVÁ ZASTÁVKA HODKOVIČKY
+Odvodňovací žlab
+0,30
+C4c
+P4
+P4
+P4
+C4a
+C4a
+C4a
+C4a
+IP4b
+IJ7
+IJ7
+IS6b
+NUSLE
+ZÁBĚHLICE
+MĚSTSKÝ OKRUH
+STRAŠNICE
+2 200m
+6t
+m
+3,9
+m
+3,9
+P 2
+P 2
+P 2
+P 2
+IJ9
+STK
+KOŠ
+ZMENŠENÁ DZ NA VO
+IP20a
+POUZE TAXI SE
+ZÁKAZNÍKEM
+TAXI
+MP, IZS
+VJEZD POVOLEN
+IP20a
+POUZE TAXI SE
+ZÁKAZNÍKEM
+TAXI
+MP, IZS
+VJEZD POVOLEN
+A1-04
+IJ4a
+IP22
+POZOR!
+           PRUHU
+           BUS V JÍZDNÍM
+           ZASTÁVKA
+IP22
+POZOR!
+           PRUHU
+           BUS V JÍZDNÍM
+           ZASTÁVKA
+IP20a
+POUZE TAXI SE
+ZÁKAZNÍKEM
+TAXI
+MP, IZS
+IJ4a
+MODŘANSKÁ
+MODŘANSKÁ
+MODŘANSKÁ
+MODŘANSKÁ
+Č.S. EXILU
+C4a
+C4a
+IP6
+IP6
+IP6
+IP6
+IP20a
+POUZE TAXI SE
+ZÁKAZNÍKEM
+TAXI
+MP, IZS
+VJEZD POVOLEN
+A1-02
+E13
+130 m E13
+Popis
+220 m
+IJ4a
+IJ4a
+BUS
+BUS
+BUS
+BUS
+IJ9
+STK
+LEGENDA
+SOUČASNÝ STAV
+POLOHOPIS - ZAMĚŘENÍ
+KATASTR - IMIP
+SO 101 Komunikace
+Situace DZ
+D.1.2.5
+1: 250, 1:500
+NÁVRH
+OBRUBA CHODNÍKOVÁ ABO 15-10
+OBRUBA CHODNÍKOVÁ ABO 15-10 - ZAPUŠTĚNÁ
+OBRUBA OP3 - ZAPUŠTĚNÁ
+OBRUBA OP3
+OBRUBA OP4- ZAPUŠTĚNÁ
+OBRUBA OP4
+ULIČNÍ VPUST
+HODKOVIČKY NAD ŘEKOU 
+KOORDINOVANÉ AKCE:
+HODKOVIČKY TRAM ZASTÁVKA
+OBRUBA ABO 2-15 - ZAPUŠTĚNÁ
+OBRUBA ABO 2-15
+OBRUBA OP3 - znovuosazená původní
+NOVÉ DEFINITIVNÍ VODOROVNÉ ZNAČENÍ (VDZ)
+POVRCH - VOZOVKA ASFALT
+POVRCH - CHODNÍK - LITÝ ASFALT
+POVRCH - CHODNÍK - BETON. DLAŽBA 
+POVRCH - VOZOVKA - BĚŽNÁ ÚDRŽBA, ASFALTOVÝ KRYT
+POVRCH - CHODNÍK HMATNÉ PRVKY DLAŽBA
+POVRCH - ÚPRAVA ZELENĚ 
+POVRCH - CHODNÍK LEMOVÁNÍ - BETON. DLAŽBA HLADKÁ 
+POVRCH - CHODNÍK KONTRASTNÍ PÁS
+OSA KOMUNIKACE
+Stavebník:
+Stavba:
+Výkres:
+Místo stavby:
+Vypracoval:
+Číslo výkresu:
+Měřítko:
+Kontrola:
+Zak. číslo:
+Datum vyprac.:
+Stupeň:
+Dopravní   a  inženýrské  projekty,
+projektová,   inženýrská   a   konzultační   kancelář
+Na Záhonech 27 / 884,  141 00  Praha 4                                          IČO 48592722
+DIPRO, spol. s r.o.
+R
+Ing. Daniel Polič, Ph.D.
+RDS
+Ing. Jan Zrzavý
+09 / 2026
+26 - 104 - 08
+U Michelského lesa 1581/2
+EUROVIA CZ a.s.
+ Michle, 140 00 Praha 4 
+Praha 4 - Hodkovičky, Modřany
+PID - Hodkovičky, č. akce 2960188
+Ing. Alena Fejtová
+kolektiv
+Odp. projektant / HIP:
+Ved. projektu:
+A1-04
+OZNAČNÍK ZASTÁVKY BUS
+ZASTÁVKOVÝ PŘÍSTŘEŠEK
+ODPADKOVÝ KOŠ
+SITUACE DZ MODŘANSKÁ 1:500
+SITUACE DZ MODŘANSKÁ PŘECHOD 1:250
+C4a
+IP20a
+POUZE TAXI SE
+ZÁKAZNÍKEM
+TAXI
+MP, IZS
+VJEZD POVOLEN
+NOVĚ NAVRŽENÉ PROVIZORNÍ SDZ
+RUŠENÉ SDZ
+STÁVAJÍCÍ VDZ
+RUŠENÉ VDZ
+IP22
+POZOR!
+           PRUHU
+           BUS V JÍZDNÍM
+           ZASTÁVKA
+IP22
+POZOR!
+           PRUHU
+           BUS V JÍZDNÍM
+           ZASTÁVKA
+IP20a
+POUZE TAXI SE
+ZÁKAZNÍKEM
+TAXI
+MP, IZS
+VJEZD POVOLEN
+SSZ NOVÝ ZÁKLAD A STOŽÁR, VČ. VÝSTROJE
+SSZ NOVÉ ZAŘÍZENÍ
+SO 404 SSZ 4.660 Modřanská - přechod u zastávky Hodkovičky
+E13
+220 m
+220 m
+E13 &amp;quot;130 m&amp;quot; nahrazeno E13 &amp;quot;220m&amp;quot;
+IP22
+POZOR!
+           PRUHU
+           BUS V JÍZDNÍM
+           ZASTÁVKA
+DZ V ZÁKLADNÍ VELIKOSTI
+UMÍSTĚNÁ NA st. VO
+DZ V ZÁKLADNÍ VELIKOSTI
+UMÍSTĚNÁ NA st. VO
+DZ V ZÁKLADNÍ VELIKOSTI
+UMÍSTĚNÁ NA st. VO
+
+</pre><br><button onclick="toggle('text-116-42284333')">Zpět</button></td></tr>
 </table>
 <h2>Dashboard 117 Praha 5</h2>
 <table id="table-117" class="sortable" data-asc="false" border=1 cellpadding=6>
@@ -2023945,7 +2024465,6 @@ sídlo: Zborovská č. p. 13, 150 00 Praha 5
 <tr style="font-weight:bold" data-created-at="2026-11-15 00:05:33 +0100" data-relevance="false" data-text="návrh stanovení místní úpravy provozu na pozemní komunikaci na silnici č. iii/24013 v k. ú. tursko a úholičky " data-title="Návrh stanovení místní úpravy provozu na pozemní komunikaci na silnici č. III/24013 v k. ú. Tursko a Úholičky" data-keywords="navrh" data-attachment="" data-text-row-id=""><td>2026-11-15 00:05:33 +0100</td><td>39391738</td><td>Návrh stanovení místní úpravy provozu na pozemní komunikaci na silnici č. III/24013 v k. ú. Tursko a Úholičky<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td></td><td></td><td><a href="https://edesky.cz/dokument/39391738">odkaz</a></td></tr>
 <tr style="font-weight:bold" data-created-at="2026-11-15 00:05:33 +0100" data-relevance="false" data-text="jesenice u prahy - návrh stanovení místní úpravy provozu na pozemních komunikacích na místní komunikaci (dále jen mk) ul. průhonická, zdiměřická, u parku, sadová, racková, čejková a plavecká " data-title="Jesenice u Prahy - návrh stanovení místní úpravy provozu na pozemních komunikacích na místní komunikaci (dále jen MK) ul. Průhonická, Zdiměřická, U parku, Sadová, Racková, Čejková a Plavecká" data-keywords="navrh" data-attachment="" data-text-row-id=""><td>2026-11-15 00:05:33 +0100</td><td>39391737</td><td>Jesenice u Prahy - návrh stanovení místní úpravy provozu na pozemních komunikacích na místní komunikaci (dále jen MK) ul. Průhonická, Zdiměřická, U parku, Sadová, Racková, Čejková a Plavecká<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td></td><td></td><td><a href="https://edesky.cz/dokument/39391737">odkaz</a></td></tr>
 <tr style="font-weight:bold" data-created-at="2026-11-15 00:05:33 +0100" data-relevance="false" data-text="velké přílepy - návrh stanovení místní úpravy provozu na pozemní komunikaci na místní komunikaci ulice okružní " data-title="Velké Přílepy - návrh stanovení místní úpravy provozu na pozemní komunikaci na místní komunikaci ulice Okružní" data-keywords="navrh" data-attachment="" data-text-row-id=""><td>2026-11-15 00:05:33 +0100</td><td>39391735</td><td>Velké Přílepy - návrh stanovení místní úpravy provozu na pozemní komunikaci na místní komunikaci ulice Okružní<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td></td><td></td><td><a href="https://edesky.cz/dokument/39391735">odkaz</a></td></tr>
-<tr style="font-weight:bold" data-created-at="2026-11-15 00:05:33 +0100" data-relevance="false" data-text="dolní břežany - návrh stanovení místní úpravy provozu na veřejně přístupné účelové komunikaci (dále jen vpúk) „dolní břežany - parkoviště prodejny penny umístěné na pozemcích parc. č. 241/195, 241/191 a 241/192 " data-title="Dolní Břežany - návrh stanovení místní úpravy provozu na veřejně přístupné účelové komunikaci (dále jen VPÚK) „Dolní Břežany - parkoviště prodejny PENNY umístěné na pozemcích parc. č. 241/195, 241/191 a 241/192" data-keywords="navrh" data-attachment="" data-text-row-id=""><td>2026-11-15 00:05:33 +0100</td><td>39391728</td><td>Dolní Břežany - návrh stanovení místní úpravy provozu na veřejně přístupné účelové komunikaci (dále jen VPÚK) „Dolní Břežany - parkoviště prodejny PENNY umístěné na pozemcích parc. č. 241/195, 241/191 a 241/192<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td></td><td></td><td><a href="https://edesky.cz/dokument/39391728">odkaz</a></td></tr>
 <tr style="font-weight:bold" data-created-at="2026-11-15 00:05:34 +0100" data-relevance="false" data-text="úřad pro civilní letectví - návrh oop - ochranné pásmo leteckého radiového zaměřovače vdf pa100 letiště praha (lkpr) " data-title="Úřad pro civilní letectví - Návrh OOP - Ochranné pásmo Leteckého radiového zaměřovače VDF PA100 Letiště Praha (LKPR)" data-keywords="navrh, oop" data-attachment="" data-text-row-id=""><td>2026-11-15 00:05:34 +0100</td><td>39391750</td><td>Úřad pro civilní letectví - Návrh OOP - Ochranné pásmo Leteckého radiového zaměřovače VDF PA100 Letiště Praha (LKPR)<span class='recent-badge'>Nedávno</span></td><td>navrh, oop</td><td>false</td><td></td><td></td><td></td><td><a href="https://edesky.cz/dokument/39391750">odkaz</a></td></tr>
 <tr style="font-weight:bold" data-created-at="2026-11-15 00:05:34 +0100" data-relevance="false" data-text="oznámení návrhu opatření obecné povahy_litovicko šárecký potok_stanovení záplavových území " data-title="Oznámení návrhu opatření obecné povahy_Litovicko Šárecký potok_stanovení záplavových území" data-keywords="navrh" data-attachment="" data-text-row-id=""><td>2026-11-15 00:05:34 +0100</td><td>39391748</td><td>Oznámení návrhu opatření obecné povahy_Litovicko Šárecký potok_stanovení záplavových území<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td></td><td></td><td><a href="https://edesky.cz/dokument/39391748">odkaz</a></td></tr>
 <tr style="font-weight:bold" data-created-at="2026-11-16 16:38:59 +0100" data-relevance="false" data-text="rozpočtový výhled dso údolí vltavy na 2027 - 2029 návrh 
@@ -2097560,6 +2098079,60 @@ Situace DZ A
 KOPÍROVÁNÍ A ROZMNOŽOVÁNÍ POUZE PO PŘEDCHOZÍM SOUHLASU MPM RESTAV s.r.o,
 
 </pre><br><button onclick="toggle('text-1044-42214647')">Zpět</button></td></tr>
+<tr style="font-weight:bold" data-created-at="2026-12-21 06:31:38 +0100" data-relevance="false" data-text="návrh programu sněmu delegátů - 4.1.2027 
+dobrovolný svazek obcí modrý vrch                                                   
+se sídlem na návsi 25, 252 19 drahelčice  
+  
+pozvánka  
+  
+dne 4.1.2027 od 11:30 hodin se v zasedací místnosti obecního úřadu drahelčice, 
+na návsi 25, drahelčice se koná 
+  
+                       „sněm delegátů“  
+  
+svazku s tímto programem:  
+1. volba předsedy, zapisovatele, ověřovatele zápisu a osoby pověřené 
+sčítáním hlasů  
+2. schválení programu  
+3. informace k výstavbě svazkové základní školy modrý vrch – dodatek č. 5 
+4. diskuse 
+  
+  
+                                                                                         
+                                                                                  ing. petra ďuranová , v. r.  
+                                                              předsedkyně svazku dso modrý vrch   
+  
+ 
+vyvěšeno: 17.12.2026 
+
+" data-title="Návrh programu sněmu delegátů - 4.1.2027" data-keywords="navrh" data-attachment="Návrh programu sněmu delegátů - 4.1.2027" data-text-row-id="text-1044-42333186"><td>2026-12-21 06:31:38 +0100</td><td>42333186</td><td>Návrh programu sněmu delegátů - 4.1.2027<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td>Návrh programu sněmu delegátů - 4.1.2027</td><td><button onclick="toggle('text-1044-42333186')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/42333186">odkaz</a></td></tr>
+<tr id="text-1044-42333186" class="text-row" style="display:none"><td colspan="9"><pre>
+DOBROVOLNÝ SVAZEK OBCÍ MODRÝ VRCH                                                   
+se sídlem Na Návsi 25, 252 19 Drahelčice  
+  
+POZVÁNKA  
+  
+Dne 4.1.2027 od 11:30 hodin se v zasedací místnosti Obecního úřadu Drahelčice, 
+Na Návsi 25, Drahelčice se koná 
+  
+                       „SNĚM DELEGÁTŮ“  
+  
+svazku s tímto programem:  
+1. Volba předsedy, zapisovatele, ověřovatele zápisu a osoby pověřené 
+sčítáním hlasů  
+2. Schválení programu  
+3. Informace k výstavbě svazkové základní školy Modrý vrch – dodatek č. 5 
+4. Diskuse 
+  
+  
+                                                                                         
+                                                                                  Ing. Petra Ďuranová , v. r.  
+                                                              předsedkyně Svazku DSO Modrý vrch   
+  
+ 
+Vyvěšeno: 17.12.2026 
+
+</pre><br><button onclick="toggle('text-1044-42333186')">Zpět</button></td></tr>
 </table>
 <h2>Dashboard 1186 MČ Praha - Čakovice</h2>
 <table id="table-1186" class="sortable" data-asc="false" border=1 cellpadding=6>
