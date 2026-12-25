@@ -1,5 +1,5 @@
 <!doctype html>
-<html><head><meta charset='utf-8'><title>Edesky results (cyklo, navrh, oop)</title><script>function parseCreatedDate(value){if(!value){return null;}var d=new Date(value);if(Number.isNaN(d.getTime())){var iso = value.trim(); if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) { d = new Date(iso + 'T00:00:00Z'); } else if (/^\d{4}-\d{2}-\d{2}T/.test(iso)) { d = new Date(iso); } else { return null;}}return d;}function ageInDays(value, now){var created=parseCreatedDate(value); if(!created || Number.isNaN(created.getTime())) return null; var diff = now.getTime() - created.getTime(); return Math.max(0, Math.floor(diff / 86400000));}function toggle(id){var e=document.getElementById(id);if(e.style.display=='none'){e.style.display='table-row';}else{e.style.display='none';}}function sortTable(tableId,col){var table=document.getElementById(tableId);var tbody=table.tBodies[0];var rows=Array.from(tbody.rows).filter(r=>!r.classList.contains('hidden-text')&&!r.classList.contains('text-row'));var asc=table.dataset.asc==='true'?false:true;rows.sort((a,b)=>{var x=(a.dataset.valueForSort||a.cells[col]?.innerText||'').trim().toLowerCase();var y=(b.dataset.valueForSort||b.cells[col]?.innerText||'').trim().toLowerCase();var xn=parseFloat(x.replace(/[^0-9\.]/g,''));var yn=parseFloat(y.replace(/[^0-9\.]/g,''));if(!isNaN(xn)&&!isNaN(yn)){x=xn;y=yn;}if(x<y)return asc?-1:1; if(x>y)return asc?1:-1; return 0;});rows.forEach(r=>tbody.appendChild(r));table.dataset.asc=asc;};function refreshRecentBadges(){var now=new Date();document.querySelectorAll('tr[data-created-at]').forEach(function(row){var value=row.dataset.createdAt || row.getAttribute('data-created-at');var days=ageInDays(value, now);var badge=row.querySelector('.recent-badge');if(!badge) return;var recent = days !== null && days <= 30;var rel=(row.dataset.relevance||'').toLowerCase();badge.textContent = recent ? 'Nedávno (' + days + 'd)' : 'Starší (' + (days===null ? '—' : days + 'd') + ')';badge.classList.toggle('recent-badge', recent);badge.classList.toggle('stale-badge', !recent);row.classList.toggle('recent-row', recent && rel === 'true');});}function filterTables(){var q=document.getElementById('filter-q').value.toLowerCase();var rsel=document.getElementById('filter-relevance').value;var recentOnly=document.getElementById('filter-recent').checked;var tables=document.querySelectorAll('table.sortable');tables.forEach(table=>{Array.from(table.tBodies[0].rows).forEach(row=>{if(row.classList.contains('hidden-text')||row.classList.contains('text-row')) return;var text=(row.dataset.title||'')+' '+(row.dataset.text||'')+' '+(row.dataset.keywords||'')+' '+(row.dataset.attachment||'');var rel=(row.dataset.relevance||'').toLowerCase();var createdAt=row.dataset.createdAt || row.getAttribute('data-created-at');var days=ageInDays(createdAt, new Date());var recent = days !== null && days <= 30;var ok=true; if(q && text.toLowerCase().indexOf(q)===-1) ok=false; if(rsel==='true'&&rel!=='true') ok=false; if(rsel==='false'&&rel!=='false') ok=false; if(recentOnly && !recent) ok=false; row.style.display=ok?'':'none';var textRowId=row.dataset.textRowId;if(textRowId){var textRow=document.getElementById(textRowId);if(textRow){textRow.style.display='none';}}});});}document.addEventListener('DOMContentLoaded', function(){refreshRecentBadges(); filterTables();});</script><style>body{font-family:Segoe UI,Arial,sans-serif;background:#f4f6fa;color:#1f1f1f;margin:0;padding:20px;}h1,h2{font-family:Inter,Segoe UI,Arial,sans-serif;}table{width:100%;border-collapse:collapse;margin-bottom:20px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,0.08);}th,td{border:1px solid #d6dde6;padding:8px;text-align:left;}th{background:#1f497d;color:#fff;cursor:pointer;position:relative;}th:hover{background:#16406b;}tr:nth-child(even){background:#f9fbff;}tr.recent-row[data-relevance='true']{background:#ebfff5;border-left:4px solid #1fa76b;}button{background:#1f4e79;color:#fff;border:none;border-radius:4px;padding:5px 9px;cursor:pointer;}button:hover{background:#12325a;} .controls{margin:0 0 10px;display:flex;gap:8px;flex-wrap:wrap;} .controls input,.controls select{padding:6px 8px;border-radius:4px;border:1px solid #ccc;} .recent-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dff7ea;color:#0f6b42;margin-left:8px;} .stale-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#eef1f6;color:#53637d;margin-left:8px;}pre{background:#eef3ff;border:1px solid #cdd5e8;padding:10px;border-radius:5px;white-space:pre-wrap;word-break:break-word;}</style></head><body><h1>Edesky results (cyklo, navrh, oop) — generated 2026-12-24T13:38:52.517719+00:00Z</h1>
+<html><head><meta charset='utf-8'><title>Edesky results (cyklo, navrh, oop)</title><script>function parseCreatedDate(value){if(!value){return null;}var d=new Date(value);if(Number.isNaN(d.getTime())){var iso = value.trim(); if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) { d = new Date(iso + 'T00:00:00Z'); } else if (/^\d{4}-\d{2}-\d{2}T/.test(iso)) { d = new Date(iso); } else { return null;}}return d;}function ageInDays(value, now){var created=parseCreatedDate(value); if(!created || Number.isNaN(created.getTime())) return null; var diff = now.getTime() - created.getTime(); return Math.max(0, Math.floor(diff / 86400000));}function toggle(id){var e=document.getElementById(id);if(e.style.display=='none'){e.style.display='table-row';}else{e.style.display='none';}}function sortTable(tableId,col){var table=document.getElementById(tableId);var tbody=table.tBodies[0];var rows=Array.from(tbody.rows).filter(r=>!r.classList.contains('hidden-text')&&!r.classList.contains('text-row'));var asc=table.dataset.asc==='true'?false:true;rows.sort((a,b)=>{var x=(a.dataset.valueForSort||a.cells[col]?.innerText||'').trim().toLowerCase();var y=(b.dataset.valueForSort||b.cells[col]?.innerText||'').trim().toLowerCase();var xn=parseFloat(x.replace(/[^0-9\.]/g,''));var yn=parseFloat(y.replace(/[^0-9\.]/g,''));if(!isNaN(xn)&&!isNaN(yn)){x=xn;y=yn;}if(x<y)return asc?-1:1; if(x>y)return asc?1:-1; return 0;});rows.forEach(r=>tbody.appendChild(r));table.dataset.asc=asc;};function refreshRecentBadges(){var now=new Date();document.querySelectorAll('tr[data-created-at]').forEach(function(row){var value=row.dataset.createdAt || row.getAttribute('data-created-at');var days=ageInDays(value, now);var badge=row.querySelector('.recent-badge');if(!badge) return;var recent = days !== null && days <= 30;var rel=(row.dataset.relevance||'').toLowerCase();badge.textContent = recent ? 'Nedávno (' + days + 'd)' : 'Starší (' + (days===null ? '—' : days + 'd') + ')';badge.classList.toggle('recent-badge', recent);badge.classList.toggle('stale-badge', !recent);row.classList.toggle('recent-row', recent && rel === 'true');});}function filterTables(){var q=document.getElementById('filter-q').value.toLowerCase();var rsel=document.getElementById('filter-relevance').value;var recentOnly=document.getElementById('filter-recent').checked;var tables=document.querySelectorAll('table.sortable');tables.forEach(table=>{Array.from(table.tBodies[0].rows).forEach(row=>{if(row.classList.contains('hidden-text')||row.classList.contains('text-row')) return;var text=(row.dataset.title||'')+' '+(row.dataset.text||'')+' '+(row.dataset.keywords||'')+' '+(row.dataset.attachment||'');var rel=(row.dataset.relevance||'').toLowerCase();var createdAt=row.dataset.createdAt || row.getAttribute('data-created-at');var days=ageInDays(createdAt, new Date());var recent = days !== null && days <= 30;var ok=true; if(q && text.toLowerCase().indexOf(q)===-1) ok=false; if(rsel==='true'&&rel!=='true') ok=false; if(rsel==='false'&&rel!=='false') ok=false; if(recentOnly && !recent) ok=false; row.style.display=ok?'':'none';var textRowId=row.dataset.textRowId;if(textRowId){var textRow=document.getElementById(textRowId);if(textRow){textRow.style.display='none';}}});});}document.addEventListener('DOMContentLoaded', function(){refreshRecentBadges(); filterTables();});</script><style>body{font-family:Segoe UI,Arial,sans-serif;background:#f4f6fa;color:#1f1f1f;margin:0;padding:20px;}h1,h2{font-family:Inter,Segoe UI,Arial,sans-serif;}table{width:100%;border-collapse:collapse;margin-bottom:20px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,0.08);}th,td{border:1px solid #d6dde6;padding:8px;text-align:left;}th{background:#1f497d;color:#fff;cursor:pointer;position:relative;}th:hover{background:#16406b;}tr:nth-child(even){background:#f9fbff;}tr.recent-row[data-relevance='true']{background:#ebfff5;border-left:4px solid #1fa76b;}button{background:#1f4e79;color:#fff;border:none;border-radius:4px;padding:5px 9px;cursor:pointer;}button:hover{background:#12325a;} .controls{margin:0 0 10px;display:flex;gap:8px;flex-wrap:wrap;} .controls input,.controls select{padding:6px 8px;border-radius:4px;border:1px solid #ccc;} .recent-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dff7ea;color:#0f6b42;margin-left:8px;} .stale-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#eef1f6;color:#53637d;margin-left:8px;}pre{background:#eef3ff;border:1px solid #cdd5e8;padding:10px;border-radius:5px;white-space:pre-wrap;word-break:break-word;}</style></head><body><h1>Edesky results (cyklo, navrh, oop) — generated 2026-12-25T13:28:34.808613+00:00Z</h1>
 <div class="controls"><label>Filtr text: <input id="filter-q" type="text" oninput="filterTables()" placeholder="hledat..." /></label><label>Relevance: <select id="filter-relevance" onchange="filterTables()"><option value="all">vše</option><option value="true">jen true</option><option value="false">jen false</option></select></label><label><input id="filter-recent" type="checkbox" onchange="filterTables()" checked /> jen posledních 30 dní</label></div><h2>Dashboard 109 Praha 1</h2>
 <table id="table-109" class="sortable" data-asc="false" border=1 cellpadding=6>
 <tr><th onclick="sortTable('table-109',0)">Datum vytvoření 🔽</th><th onclick="sortTable('table-109',1)">Edesky ID</th><th onclick="sortTable('table-109',2)">Název zápisu</th><th onclick="sortTable('table-109',3)">Vyhledaná klíčová slova</th><th onclick="sortTable('table-109',4)">Relevantní pro cyklistiku</th><th onclick="sortTable('table-109',5)">Nalezené výrazy</th><th onclick="sortTable('table-109',6)">Příloha</th><th onclick="sortTable('table-109',7)">Text přílohy</th><th>Odkaz</th></tr>
@@ -1783149,256 +1783149,6 @@ KSÚS Středočeského kraje
 Spolek přátel dopravy, z.s.
 
 </pre><br><button onclick="toggle('text-1043-40443688')">Zpět</button></td></tr>
-<tr style="font-weight:bold" data-created-at="2026-11-27 13:11:04 +0100" data-relevance="false" data-text="návrh střednědobého výhledu 2028-2032 [pdf, 194.63 kb] 
-rekapitulace příjmů
-2028
-2029
-2030
-2031
-2032
-třída 1
-daňové příjmy
-79 000
-80 000
-81 000
-82 000
-83 000
-třída 2
-nedaňové příjmy
-6 900
-7 000
-7 000
-7 000
-7 000
-třída 3
-kapitálové příjmy
-0
-0
-0
-0
-0
-třída 4
-přijaté dotace
-600
-600
-650
-650
-700
-celkem
-86 500
-87 600
-88 650
-89 650
-90 700
-rekapitulace výdajů
-skupina 1
-zemědělství a lesní hospodářství
-0
-0
-0
-0
-0
-skupina 2
-průmyslová a ostatní odvětví hospodářství
-11 500
-11 500
-10 000
-10 500
-11 000
-skupina 3
-služby pro obyvatelstvo
-48 000
-49 200
-50 750
-50 750
-50 800
-skupina 4
-sociální věci a politika zaměstnanosti
-5 500
-5 500
-5 500
-5 500
-5 500
-skupina 5
-ochrana, bezpečnost a právní ochrana
-2 000
-2 000
-2 000
-2 000
-2 000
-skupina 6
-všeobecná veřejná správa a služby
-20 100
-20 000
-21 000
-21 500
-22 000
-celkem
-87 100
-88 200
-89 250
-90 250
-91 300
-rekapitulace financování
-skupina 8
-splácení úvěru
-600
-600
-600
-600
-600
-skupina 8
-financování
-0
-0
-0
-0
-0
-celkem
-600
-600
-600
-600
-600
-tomáš říha v.r.
-starosta obce
-připomínky k návrhu střednědobého výhledu rozpočtu obce přezletice na roky 2028 a 2032 mohou občané uplatnit písemně na adrese: veleňská 48, přezletice 250 73, a to 
-do 14.12.2026 nebo ústně na zasedání zastupitelstva obce přezletice na kterém se bude střednědobý výhled rozpočtu na rok 2028 a 2032 projednáván a schvalován. 
-střednědobý výhled rozpočtu je zpracován k zajištění stability potřeb a hospodaření obce přezletice je pomocným nástrojem pro rozhodování orgánů zastupitelstva obce. 
-slouží pro střednědobé finanční plánování rozvoje hospodaření obce. obsahuje základní údaje o příjmech a výdajích, zejména o dlouhodobých závazcích a pohledávkách, o 
-finančích zdrojích a potřebách dlouhodobě realizovaných záměrů.
-obec přezletice se sídlem veleňská 48, přezletice 25073 tímto dle § 11 ods.3 zákona č. 250/2000 sb.,                                                               
-o rozpočtových pravidlech územních rozpočtů, ve znění pozdějších předpisů, překládá
-návrh  střednědobého výhledu rozpočtu obce přezletice
-návrh střednědobého výhledu rozpočtu obce přezletice na roky 2028 až 2032
-a to v členění níže uvedených závazných ukazatelů rozpočtu (údaje jsou v tis. kč)
-
-" data-title="Návrh střednědobého výhledu 2028-2032 [PDF, 194.63 kB]" data-keywords="navrh" data-attachment="Návrh střednědobého výhledu 2028-2032 [PDF, 194.63 kB]" data-text-row-id="text-1043-40562048"><td>2026-11-27 13:11:04 +0100</td><td>40562048</td><td>Návrh střednědobého výhledu 2028-2032 [PDF, 194.63 kB]<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td>Návrh střednědobého výhledu 2028-2032 [PDF, 194.63 kB]</td><td><button onclick="toggle('text-1043-40562048')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/40562048">odkaz</a></td></tr>
-<tr id="text-1043-40562048" class="text-row" style="display:none"><td colspan="9"><pre>
-Rekapitulace příjmů
-2028
-2029
-2030
-2031
-2032
-Třída 1
-Daňové příjmy
-79 000
-80 000
-81 000
-82 000
-83 000
-Třída 2
-Nedaňové příjmy
-6 900
-7 000
-7 000
-7 000
-7 000
-Třída 3
-Kapitálové příjmy
-0
-0
-0
-0
-0
-Třída 4
-Přijaté dotace
-600
-600
-650
-650
-700
-Celkem
-86 500
-87 600
-88 650
-89 650
-90 700
-Rekapitulace výdajů
-Skupina 1
-Zemědělství a lesní hospodářství
-0
-0
-0
-0
-0
-Skupina 2
-Průmyslová a ostatní odvětví hospodářství
-11 500
-11 500
-10 000
-10 500
-11 000
-Skupina 3
-Služby pro obyvatelstvo
-48 000
-49 200
-50 750
-50 750
-50 800
-Skupina 4
-Sociální věci a politika zaměstnanosti
-5 500
-5 500
-5 500
-5 500
-5 500
-Skupina 5
-Ochrana, bezpečnost a právní ochrana
-2 000
-2 000
-2 000
-2 000
-2 000
-Skupina 6
-Všeobecná veřejná správa a služby
-20 100
-20 000
-21 000
-21 500
-22 000
-Celkem
-87 100
-88 200
-89 250
-90 250
-91 300
-Rekapitulace financování
-Skupina 8
-Splácení úvěru
-600
-600
-600
-600
-600
-Skupina 8
-Financování
-0
-0
-0
-0
-0
-Celkem
-600
-600
-600
-600
-600
-Tomáš Říha v.r.
-starosta obce
-Připomínky k návrhu Střednědobého výhledu rozpočtu Obce Přezletice na roky 2028 a 2032 mohou občané uplatnit písemně na adrese: Veleňská 48, Přezletice 250 73, a to 
-do 14.12.2026 nebo ústně na zasedání zastupitelstva Obce Přezletice na kterém se bude Střednědobý výhled rozpočtu na rok 2028 a 2032 projednáván a schvalován. 
-Střednědobý výhled rozpočtu je zpracován k zajištění stability potřeb a hospodaření Obce Přezletice je pomocným nástrojem pro rozhodování orgánů Zastupitelstva obce. 
-Slouží pro střednědobé finanční plánování rozvoje hospodaření obce. Obsahuje základní údaje o příjmech a výdajích, zejména o dlouhodobých závazcích a pohledávkách, o 
-finančích zdrojích a potřebách dlouhodobě realizovaných záměrů.
-Obec Přezletice se sídlem Veleňská 48, Přezletice 25073 tímto dle § 11 ods.3 zákona č. 250/2000 Sb.,                                                               
-o rozpočtových pravidlech územních rozpočtů, ve znění pozdějších předpisů, překládá
-Návrh  Střednědobého výhledu rozpočtu Obce Přezletice
-návrh Střednědobého výhledu rozpočtu Obce Přezletice na roky 2028 až 2032
-a to v členění níže uvedených závazných ukazatelů rozpočtu (údaje jsou v tis. Kč)
-
-</pre><br><button onclick="toggle('text-1043-40562048')">Zpět</button></td></tr>
 <tr style="font-weight:bold" data-created-at="2026-11-27 13:24:25 +0100" data-relevance="false" data-text="návrh rozpočtu na rok 2027 
 obec zlonín, ičo 00241067
 keo4 1.15.0 ur023
@@ -1875297,6 +1875047,296 @@ Datum: 2026.12.23
 12:35:47 +01&amp;#39;00&amp;#39;
 
 </pre><br><button onclick="toggle('text-1043-42515739')">Zpět</button></td></tr>
+<tr style="font-weight:bold" data-created-at="2026-12-24 16:53:58 +0100" data-relevance="false" data-text="návrh rozpočtového výhledu obce na roky 2028 - 2030 
+střednědobý výhled obce všestary
+aktualizovaný návrh k 1. 12. 2026, částky v kč
+rozpočtový rok
+2027
+2028
+2029
+2030
+příjmy
+třída 1 • daňové příjmy
+27 240 940,00
+28 736 720,80
+29 311 455,22
+29 897 684,33
+z toho sdílené daně
+22 398 000,00
+23 796 922,00
+24 272 860,44
+24 758 317,65
+třída 2 • nedaňové příjmy
+2 079 333,00
+2 120 919,66
+2 163 338,05
+2 206 604,81
+třída 3 • kapitálové příjmy
+100 000,00
+0,00
+0,00
+0,00
+třída 4 • přijaté transfery
+299 600,00
+299 600,00
+299 600,00
+299 600,00
+z toho investiční dotace
+0,00
+0,00
+0,00
+0,00
+příjmy celkem
+29 719 873,00
+31 157 240,46
+31 774 393,27
+32 403 889,14
+výdaje
+třída 5 • běžné výdaje
+24 987 873,00
+25 584 751,72
+26 217 978,41
+26 876 325,28
+z toho úroky
+1 551 000,00
+1 444 772,53
+1 353 799,84
+1 266 221,35
+třída 6 • kapitálové výdaje
+1 594 000,00
+2 000 000,00
+3 000 000,00
+3 000 000,00
+výdaje celkem
+26 581 873,00
+27 584 751,72
+29 217 978,41
+29 876 325,28
+saldo příjmů a výdajů
+3 138 000,00
+3 572 488,74
+2 556 414,86
+2 527 563,86
+financování a dluh
+splátky jistin (položka 8124)
+-3 099 412,80
+-2 576 404,80
+-1 844 500,80
+-1 844 500,80
+změna prostředků na účtech (8115)
+-38 587,20
+-996 083,94
+-711 914,06
+-683 063,06
+třída 8 • financování
+-3 138 000,00
+-3 572 488,74
+-2 556 414,86
+-2 527 563,86
+kontrola • saldo + financování
+0,00
+0,00
+0,00
+0,00
+dluh na konci roku
+32 167 942,00
+29 591 537,20
+27 747 036,40
+25 902 535,60
+
+prostor z běžných příjmů po splátkách
+1 532 587,20
+2 996 083,94
+3 711 914,06
+3 683 063,06
+přírůstek peněz po investicích
+38 587,20
+996 083,94
+711 914,06
+683 063,06
+přírůstek peněz od počátku 2027
+38 587,20
+1 034 671,14
+1 746 585,20
+2 429 648,26
+citlivost a pravidlo zadlužení
+změna peněz po zátěžovém testu
+-2 081 312,80
+-1 193 762,16
+-1 501 728,96
+-1 554 852,82
+příjmy za předchozí 4 roky • průměr
+28 490 241,98
+29 651 165,36
+31 493 554,27
+31 206 453,18
+dluh k 1. lednu
+35 267 354,80
+32 167 942,00
+29 591 537,20
+27 747 036,40
+minimální snížení dluhu dle § 17
+908 660,48
+718 862,14
+534 770,23
+451 158,22
+čisté snížení dluhu za rok
+3 099 412,80
+2 576 404,80
+1 844 500,80
+1 844 500,80
+snížení nad zákonné minimum
+2 190 752,32
+1 857 542,66
+1 309 730,57
+1 393 342,58
+
+" data-title="Návrh rozpočtového výhledu obce na roky 2028 - 2030" data-keywords="navrh" data-attachment="Střednědobý výhled obce na roky 2028 - 2030" data-text-row-id="text-1043-42559367"><td>2026-12-24 16:53:58 +0100</td><td>42559367</td><td>Návrh rozpočtového výhledu obce na roky 2028 - 2030<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td>Střednědobý výhled obce na roky 2028 - 2030</td><td><button onclick="toggle('text-1043-42559367')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/42559367">odkaz</a></td></tr>
+<tr id="text-1043-42559367" class="text-row" style="display:none"><td colspan="9"><pre>
+Střednědobý výhled obce Všestary
+Aktualizovaný návrh k 1. 12. 2026, částky v Kč
+Rozpočtový rok
+2027
+2028
+2029
+2030
+Příjmy
+Třída 1 • daňové příjmy
+27 240 940,00
+28 736 720,80
+29 311 455,22
+29 897 684,33
+z toho sdílené daně
+22 398 000,00
+23 796 922,00
+24 272 860,44
+24 758 317,65
+Třída 2 • nedaňové příjmy
+2 079 333,00
+2 120 919,66
+2 163 338,05
+2 206 604,81
+Třída 3 • kapitálové příjmy
+100 000,00
+0,00
+0,00
+0,00
+Třída 4 • přijaté transfery
+299 600,00
+299 600,00
+299 600,00
+299 600,00
+z toho investiční dotace
+0,00
+0,00
+0,00
+0,00
+Příjmy celkem
+29 719 873,00
+31 157 240,46
+31 774 393,27
+32 403 889,14
+Výdaje
+Třída 5 • běžné výdaje
+24 987 873,00
+25 584 751,72
+26 217 978,41
+26 876 325,28
+z toho úroky
+1 551 000,00
+1 444 772,53
+1 353 799,84
+1 266 221,35
+Třída 6 • kapitálové výdaje
+1 594 000,00
+2 000 000,00
+3 000 000,00
+3 000 000,00
+Výdaje celkem
+26 581 873,00
+27 584 751,72
+29 217 978,41
+29 876 325,28
+Saldo příjmů a výdajů
+3 138 000,00
+3 572 488,74
+2 556 414,86
+2 527 563,86
+Financování a dluh
+Splátky jistin (položka 8124)
+-3 099 412,80
+-2 576 404,80
+-1 844 500,80
+-1 844 500,80
+Změna prostředků na účtech (8115)
+-38 587,20
+-996 083,94
+-711 914,06
+-683 063,06
+Třída 8 • financování
+-3 138 000,00
+-3 572 488,74
+-2 556 414,86
+-2 527 563,86
+Kontrola • saldo + financování
+0,00
+0,00
+0,00
+0,00
+Dluh na konci roku
+32 167 942,00
+29 591 537,20
+27 747 036,40
+25 902 535,60
+
+Prostor z běžných příjmů po splátkách
+1 532 587,20
+2 996 083,94
+3 711 914,06
+3 683 063,06
+Přírůstek peněz po investicích
+38 587,20
+996 083,94
+711 914,06
+683 063,06
+Přírůstek peněz od počátku 2027
+38 587,20
+1 034 671,14
+1 746 585,20
+2 429 648,26
+Citlivost a pravidlo zadlužení
+Změna peněz po zátěžovém testu
+-2 081 312,80
+-1 193 762,16
+-1 501 728,96
+-1 554 852,82
+Příjmy za předchozí 4 roky • průměr
+28 490 241,98
+29 651 165,36
+31 493 554,27
+31 206 453,18
+Dluh k 1. lednu
+35 267 354,80
+32 167 942,00
+29 591 537,20
+27 747 036,40
+Minimální snížení dluhu dle § 17
+908 660,48
+718 862,14
+534 770,23
+451 158,22
+Čisté snížení dluhu za rok
+3 099 412,80
+2 576 404,80
+1 844 500,80
+1 844 500,80
+Snížení nad zákonné minimum
+2 190 752,32
+1 857 542,66
+1 309 730,57
+1 393 342,58
+
+</pre><br><button onclick="toggle('text-1043-42559367')">Zpět</button></td></tr>
 </table>
 <h2>Dashboard 1044 Okres Praha-západ</h2>
 <table id="table-1044" class="sortable" data-asc="false" border=1 cellpadding=6>
@@ -2133715,6 +2133755,296 @@ Zpracoval: Tomáš Frýdl
 2
 
 </pre><br><button onclick="toggle('text-2127-42482852')">Zpět</button></td></tr>
+<tr style="font-weight:bold" data-created-at="2026-12-24 16:53:58 +0100" data-relevance="false" data-text="návrh rozpočtového výhledu obce na roky 2028 - 2030 
+střednědobý výhled obce všestary
+aktualizovaný návrh k 1. 12. 2026, částky v kč
+rozpočtový rok
+2027
+2028
+2029
+2030
+příjmy
+třída 1 • daňové příjmy
+27 240 940,00
+28 736 720,80
+29 311 455,22
+29 897 684,33
+z toho sdílené daně
+22 398 000,00
+23 796 922,00
+24 272 860,44
+24 758 317,65
+třída 2 • nedaňové příjmy
+2 079 333,00
+2 120 919,66
+2 163 338,05
+2 206 604,81
+třída 3 • kapitálové příjmy
+100 000,00
+0,00
+0,00
+0,00
+třída 4 • přijaté transfery
+299 600,00
+299 600,00
+299 600,00
+299 600,00
+z toho investiční dotace
+0,00
+0,00
+0,00
+0,00
+příjmy celkem
+29 719 873,00
+31 157 240,46
+31 774 393,27
+32 403 889,14
+výdaje
+třída 5 • běžné výdaje
+24 987 873,00
+25 584 751,72
+26 217 978,41
+26 876 325,28
+z toho úroky
+1 551 000,00
+1 444 772,53
+1 353 799,84
+1 266 221,35
+třída 6 • kapitálové výdaje
+1 594 000,00
+2 000 000,00
+3 000 000,00
+3 000 000,00
+výdaje celkem
+26 581 873,00
+27 584 751,72
+29 217 978,41
+29 876 325,28
+saldo příjmů a výdajů
+3 138 000,00
+3 572 488,74
+2 556 414,86
+2 527 563,86
+financování a dluh
+splátky jistin (položka 8124)
+-3 099 412,80
+-2 576 404,80
+-1 844 500,80
+-1 844 500,80
+změna prostředků na účtech (8115)
+-38 587,20
+-996 083,94
+-711 914,06
+-683 063,06
+třída 8 • financování
+-3 138 000,00
+-3 572 488,74
+-2 556 414,86
+-2 527 563,86
+kontrola • saldo + financování
+0,00
+0,00
+0,00
+0,00
+dluh na konci roku
+32 167 942,00
+29 591 537,20
+27 747 036,40
+25 902 535,60
+
+prostor z běžných příjmů po splátkách
+1 532 587,20
+2 996 083,94
+3 711 914,06
+3 683 063,06
+přírůstek peněz po investicích
+38 587,20
+996 083,94
+711 914,06
+683 063,06
+přírůstek peněz od počátku 2027
+38 587,20
+1 034 671,14
+1 746 585,20
+2 429 648,26
+citlivost a pravidlo zadlužení
+změna peněz po zátěžovém testu
+-2 081 312,80
+-1 193 762,16
+-1 501 728,96
+-1 554 852,82
+příjmy za předchozí 4 roky • průměr
+28 490 241,98
+29 651 165,36
+31 493 554,27
+31 206 453,18
+dluh k 1. lednu
+35 267 354,80
+32 167 942,00
+29 591 537,20
+27 747 036,40
+minimální snížení dluhu dle § 17
+908 660,48
+718 862,14
+534 770,23
+451 158,22
+čisté snížení dluhu za rok
+3 099 412,80
+2 576 404,80
+1 844 500,80
+1 844 500,80
+snížení nad zákonné minimum
+2 190 752,32
+1 857 542,66
+1 309 730,57
+1 393 342,58
+
+" data-title="Návrh rozpočtového výhledu obce na roky 2028 - 2030" data-keywords="navrh" data-attachment="Střednědobý výhled obce na roky 2028 - 2030" data-text-row-id="text-2127-42559367"><td>2026-12-24 16:53:58 +0100</td><td>42559367</td><td>Návrh rozpočtového výhledu obce na roky 2028 - 2030<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td>Střednědobý výhled obce na roky 2028 - 2030</td><td><button onclick="toggle('text-2127-42559367')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/42559367">odkaz</a></td></tr>
+<tr id="text-2127-42559367" class="text-row" style="display:none"><td colspan="9"><pre>
+Střednědobý výhled obce Všestary
+Aktualizovaný návrh k 1. 12. 2026, částky v Kč
+Rozpočtový rok
+2027
+2028
+2029
+2030
+Příjmy
+Třída 1 • daňové příjmy
+27 240 940,00
+28 736 720,80
+29 311 455,22
+29 897 684,33
+z toho sdílené daně
+22 398 000,00
+23 796 922,00
+24 272 860,44
+24 758 317,65
+Třída 2 • nedaňové příjmy
+2 079 333,00
+2 120 919,66
+2 163 338,05
+2 206 604,81
+Třída 3 • kapitálové příjmy
+100 000,00
+0,00
+0,00
+0,00
+Třída 4 • přijaté transfery
+299 600,00
+299 600,00
+299 600,00
+299 600,00
+z toho investiční dotace
+0,00
+0,00
+0,00
+0,00
+Příjmy celkem
+29 719 873,00
+31 157 240,46
+31 774 393,27
+32 403 889,14
+Výdaje
+Třída 5 • běžné výdaje
+24 987 873,00
+25 584 751,72
+26 217 978,41
+26 876 325,28
+z toho úroky
+1 551 000,00
+1 444 772,53
+1 353 799,84
+1 266 221,35
+Třída 6 • kapitálové výdaje
+1 594 000,00
+2 000 000,00
+3 000 000,00
+3 000 000,00
+Výdaje celkem
+26 581 873,00
+27 584 751,72
+29 217 978,41
+29 876 325,28
+Saldo příjmů a výdajů
+3 138 000,00
+3 572 488,74
+2 556 414,86
+2 527 563,86
+Financování a dluh
+Splátky jistin (položka 8124)
+-3 099 412,80
+-2 576 404,80
+-1 844 500,80
+-1 844 500,80
+Změna prostředků na účtech (8115)
+-38 587,20
+-996 083,94
+-711 914,06
+-683 063,06
+Třída 8 • financování
+-3 138 000,00
+-3 572 488,74
+-2 556 414,86
+-2 527 563,86
+Kontrola • saldo + financování
+0,00
+0,00
+0,00
+0,00
+Dluh na konci roku
+32 167 942,00
+29 591 537,20
+27 747 036,40
+25 902 535,60
+
+Prostor z běžných příjmů po splátkách
+1 532 587,20
+2 996 083,94
+3 711 914,06
+3 683 063,06
+Přírůstek peněz po investicích
+38 587,20
+996 083,94
+711 914,06
+683 063,06
+Přírůstek peněz od počátku 2027
+38 587,20
+1 034 671,14
+1 746 585,20
+2 429 648,26
+Citlivost a pravidlo zadlužení
+Změna peněz po zátěžovém testu
+-2 081 312,80
+-1 193 762,16
+-1 501 728,96
+-1 554 852,82
+Příjmy za předchozí 4 roky • průměr
+28 490 241,98
+29 651 165,36
+31 493 554,27
+31 206 453,18
+Dluh k 1. lednu
+35 267 354,80
+32 167 942,00
+29 591 537,20
+27 747 036,40
+Minimální snížení dluhu dle § 17
+908 660,48
+718 862,14
+534 770,23
+451 158,22
+Čisté snížení dluhu za rok
+3 099 412,80
+2 576 404,80
+1 844 500,80
+1 844 500,80
+Snížení nad zákonné minimum
+2 190 752,32
+1 857 542,66
+1 309 730,57
+1 393 342,58
+
+</pre><br><button onclick="toggle('text-2127-42559367')">Zpět</button></td></tr>
 </table>
 <h2>Dashboard 2709 Obec Petrov (Praha-západ)</h2>
 <table id="table-2709" class="sortable" data-asc="false" border=1 cellpadding=6>
