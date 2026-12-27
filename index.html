@@ -1,5 +1,5 @@
 <!doctype html>
-<html><head><meta charset='utf-8'><title>Edesky results (cyklo, navrh, oop)</title><script>function parseCreatedDate(value){if(!value){return null;}var d=new Date(value);if(Number.isNaN(d.getTime())){var iso = value.trim(); if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) { d = new Date(iso + 'T00:00:00Z'); } else if (/^\d{4}-\d{2}-\d{2}T/.test(iso)) { d = new Date(iso); } else { return null;}}return d;}function ageInDays(value, now){var created=parseCreatedDate(value); if(!created || Number.isNaN(created.getTime())) return null; var diff = now.getTime() - created.getTime(); return Math.max(0, Math.floor(diff / 86400000));}function toggle(id){var e=document.getElementById(id);if(e.style.display=='none'){e.style.display='table-row';}else{e.style.display='none';}}function sortTable(tableId,col){var table=document.getElementById(tableId);var tbody=table.tBodies[0];var rows=Array.from(tbody.rows).filter(r=>!r.classList.contains('hidden-text')&&!r.classList.contains('text-row'));var asc=table.dataset.asc==='true'?false:true;rows.sort((a,b)=>{var x=(a.dataset.valueForSort||a.cells[col]?.innerText||'').trim().toLowerCase();var y=(b.dataset.valueForSort||b.cells[col]?.innerText||'').trim().toLowerCase();var xn=parseFloat(x.replace(/[^0-9\.]/g,''));var yn=parseFloat(y.replace(/[^0-9\.]/g,''));if(!isNaN(xn)&&!isNaN(yn)){x=xn;y=yn;}if(x<y)return asc?-1:1; if(x>y)return asc?1:-1; return 0;});rows.forEach(r=>tbody.appendChild(r));table.dataset.asc=asc;};function refreshRecentBadges(){var now=new Date();document.querySelectorAll('tr[data-created-at]').forEach(function(row){var value=row.dataset.createdAt || row.getAttribute('data-created-at');var days=ageInDays(value, now);var badge=row.querySelector('.recent-badge');if(!badge) return;var recent = days !== null && days <= 30;var rel=(row.dataset.relevance||'').toLowerCase();badge.textContent = recent ? 'Nedávno (' + days + 'd)' : 'Starší (' + (days===null ? '—' : days + 'd') + ')';badge.classList.toggle('recent-badge', recent);badge.classList.toggle('stale-badge', !recent);row.classList.toggle('recent-row', recent && rel === 'true');});}function filterTables(){var q=document.getElementById('filter-q').value.toLowerCase();var rsel=document.getElementById('filter-relevance').value;var recentOnly=document.getElementById('filter-recent').checked;var tables=document.querySelectorAll('table.sortable');tables.forEach(table=>{Array.from(table.tBodies[0].rows).forEach(row=>{if(row.classList.contains('hidden-text')||row.classList.contains('text-row')) return;var text=(row.dataset.title||'')+' '+(row.dataset.text||'')+' '+(row.dataset.keywords||'')+' '+(row.dataset.attachment||'');var rel=(row.dataset.relevance||'').toLowerCase();var createdAt=row.dataset.createdAt || row.getAttribute('data-created-at');var days=ageInDays(createdAt, new Date());var recent = days !== null && days <= 30;var ok=true; if(q && text.toLowerCase().indexOf(q)===-1) ok=false; if(rsel==='true'&&rel!=='true') ok=false; if(rsel==='false'&&rel!=='false') ok=false; if(recentOnly && !recent) ok=false; row.style.display=ok?'':'none';var textRowId=row.dataset.textRowId;if(textRowId){var textRow=document.getElementById(textRowId);if(textRow){textRow.style.display='none';}}});});}document.addEventListener('DOMContentLoaded', function(){refreshRecentBadges(); filterTables();});</script><style>body{font-family:Segoe UI,Arial,sans-serif;background:#f4f6fa;color:#1f1f1f;margin:0;padding:20px;}h1,h2{font-family:Inter,Segoe UI,Arial,sans-serif;}table{width:100%;border-collapse:collapse;margin-bottom:20px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,0.08);}th,td{border:1px solid #d6dde6;padding:8px;text-align:left;}th{background:#1f497d;color:#fff;cursor:pointer;position:relative;}th:hover{background:#16406b;}tr:nth-child(even){background:#f9fbff;}tr.recent-row[data-relevance='true']{background:#ebfff5;border-left:4px solid #1fa76b;}button{background:#1f4e79;color:#fff;border:none;border-radius:4px;padding:5px 9px;cursor:pointer;}button:hover{background:#12325a;} .controls{margin:0 0 10px;display:flex;gap:8px;flex-wrap:wrap;} .controls input,.controls select{padding:6px 8px;border-radius:4px;border:1px solid #ccc;} .recent-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dff7ea;color:#0f6b42;margin-left:8px;} .stale-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#eef1f6;color:#53637d;margin-left:8px;}pre{background:#eef3ff;border:1px solid #cdd5e8;padding:10px;border-radius:5px;white-space:pre-wrap;word-break:break-word;}</style></head><body><h1>Edesky results (cyklo, navrh, oop) — generated 2026-12-26T12:49:32.539022+00:00Z</h1>
+<html><head><meta charset='utf-8'><title>Edesky results (cyklo, navrh, oop)</title><script>function parseCreatedDate(value){if(!value){return null;}var d=new Date(value);if(Number.isNaN(d.getTime())){var iso = value.trim(); if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) { d = new Date(iso + 'T00:00:00Z'); } else if (/^\d{4}-\d{2}-\d{2}T/.test(iso)) { d = new Date(iso); } else { return null;}}return d;}function ageInDays(value, now){var created=parseCreatedDate(value); if(!created || Number.isNaN(created.getTime())) return null; var diff = now.getTime() - created.getTime(); return Math.max(0, Math.floor(diff / 86400000));}function toggle(id){var e=document.getElementById(id);if(e.style.display=='none'){e.style.display='table-row';}else{e.style.display='none';}}function sortTable(tableId,col){var table=document.getElementById(tableId);var tbody=table.tBodies[0];var rows=Array.from(tbody.rows).filter(r=>!r.classList.contains('hidden-text')&&!r.classList.contains('text-row'));var asc=table.dataset.asc==='true'?false:true;rows.sort((a,b)=>{var x=(a.dataset.valueForSort||a.cells[col]?.innerText||'').trim().toLowerCase();var y=(b.dataset.valueForSort||b.cells[col]?.innerText||'').trim().toLowerCase();var xn=parseFloat(x.replace(/[^0-9\.]/g,''));var yn=parseFloat(y.replace(/[^0-9\.]/g,''));if(!isNaN(xn)&&!isNaN(yn)){x=xn;y=yn;}if(x<y)return asc?-1:1; if(x>y)return asc?1:-1; return 0;});rows.forEach(r=>tbody.appendChild(r));table.dataset.asc=asc;};function refreshRecentBadges(){var now=new Date();document.querySelectorAll('tr[data-created-at]').forEach(function(row){var value=row.dataset.createdAt || row.getAttribute('data-created-at');var days=ageInDays(value, now);var badge=row.querySelector('.recent-badge');if(!badge) return;var recent = days !== null && days <= 30;var rel=(row.dataset.relevance||'').toLowerCase();badge.textContent = recent ? 'Nedávno (' + days + 'd)' : 'Starší (' + (days===null ? '—' : days + 'd') + ')';badge.classList.toggle('recent-badge', recent);badge.classList.toggle('stale-badge', !recent);row.classList.toggle('recent-row', recent && rel === 'true');});}function filterTables(){var q=document.getElementById('filter-q').value.toLowerCase();var rsel=document.getElementById('filter-relevance').value;var recentOnly=document.getElementById('filter-recent').checked;var tables=document.querySelectorAll('table.sortable');tables.forEach(table=>{Array.from(table.tBodies[0].rows).forEach(row=>{if(row.classList.contains('hidden-text')||row.classList.contains('text-row')) return;var text=(row.dataset.title||'')+' '+(row.dataset.text||'')+' '+(row.dataset.keywords||'')+' '+(row.dataset.attachment||'');var rel=(row.dataset.relevance||'').toLowerCase();var createdAt=row.dataset.createdAt || row.getAttribute('data-created-at');var days=ageInDays(createdAt, new Date());var recent = days !== null && days <= 30;var ok=true; if(q && text.toLowerCase().indexOf(q)===-1) ok=false; if(rsel==='true'&&rel!=='true') ok=false; if(rsel==='false'&&rel!=='false') ok=false; if(recentOnly && !recent) ok=false; row.style.display=ok?'':'none';var textRowId=row.dataset.textRowId;if(textRowId){var textRow=document.getElementById(textRowId);if(textRow){textRow.style.display='none';}}});});}document.addEventListener('DOMContentLoaded', function(){refreshRecentBadges(); filterTables();});</script><style>body{font-family:Segoe UI,Arial,sans-serif;background:#f4f6fa;color:#1f1f1f;margin:0;padding:20px;}h1,h2{font-family:Inter,Segoe UI,Arial,sans-serif;}table{width:100%;border-collapse:collapse;margin-bottom:20px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,0.08);}th,td{border:1px solid #d6dde6;padding:8px;text-align:left;}th{background:#1f497d;color:#fff;cursor:pointer;position:relative;}th:hover{background:#16406b;}tr:nth-child(even){background:#f9fbff;}tr.recent-row[data-relevance='true']{background:#ebfff5;border-left:4px solid #1fa76b;}button{background:#1f4e79;color:#fff;border:none;border-radius:4px;padding:5px 9px;cursor:pointer;}button:hover{background:#12325a;} .controls{margin:0 0 10px;display:flex;gap:8px;flex-wrap:wrap;} .controls input,.controls select{padding:6px 8px;border-radius:4px;border:1px solid #ccc;} .recent-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dff7ea;color:#0f6b42;margin-left:8px;} .stale-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#eef1f6;color:#53637d;margin-left:8px;}pre{background:#eef3ff;border:1px solid #cdd5e8;padding:10px;border-radius:5px;white-space:pre-wrap;word-break:break-word;}</style></head><body><h1>Edesky results (cyklo, navrh, oop) — generated 2026-12-27T13:00:30.204028+00:00Z</h1>
 <div class="controls"><label>Filtr text: <input id="filter-q" type="text" oninput="filterTables()" placeholder="hledat..." /></label><label>Relevance: <select id="filter-relevance" onchange="filterTables()"><option value="all">vše</option><option value="true">jen true</option><option value="false">jen false</option></select></label><label><input id="filter-recent" type="checkbox" onchange="filterTables()" checked /> jen posledních 30 dní</label></div><h2>Dashboard 109 Praha 1</h2>
 <table id="table-109" class="sortable" data-asc="false" border=1 cellpadding=6>
 <tr><th onclick="sortTable('table-109',0)">Datum vytvoření 🔽</th><th onclick="sortTable('table-109',1)">Edesky ID</th><th onclick="sortTable('table-109',2)">Název zápisu</th><th onclick="sortTable('table-109',3)">Vyhledaná klíčová slova</th><th onclick="sortTable('table-109',4)">Relevantní pro cyklistiku</th><th onclick="sortTable('table-109',5)">Nalezené výrazy</th><th onclick="sortTable('table-109',6)">Příloha</th><th onclick="sortTable('table-109',7)">Text přílohy</th><th>Odkaz</th></tr>
@@ -1783149,284 +1783149,6 @@ KSÚS Středočeského kraje
 Spolek přátel dopravy, z.s.
 
 </pre><br><button onclick="toggle('text-1043-40443688')">Zpět</button></td></tr>
-<tr style="font-weight:bold" data-created-at="2026-11-27 13:24:25 +0100" data-relevance="false" data-text="návrh rozpočtu na rok 2027 
-obec zlonín, ičo 00241067
-keo4 1.15.0 ur023
-návrh rozpočtu roku 2027 včetně plnění za předcházející rok
-příjmy
-par
-pol
-název
-org1
-schválený
-rozpočet
-2026
-upravený
-rozpočet
-2026
-skutečnost
-2026
-návrh
-rozpočtu
-2027
-nst zd
-uz
-xxxx 1xxx
-daňové příjmy
-31 957 335,00
-30 658 600,00
-30 777 335,00
-26 214 088,58
-xxxxxx
-xxx x xxxx
-xxxx 2xxx
-nedaňové příjmy
-3 549 900,00
-3 324 100,00
-3 549 900,00
-2 720 719,44
-xxxxxx
-xxx x xxxx
-xxxx 4xxx
-přijaté transfery
-7 802 000,00
-3 884 500,00
-7 892 000,00
-7 639 786,00
-xxxxxx
-xxx x xxxx
-příjmy celkem:
-37 867 200,00
-42 219 235,00
-36 574 594,02
-43 309 235,00
-zpracováno programem keo4 © alis spol. s r. o.
-1/3
-
-obec zlonín, ičo 00241067
-keo4 1.15.0 ur023
-návrh rozpočtu roku 2027 včetně plnění za předcházející rok
-výdaje
-par
-pol
-název
-org1
-schválený
-rozpočet
-2026
-upravený
-rozpočet
-2026
-skutečnost
-2026
-návrh
-rozpočtu
-2027
-nst zd
-uz
-xxxx 5xxx
-běžné výdaje
-37 343 128,00
-26 961 107,72
-35 867 369,72
-30 372 766,44
-xxxxxx
-xxx x xxxx
-xxxx 6xxx
-kapitálové výdaje
-9 539 707,00
-33 427 492,28
-28 873 265,28
-14 648 020,65
-xxxxxx
-xxx x xxxx
-výdaje celkem:
-60 388 600,00
-64 740 635,00
-45 020 787,09
-46 882 835,00
-zpracováno programem keo4 © alis spol. s r. o.
-2/3
-
-obec zlonín, ičo 00241067
-keo4 1.15.0 ur023
-návrh rozpočtu roku 2027 včetně plnění za předcházející rok
-financování
-par
-pol
-název
-org1
-schválený
-rozpočet
-2026
-upravený
-rozpočet
-2026
-skutečnost
-2026
-návrh
-rozpočtu
-2027
-nst zd
-uz
-xxxx 8xxx
-financování
-3 573 600,00
-22 521 400,00
-22 521 400,00
-8 446 193,07
-xxxxxx
-xxx x xxxx
-financování celkem:
-22 521 400,00
-22 521 400,00
-8 446 193,07
-3 573 600,00
-*) položka, která není ve schváleném rozpočtu.
-počet záznamů: 6
-zpracováno programem keo4 © alis spol. s r. o.
-3/3
-
-" data-title="Návrh rozpočtu na rok 2027" data-keywords="navrh" data-attachment="Rozpocet_seskupeny_vcetne_plneni_predchoziho_roku6026879669454825940.pdf" data-text-row-id="text-1043-40563474"><td>2026-11-27 13:24:25 +0100</td><td>40563474</td><td>Návrh rozpočtu na rok 2027<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td>Rozpocet_seskupeny_vcetne_plneni_predchoziho_roku6026879669454825940.pdf</td><td><button onclick="toggle('text-1043-40563474')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/40563474">odkaz</a></td></tr>
-<tr id="text-1043-40563474" class="text-row" style="display:none"><td colspan="9"><pre>
-Obec Zlonín, IČO 00241067
-KEO4 1.15.0 UR023
-Návrh rozpočtu roku 2027 včetně plnění za předcházející rok
-Příjmy
-Par
-Pol
-Název
-org1
-Schválený
-rozpočet
-2026
-Upravený
-rozpočet
-2026
-Skutečnost
-2026
-Návrh
-rozpočtu
-2027
-Nst Zd
-Uz
-XXXX 1XXX
-DAŇOVÉ PŘÍJMY
-31 957 335,00
-30 658 600,00
-30 777 335,00
-26 214 088,58
-XXXXXX
-XXX X XXXX
-XXXX 2XXX
-NEDAŇOVÉ PŘÍJMY
-3 549 900,00
-3 324 100,00
-3 549 900,00
-2 720 719,44
-XXXXXX
-XXX X XXXX
-XXXX 4XXX
-PŘIJATÉ TRANSFERY
-7 802 000,00
-3 884 500,00
-7 892 000,00
-7 639 786,00
-XXXXXX
-XXX X XXXX
-Příjmy CELKEM:
-37 867 200,00
-42 219 235,00
-36 574 594,02
-43 309 235,00
-Zpracováno programem KEO4 © ALIS spol. s r. o.
-1/3
-
-Obec Zlonín, IČO 00241067
-KEO4 1.15.0 UR023
-Návrh rozpočtu roku 2027 včetně plnění za předcházející rok
-Výdaje
-Par
-Pol
-Název
-org1
-Schválený
-rozpočet
-2026
-Upravený
-rozpočet
-2026
-Skutečnost
-2026
-Návrh
-rozpočtu
-2027
-Nst Zd
-Uz
-XXXX 5XXX
-BĚŽNÉ VÝDAJE
-37 343 128,00
-26 961 107,72
-35 867 369,72
-30 372 766,44
-XXXXXX
-XXX X XXXX
-XXXX 6XXX
-KAPITÁLOVÉ VÝDAJE
-9 539 707,00
-33 427 492,28
-28 873 265,28
-14 648 020,65
-XXXXXX
-XXX X XXXX
-Výdaje CELKEM:
-60 388 600,00
-64 740 635,00
-45 020 787,09
-46 882 835,00
-Zpracováno programem KEO4 © ALIS spol. s r. o.
-2/3
-
-Obec Zlonín, IČO 00241067
-KEO4 1.15.0 UR023
-Návrh rozpočtu roku 2027 včetně plnění za předcházející rok
-Financování
-Par
-Pol
-Název
-org1
-Schválený
-rozpočet
-2026
-Upravený
-rozpočet
-2026
-Skutečnost
-2026
-Návrh
-rozpočtu
-2027
-Nst Zd
-Uz
-XXXX 8XXX
-FINANCOVÁNÍ
-3 573 600,00
-22 521 400,00
-22 521 400,00
-8 446 193,07
-XXXXXX
-XXX X XXXX
-Financování CELKEM:
-22 521 400,00
-22 521 400,00
-8 446 193,07
-3 573 600,00
-*) Položka, která není ve schváleném rozpočtu.
-Počet záznamů: 6
-Zpracováno programem KEO4 © ALIS spol. s r. o.
-3/3
-
-</pre><br><button onclick="toggle('text-1043-40563474')">Zpět</button></td></tr>
 <tr style="font-weight:bold" data-created-at="2026-11-27 13:24:26 +0100" data-relevance="false" data-text="návrh střednědobého výhledu rozpočtu na období 2027 až 2029 
 obec zlonín, ičo 00241067
 keo4 1.15.0 ur060
@@ -1875337,6 +1875059,154 @@ Snížení nad zákonné minimum
 1 393 342,58
 
 </pre><br><button onclick="toggle('text-1043-42559367')">Zpět</button></td></tr>
+<tr style="font-weight:bold" data-created-at="2026-12-27 05:00:32 +0100" data-relevance="false" data-text="veřejná vyhláška: návrh zadání nového územního plánu nupaky 
+ 
+obec nupaky 
+nupacká 106, 251 01 nupaky 
+ 
+ 
+veřejná vyhláška 
+dle ust. § 88 zákona č. 283/2021 sb., stavební zákona, ve znění pozdějších předpisů, dále jen 
+„stavební zákon“, obecní úřad nupaky, jako pořizovatel nového územního plánu nupaky, zveřejnil 
+ n á v r h z a d á n í n o v é h o ú z e m n í h o p l á n u n u p a k y  
+v národním geoportálu územního plánování a na webových stránkách obce a zároveň oznámil 
+zveřejnění jednotlivě dotčeným orgánům a nadřízenému orgánu územního plánování a územním 
+samosprávným celkům s řešeným územím přímo sousedícím.  
+do 30 dnů od doručení oznámení podle § 88 odst. 1 stavebního zákona může pořizovateli písemně 
+doručit dotčený orgán a nadřízený orgán vyjádření, každý podněty. s ohledem na termín doručené této 
+vyhlášky, které nastane dne 5.1.2027, se termín na uplatnění vyjádření a podnětů stanovuje do 
+4.2.2027 včetně. vyplyne-li ze stanoviska orgánu, že návrh územního plánu má být posuzován z 
+hlediska vlivů na životní prostředí, doplní pořizovatel v souladu s § 40 do návrhu zadání požadavek na 
+vyhodnocení vlivů. celá dokumentace zadání nového územního plánu nupaky je na webových 
+stránkách obce na adres https://www.nupaky.info/uzemni-plan  
+vytištěná podoba návrhu zadání nového územního plánu je k dispozici na obecním úřadu nupaky. 
+poučení: 
+pořizovatel v součinnosti s určeným zastupitelem upraví návrh zadání na základě výsledků výše 
+popsaného projednání a předloží jej ke schválení schvalujícímu orgánu, zde zastupitelstvu obce 
+nupaky. schvalující orgán v odůvodněných případech nebo z podnětu dotčeného orgánu uloží v zadání 
+zpracování variantního řešení návrhu územně plánovací dokumentace. nesouhlasí-li schvalující orgán 
+s předloženým návrhem zadání, vrátí předložený návrh pořizovateli se svými pokyny k úpravě a k 
+novému projednání, nebo návrh zamítne. schválené zadání pořizovatel do 7 dnů od jeho obdržení od 
+schvalujícího orgánu zveřejní v národním geoportálu územního plánování.  
+ 
+ 
+ 
+ 
+bc. pavla kučerová  
+starostka obce 
+ 
+ 
+vyvěšeno dne: 
+doručeno dne: 
+sejmuto dne: 
+ 
+21.12.2026 
+5.1.2027 
+ 
+  
+ 
+ 
+ 
+ 
+ 
+  
+ podpis a otisk úředního razítka 
+podpis a otisk úředního razítka  
+podpis a otisk úředního razítka 
+pavla 
+kučerová
+digitálně podepsal 
+pavla kučerová 
+datum: 2026.12.21 
+08:43:05 +01&amp;#39;00&amp;#39;
+ing jana 
+hynková
+digitálně podepsal 
+ing jana hynková 
+datum: 2026.12.21 
+09:12:03 +01&amp;#39;00&amp;#39;
+ing jana 
+hynková
+digitálně podepsal 
+ing jana hynková 
+datum: 2026.12.21 
+09:12:30 +01&amp;#39;00&amp;#39;
+
+" data-title="Veřejná vyhláška: Návrh zadání nového územního plánu Nupaky" data-keywords="navrh" data-attachment="Vyhláška_zadání ÚP Nupaky.pdf pdf 465 kB" data-text-row-id="text-1043-42711798"><td>2026-12-27 05:00:32 +0100</td><td>42711798</td><td>Veřejná vyhláška: Návrh zadání nového územního plánu Nupaky<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td>Vyhláška_zadání ÚP Nupaky.pdf pdf 465 kB</td><td><button onclick="toggle('text-1043-42711798')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/42711798">odkaz</a></td></tr>
+<tr id="text-1043-42711798" class="text-row" style="display:none"><td colspan="9"><pre>
+ 
+Obec Nupaky 
+Nupacká 106, 251 01 Nupaky 
+ 
+ 
+VEŘEJNÁ VYHLÁŠKA 
+Dle ust. § 88 zákona č. 283/2021 Sb., stavební zákona, ve znění pozdějších předpisů, dále jen 
+„stavební zákon“, Obecní úřad Nupaky, jako pořizovatel nového územního plánu Nupaky, zveřejnil 
+ n á v r h z a d á n í n o v é h o ú z e m n í h o p l á n u N u p a k y  
+v národním geoportálu územního plánování a na webových stránkách obce a zároveň oznámil 
+zveřejnění jednotlivě dotčeným orgánům a nadřízenému orgánu územního plánování a územním 
+samosprávným celkům s řešeným územím přímo sousedícím.  
+Do 30 dnů od doručení oznámení podle § 88 odst. 1 stavebního zákona může pořizovateli písemně 
+doručit dotčený orgán a nadřízený orgán vyjádření, každý podněty. S ohledem na termín doručené této 
+vyhlášky, které nastane dne 5.1.2027, se termín na uplatnění vyjádření a podnětů stanovuje do 
+4.2.2027 včetně. Vyplyne-li ze stanoviska orgánu, že návrh územního plánu má být posuzován z 
+hlediska vlivů na životní prostředí, doplní pořizovatel v souladu s § 40 do návrhu zadání požadavek na 
+vyhodnocení vlivů. Celá dokumentace zadání nového územního plánu Nupaky je na webových 
+stránkách obce na adres https://www.nupaky.info/uzemni-plan  
+Vytištěná podoba návrhu zadání nového územního plánu je k dispozici na Obecním úřadu Nupaky. 
+POUČENÍ: 
+Pořizovatel v součinnosti s určeným zastupitelem upraví návrh zadání na základě výsledků výše 
+popsaného projednání a předloží jej ke schválení schvalujícímu orgánu, zde Zastupitelstvu obce 
+Nupaky. Schvalující orgán v odůvodněných případech nebo z podnětu dotčeného orgánu uloží v zadání 
+zpracování variantního řešení návrhu územně plánovací dokumentace. Nesouhlasí-li schvalující orgán 
+s předloženým návrhem zadání, vrátí předložený návrh pořizovateli se svými pokyny k úpravě a k 
+novému projednání, nebo návrh zamítne. Schválené zadání pořizovatel do 7 dnů od jeho obdržení od 
+schvalujícího orgánu zveřejní v národním geoportálu územního plánování.  
+ 
+ 
+ 
+ 
+Bc. Pavla Kučerová  
+starostka obce 
+ 
+ 
+Vyvěšeno dne: 
+Doručeno dne: 
+Sejmuto dne: 
+ 
+21.12.2026 
+5.1.2027 
+ 
+  
+ 
+ 
+ 
+ 
+ 
+  
+ podpis a otisk úředního razítka 
+podpis a otisk úředního razítka  
+podpis a otisk úředního razítka 
+Pavla 
+Kučerová
+Digitálně podepsal 
+Pavla Kučerová 
+Datum: 2026.12.21 
+08:43:05 +01&amp;#39;00&amp;#39;
+Ing Jana 
+Hynková
+Digitálně podepsal 
+Ing Jana Hynková 
+Datum: 2026.12.21 
+09:12:03 +01&amp;#39;00&amp;#39;
+Ing Jana 
+Hynková
+Digitálně podepsal 
+Ing Jana Hynková 
+Datum: 2026.12.21 
+09:12:30 +01&amp;#39;00&amp;#39;
+
+</pre><br><button onclick="toggle('text-1043-42711798')">Zpět</button></td></tr>
 </table>
 <h2>Dashboard 1044 Okres Praha-západ</h2>
 <table id="table-1044" class="sortable" data-asc="false" border=1 cellpadding=6>
