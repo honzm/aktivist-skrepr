@@ -1,5 +1,5 @@
 <!doctype html>
-<html><head><meta charset='utf-8'><title>Edesky results (cyklo, navrh, oop)</title><script>function parseCreatedDate(value){if(!value){return null;}var d=new Date(value);if(Number.isNaN(d.getTime())){var iso = value.trim(); if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) { d = new Date(iso + 'T00:00:00Z'); } else if (/^\d{4}-\d{2}-\d{2}T/.test(iso)) { d = new Date(iso); } else { return null;}}return d;}function ageInDays(value, now){var created=parseCreatedDate(value); if(!created || Number.isNaN(created.getTime())) return null; var diff = now.getTime() - created.getTime(); return Math.max(0, Math.floor(diff / 86400000));}function toggle(id){var e=document.getElementById(id);if(e.style.display=='none'){e.style.display='table-row';}else{e.style.display='none';}}function sortTable(tableId,col){var table=document.getElementById(tableId);var tbody=table.tBodies[0];var rows=Array.from(tbody.rows).filter(r=>!r.classList.contains('hidden-text')&&!r.classList.contains('text-row'));var asc=table.dataset.asc==='true'?false:true;rows.sort((a,b)=>{var x=(a.dataset.valueForSort||a.cells[col]?.innerText||'').trim().toLowerCase();var y=(b.dataset.valueForSort||b.cells[col]?.innerText||'').trim().toLowerCase();var xn=parseFloat(x.replace(/[^0-9\.]/g,''));var yn=parseFloat(y.replace(/[^0-9\.]/g,''));if(!isNaN(xn)&&!isNaN(yn)){x=xn;y=yn;}if(x<y)return asc?-1:1; if(x>y)return asc?1:-1; return 0;});rows.forEach(r=>tbody.appendChild(r));table.dataset.asc=asc;};function refreshRecentBadges(){var now=new Date();document.querySelectorAll('tr[data-created-at]').forEach(function(row){var value=row.dataset.createdAt || row.getAttribute('data-created-at');var days=ageInDays(value, now);var badge=row.querySelector('.recent-badge');if(!badge) return;var recent = days !== null && days <= 30;var rel=(row.dataset.relevance||'').toLowerCase();badge.textContent = recent ? 'Nedávno (' + days + 'd)' : 'Starší (' + (days===null ? '—' : days + 'd') + ')';badge.classList.toggle('recent-badge', recent);badge.classList.toggle('stale-badge', !recent);row.classList.toggle('recent-row', recent && rel === 'true');});}function filterTables(){var q=document.getElementById('filter-q').value.toLowerCase();var rsel=document.getElementById('filter-relevance').value;var recentOnly=document.getElementById('filter-recent').checked;var tables=document.querySelectorAll('table.sortable');tables.forEach(table=>{Array.from(table.tBodies[0].rows).forEach(row=>{if(row.classList.contains('hidden-text')||row.classList.contains('text-row')) return;var text=(row.dataset.title||'')+' '+(row.dataset.text||'')+' '+(row.dataset.keywords||'')+' '+(row.dataset.attachment||'');var rel=(row.dataset.relevance||'').toLowerCase();var createdAt=row.dataset.createdAt || row.getAttribute('data-created-at');var days=ageInDays(createdAt, new Date());var recent = days !== null && days <= 30;var ok=true; if(q && text.toLowerCase().indexOf(q)===-1) ok=false; if(rsel==='true'&&rel!=='true') ok=false; if(rsel==='false'&&rel!=='false') ok=false; if(recentOnly && !recent) ok=false; row.style.display=ok?'':'none';var textRowId=row.dataset.textRowId;if(textRowId){var textRow=document.getElementById(textRowId);if(textRow){textRow.style.display='none';}}});});}document.addEventListener('DOMContentLoaded', function(){refreshRecentBadges(); filterTables();});</script><style>body{font-family:Segoe UI,Arial,sans-serif;background:#f4f6fa;color:#1f1f1f;margin:0;padding:20px;}h1,h2{font-family:Inter,Segoe UI,Arial,sans-serif;}table{width:100%;border-collapse:collapse;margin-bottom:20px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,0.08);}th,td{border:1px solid #d6dde6;padding:8px;text-align:left;}th{background:#1f497d;color:#fff;cursor:pointer;position:relative;}th:hover{background:#16406b;}tr:nth-child(even){background:#f9fbff;}tr.recent-row[data-relevance='true']{background:#ebfff5;border-left:4px solid #1fa76b;}button{background:#1f4e79;color:#fff;border:none;border-radius:4px;padding:5px 9px;cursor:pointer;}button:hover{background:#12325a;} .controls{margin:0 0 10px;display:flex;gap:8px;flex-wrap:wrap;} .controls input,.controls select{padding:6px 8px;border-radius:4px;border:1px solid #ccc;} .recent-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dff7ea;color:#0f6b42;margin-left:8px;} .stale-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#eef1f6;color:#53637d;margin-left:8px;}pre{background:#eef3ff;border:1px solid #cdd5e8;padding:10px;border-radius:5px;white-space:pre-wrap;word-break:break-word;}</style></head><body><h1>Edesky results (cyklo, navrh, oop) — generated 2026-12-28T16:00:22.876061+00:00Z</h1>
+<html><head><meta charset='utf-8'><title>Edesky results (cyklo, navrh, oop)</title><script>function parseCreatedDate(value){if(!value){return null;}var d=new Date(value);if(Number.isNaN(d.getTime())){var iso = value.trim(); if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) { d = new Date(iso + 'T00:00:00Z'); } else if (/^\d{4}-\d{2}-\d{2}T/.test(iso)) { d = new Date(iso); } else { return null;}}return d;}function ageInDays(value, now){var created=parseCreatedDate(value); if(!created || Number.isNaN(created.getTime())) return null; var diff = now.getTime() - created.getTime(); return Math.max(0, Math.floor(diff / 86400000));}function toggle(id){var e=document.getElementById(id);if(e.style.display=='none'){e.style.display='table-row';}else{e.style.display='none';}}function sortTable(tableId,col){var table=document.getElementById(tableId);var tbody=table.tBodies[0];var rows=Array.from(tbody.rows).filter(r=>!r.classList.contains('hidden-text')&&!r.classList.contains('text-row'));var asc=table.dataset.asc==='true'?false:true;rows.sort((a,b)=>{var x=(a.dataset.valueForSort||a.cells[col]?.innerText||'').trim().toLowerCase();var y=(b.dataset.valueForSort||b.cells[col]?.innerText||'').trim().toLowerCase();var xn=parseFloat(x.replace(/[^0-9\.]/g,''));var yn=parseFloat(y.replace(/[^0-9\.]/g,''));if(!isNaN(xn)&&!isNaN(yn)){x=xn;y=yn;}if(x<y)return asc?-1:1; if(x>y)return asc?1:-1; return 0;});rows.forEach(r=>tbody.appendChild(r));table.dataset.asc=asc;};function refreshRecentBadges(){var now=new Date();document.querySelectorAll('tr[data-created-at]').forEach(function(row){var value=row.dataset.createdAt || row.getAttribute('data-created-at');var days=ageInDays(value, now);var badge=row.querySelector('.recent-badge');if(!badge) return;var recent = days !== null && days <= 30;var rel=(row.dataset.relevance||'').toLowerCase();badge.textContent = recent ? 'Nedávno (' + days + 'd)' : 'Starší (' + (days===null ? '—' : days + 'd') + ')';badge.classList.toggle('recent-badge', recent);badge.classList.toggle('stale-badge', !recent);row.classList.toggle('recent-row', recent && rel === 'true');});}function filterTables(){var q=document.getElementById('filter-q').value.toLowerCase();var rsel=document.getElementById('filter-relevance').value;var recentOnly=document.getElementById('filter-recent').checked;var tables=document.querySelectorAll('table.sortable');tables.forEach(table=>{Array.from(table.tBodies[0].rows).forEach(row=>{if(row.classList.contains('hidden-text')||row.classList.contains('text-row')) return;var text=(row.dataset.title||'')+' '+(row.dataset.text||'')+' '+(row.dataset.keywords||'')+' '+(row.dataset.attachment||'');var rel=(row.dataset.relevance||'').toLowerCase();var createdAt=row.dataset.createdAt || row.getAttribute('data-created-at');var days=ageInDays(createdAt, new Date());var recent = days !== null && days <= 30;var ok=true; if(q && text.toLowerCase().indexOf(q)===-1) ok=false; if(rsel==='true'&&rel!=='true') ok=false; if(rsel==='false'&&rel!=='false') ok=false; if(recentOnly && !recent) ok=false; row.style.display=ok?'':'none';var textRowId=row.dataset.textRowId;if(textRowId){var textRow=document.getElementById(textRowId);if(textRow){textRow.style.display='none';}}});});}document.addEventListener('DOMContentLoaded', function(){refreshRecentBadges(); filterTables();});</script><style>body{font-family:Segoe UI,Arial,sans-serif;background:#f4f6fa;color:#1f1f1f;margin:0;padding:20px;}h1,h2{font-family:Inter,Segoe UI,Arial,sans-serif;}table{width:100%;border-collapse:collapse;margin-bottom:20px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,0.08);}th,td{border:1px solid #d6dde6;padding:8px;text-align:left;}th{background:#1f497d;color:#fff;cursor:pointer;position:relative;}th:hover{background:#16406b;}tr:nth-child(even){background:#f9fbff;}tr.recent-row[data-relevance='true']{background:#ebfff5;border-left:4px solid #1fa76b;}button{background:#1f4e79;color:#fff;border:none;border-radius:4px;padding:5px 9px;cursor:pointer;}button:hover{background:#12325a;} .controls{margin:0 0 10px;display:flex;gap:8px;flex-wrap:wrap;} .controls input,.controls select{padding:6px 8px;border-radius:4px;border:1px solid #ccc;} .recent-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dff7ea;color:#0f6b42;margin-left:8px;} .stale-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#eef1f6;color:#53637d;margin-left:8px;}pre{background:#eef3ff;border:1px solid #cdd5e8;padding:10px;border-radius:5px;white-space:pre-wrap;word-break:break-word;}</style></head><body><h1>Edesky results (cyklo, navrh, oop) — generated 2026-12-29T14:53:08.702537+00:00Z</h1>
 <div class="controls"><label>Filtr text: <input id="filter-q" type="text" oninput="filterTables()" placeholder="hledat..." /></label><label>Relevance: <select id="filter-relevance" onchange="filterTables()"><option value="all">vše</option><option value="true">jen true</option><option value="false">jen false</option></select></label><label><input id="filter-recent" type="checkbox" onchange="filterTables()" checked /> jen posledních 30 dní</label></div><h2>Dashboard 109 Praha 1</h2>
 <table id="table-109" class="sortable" data-asc="false" border=1 cellpadding=6>
 <tr><th onclick="sortTable('table-109',0)">Datum vytvoření 🔽</th><th onclick="sortTable('table-109',1)">Edesky ID</th><th onclick="sortTable('table-109',2)">Název zápisu</th><th onclick="sortTable('table-109',3)">Vyhledaná klíčová slova</th><th onclick="sortTable('table-109',4)">Relevantní pro cyklistiku</th><th onclick="sortTable('table-109',5)">Nalezené výrazy</th><th onclick="sortTable('table-109',6)">Příloha</th><th onclick="sortTable('table-109',7)">Text přílohy</th><th>Odkaz</th></tr>
@@ -82101,6 +82101,1006 @@ NdOMA
 01040
 
 </pre><br><button onclick="toggle('text-110-42410894')">Zpět</button></td></tr>
+<tr style="font-weight:bold" data-created-at="2026-12-29 11:07:24 +0100" data-relevance="false" data-text="od_stanovení přechodné úpravy provozu-oop: žádost o zuk centrum vinohradská - prodloužení etapy 4c 
+up
+1a.5100.05
+garáže
+1014,3
+1a.5100.01
+výtahové lobby
+39,4
+1a.5100.03
+chodba
+12,7
+1a.5100.31
+šatna, správa objektu
+8,6
+1a.5100.25
+wc
+1,6
+1a.5100.23
+umývárna
+2,1
+1a.5100.13
+sprcha
+2,1
+1a.5100.12
+servrovna objektová
+11,4
+1a.5100.11
+cbs, ups
+7,8
+1a.5100.10
+rozvodna po
+6,9
+1a.5100.09
+rozvodna nn
+27,3
+1a.5100.06
+kolárna
+47,0
+1a.5100.07
+operátoři + gsm
+20,3
+1a.5100.04
+eps, ero
+5,4
+1a.5100.30
+šatna
+20,2
+1a.5100.19
+sprchy
+12,7
+1a.5100.14
+sprcha
+2,4
+1a.5100.15
+sprcha
+2,4
+1a.5100.26
+pisoár
+1,9
+1a.5100.27
+wc
+2,0
+1a.5100.16
+wc
+2,0
+1a.5100.17
+sprcha
+2,4
+1a.5100.18
+sprcha
+2,4
+1a.5100.22
+strojovna vzt - retail, admin. sever
+182,4
+1a.5100.20
+strojovna vytápění a chlazení ab
+98,1
+1a.5100.21
+technická místnost
+50,6
+1a.5100.29
+šachta el
+5,2
+1a.5100.28
+úklidová místnost
+2,8
+vt.01
+výtah
+5,3
+vt.02
+výtah
+5,4
+vt.03
+výtah
+5,1
+1a.5100.24
+vodoměr
+10,3
+1a.5100.08
+rampa
+74,3
+1a.5100.34
+sklad
+10,9
+1a.5100.36
+p
+řečerpávací jednotka
+2,4
+1a.5100.37
+p
+řečerpávací jednotka
+1,2
+2a.5200.06
+strojovna vzt
+226,8
+2a.5200.08
+retenční nádrž
+145,9
+2a.5200.04
+chodba
+45,9
+2a.5200.02
+strojovna shz
+30,8
+sk.050
+sklep
+9,3
+sk.049
+sklep
+11,7
+2a.5200.03
+lapol
+17,3
+2b.5200.04
+nádrž shz
+108,6
+2b.5200.03
+garáže
+2539,7
+sk.047
+sklep
+6,5
+sk.046
+sklep
+6,3
+sk.045
+sklep
+5,5
+sk.044
+sklep
+5,7
+sk.043
+sklep
+7,8
+sk.042
+sklep
+5,9
+sk.041
+sklep
+6,7
+sk.040
+sklep
+6,7
+sk.016
+sklep
+3,2
+sk.015
+sklep
+3,6
+2a.5200.01
+chodba
+53,7
+sk.017
+sklep
+3,4
+sk.018
+sklep
+3,4
+sk.019
+sklep
+3,4
+sk.020
+sklep
+3,9
+sk.021
+sklep
+3,9
+sk.048
+sklep
+6,2
+sk.001
+sklep
+3,8
+sk.002
+sklep
+3,3
+sk.003
+sklep
+2,8
+sk.004
+sklep
+3,0
+sk.005
+sklep
+2,5
+sk.006
+sklep
+2,1
+sk.007
+sklep
+4,6
+sk.008
+sklep
+3,3
+sk.009
+sklep
+5,3
+sk.010
+sklep
+4,8
+sk.011
+sklep
+4,3
+sk.012
+sklep
+3,7
+sk.013
+sklep
+2,9
+sk.014
+sklep
+3,7
+sk.022
+sklep
+3,9
+sk.023
+sklep
+3,5
+sk.024
+sklep
+4,1
+sk.025
+sklep
+3,9
+sk.026
+sklep
+3,8
+sk.027
+sklep
+3,1
+sk.028
+sklep
+3,2
+sk.029
+sklep
+3,2
+sk.030
+sklep
+3,0
+sk.031
+sklep
+3,0
+sk.032
+sklep
+2,9
+sk.033
+sklep
+3,6
+sk.034
+sklep
+3,7
+sk.035
+sklep
+3,7
+sk.036
+sklep
+3,7
+sk.037
+sklep
+3,0
+sk.038
+sklep
+3,0
+sk.039
+sklep
+3,0
+sk.051
+sklep
+8,7
+sk.052
+sklep
+8,6
+2c.5200.03
+orl
+8,4
+2a.5200.05
+schodišt
+ě
+7,6
+2a.5200.07
+strojovna zti - závlahy
+33,2
+vt.a1
+výtah
+4,1
+vt.a2
+výtah
+4,1
+2b.5200.01
+schodišťové jádro
+12,5
+2c.5200.01
+schodišťové jádro
+12,3
+2a.5100.10
+rampa
+125,6
+vt.b1
+výtah
+4,4
+vt.c1
+výtah
+4,4
+2c.5200.02
+technická místnost
+11,4
+2b.5200.02
+technická místnost
+13,5
+pozor,
+procházíte
+stavbou
+stop
+× 
+václavské nám.
+stop
+réservé
+po-ne
+08-06 h
+s platným
+parkovacím
+oprávněním
+oblast 2
+p2-0347
+×
+×
+v7a
+pozor
+výjezd ze
+stavby
+vinohradská
+václavské nám.
+×
+réservé
+po-ne
+08-06 h
+s platným
+parkovacím
+oprávněním
+oblast 2
+p2-0355
+v7a
+× 
+×
+rubešova
+rubešova
+rubešova
+v10d
+réservé
+po-ne
+08-06 h
+s platným
+parkovacím
+oprávněním
+oblast 2
+p2-0348
+stop
+římská
+římská
+římská
+římská
+rubešova
+mimo
+vozidel
+stavby
+chodník
+uzavřen
+mimo
+vozidel
+stavby
+mimo
+vozidel
+stavby
+mimo
+vozidel
+stavby
+chodník za       m
+uzavřen,
+přejděte na
+druhou stranu
+55
+od ...
+do ...
+od ...
+do ...
+chodník za       m
+uzavřen,
+přejděte na
+druhou stranu
+55
+od ...
+do ...
+od ...
+do ...
+od ...
+do ...
+od ...
+do ...
+od ...
+do ...
+mimo
+vozidel
+stavby
+pozor,
+procházíte
+stavbou
+chodník
+uzavřen
+mimo
+vozidel
+stavby
+chodník
+uzavřen
+chodník za       m
+uzavřen,
+přejděte na
+druhou stranu
+30
+chodník
+uzavřen
+chodník za 15m
+uzavřen,
+obejděte zprava
+rubešova
+římská
+rubešova
+římská
+václavské nám.
+od ...
+do ...
+réservé
+po-ne
+08-06 h
+s platným
+parkovacím
+oprávněním
+oblast 2
+p2-0345
+název akce:
+měřítko:
+datum:
+odpovědný projektant:
+název název výkresu:
+podpis:
+podpis:
+vypracoval:
+změna:
+číslo příl.:
+formát
+-
+stupeň:
+investor:
+id. číslo
+dok.:
+1:500
+ing. jan růžička
+property two s.r.o.
+na florenci 2139/2
+25 d0116
+10/2025
+a0
+07c
+projektant:
+tel.: +420 603 325 759
+190 00 praha 9
+čerpadlová 1034/2b
+www.dio-consult.cz
+dio consult prague s.r.o.
+info@dio-consult.cz
+ing. matěj procházka
+vydáno 2026 09 08
+dio situace 4c. etapa
+dopravně inženýrská opatření
+centrum vinohradská
+vinohradská, praha 2 - vinohrady
+rds
+souprava č.:
+110 00 praha 1
+
+" data-title="OD_stanovení přechodné úpravy provozu-OOP: Žádost o ZUK Centrum Vinohradská - prodloužení Etapy 4c" data-keywords="oop" data-attachment="07c_DIO_Situace_etapa_4c.pdf" data-text-row-id="text-110-42859736"><td>2026-12-29 11:07:24 +0100</td><td>42859736</td><td>OD_stanovení přechodné úpravy provozu-OOP: Žádost o ZUK Centrum Vinohradská - prodloužení Etapy 4c<span class='recent-badge'>Nedávno</span></td><td>oop</td><td>false</td><td></td><td>07c_DIO_Situace_etapa_4c.pdf</td><td><button onclick="toggle('text-110-42859736')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/42859736">odkaz</a></td></tr>
+<tr id="text-110-42859736" class="text-row" style="display:none"><td colspan="9"><pre>
+UP
+1A.5100.05
+Garáže
+1014,3
+1A.5100.01
+Výtahové lobby
+39,4
+1A.5100.03
+Chodba
+12,7
+1A.5100.31
+Šatna, správa objektu
+8,6
+1A.5100.25
+WC
+1,6
+1A.5100.23
+Umývárna
+2,1
+1A.5100.13
+Sprcha
+2,1
+1A.5100.12
+Servrovna objektová
+11,4
+1A.5100.11
+CBS, UPS
+7,8
+1A.5100.10
+Rozvodna PO
+6,9
+1A.5100.09
+Rozvodna NN
+27,3
+1A.5100.06
+Kolárna
+47,0
+1A.5100.07
+Operátoři + GSM
+20,3
+1A.5100.04
+EPS, ERO
+5,4
+1A.5100.30
+Šatna
+20,2
+1A.5100.19
+Sprchy
+12,7
+1A.5100.14
+Sprcha
+2,4
+1A.5100.15
+Sprcha
+2,4
+1A.5100.26
+Pisoár
+1,9
+1A.5100.27
+WC
+2,0
+1A.5100.16
+WC
+2,0
+1A.5100.17
+Sprcha
+2,4
+1A.5100.18
+Sprcha
+2,4
+1A.5100.22
+Strojovna VZT - Retail, Admin. sever
+182,4
+1A.5100.20
+Strojovna vytápění a chlazení AB
+98,1
+1A.5100.21
+Technická místnost
+50,6
+1A.5100.29
+Šachta EL
+5,2
+1A.5100.28
+Úklidová místnost
+2,8
+VT.01
+Výtah
+5,3
+VT.02
+Výtah
+5,4
+VT.03
+Výtah
+5,1
+1A.5100.24
+Vodoměr
+10,3
+1A.5100.08
+Rampa
+74,3
+1A.5100.34
+Sklad
+10,9
+1A.5100.36
+P
+řečerpávací jednotka
+2,4
+1A.5100.37
+P
+řečerpávací jednotka
+1,2
+2A.5200.06
+Strojovna VZT
+226,8
+2A.5200.08
+Retenční nádrž
+145,9
+2A.5200.04
+Chodba
+45,9
+2A.5200.02
+Strojovna SHZ
+30,8
+SK.050
+Sklep
+9,3
+SK.049
+Sklep
+11,7
+2A.5200.03
+LAPOL
+17,3
+2B.5200.04
+Nádrž SHZ
+108,6
+2B.5200.03
+Garáže
+2539,7
+SK.047
+Sklep
+6,5
+SK.046
+Sklep
+6,3
+SK.045
+Sklep
+5,5
+SK.044
+Sklep
+5,7
+SK.043
+Sklep
+7,8
+SK.042
+Sklep
+5,9
+SK.041
+Sklep
+6,7
+SK.040
+Sklep
+6,7
+SK.016
+Sklep
+3,2
+SK.015
+Sklep
+3,6
+2A.5200.01
+Chodba
+53,7
+SK.017
+Sklep
+3,4
+SK.018
+Sklep
+3,4
+SK.019
+Sklep
+3,4
+SK.020
+Sklep
+3,9
+SK.021
+Sklep
+3,9
+SK.048
+Sklep
+6,2
+SK.001
+Sklep
+3,8
+SK.002
+Sklep
+3,3
+SK.003
+Sklep
+2,8
+SK.004
+Sklep
+3,0
+SK.005
+Sklep
+2,5
+SK.006
+Sklep
+2,1
+SK.007
+Sklep
+4,6
+SK.008
+Sklep
+3,3
+SK.009
+Sklep
+5,3
+SK.010
+Sklep
+4,8
+SK.011
+Sklep
+4,3
+SK.012
+Sklep
+3,7
+SK.013
+Sklep
+2,9
+SK.014
+Sklep
+3,7
+SK.022
+Sklep
+3,9
+SK.023
+Sklep
+3,5
+SK.024
+Sklep
+4,1
+SK.025
+Sklep
+3,9
+SK.026
+Sklep
+3,8
+SK.027
+Sklep
+3,1
+SK.028
+Sklep
+3,2
+SK.029
+Sklep
+3,2
+SK.030
+Sklep
+3,0
+SK.031
+Sklep
+3,0
+SK.032
+Sklep
+2,9
+SK.033
+Sklep
+3,6
+SK.034
+Sklep
+3,7
+SK.035
+Sklep
+3,7
+SK.036
+Sklep
+3,7
+SK.037
+Sklep
+3,0
+SK.038
+Sklep
+3,0
+SK.039
+Sklep
+3,0
+SK.051
+Sklep
+8,7
+SK.052
+Sklep
+8,6
+2C.5200.03
+ORL
+8,4
+2A.5200.05
+Schodišt
+ě
+7,6
+2A.5200.07
+Strojovna ZTI - Závlahy
+33,2
+VT.A1
+Výtah
+4,1
+VT.A2
+Výtah
+4,1
+2B.5200.01
+Schodišťové jádro
+12,5
+2C.5200.01
+Schodišťové jádro
+12,3
+2A.5100.10
+Rampa
+125,6
+VT.B1
+Výtah
+4,4
+VT.C1
+Výtah
+4,4
+2C.5200.02
+Technická místnost
+11,4
+2B.5200.02
+Technická místnost
+13,5
+POZOR,
+PROCHÁZÍTE
+STAVBOU
+STOP
+× 
+VÁCLAVSKÉ NÁM.
+STOP
+RÉSERVÉ
+PO-NE
+08-06 h
+S PLATNÝM
+PARKOVACÍM
+OPRÁVNĚNÍM
+OBLAST 2
+P2-0347
+×
+×
+V7a
+POZOR
+VÝJEZD ZE
+STAVBY
+VINOHRADSKÁ
+VÁCLAVSKÉ NÁM.
+×
+RÉSERVÉ
+PO-NE
+08-06 h
+S PLATNÝM
+PARKOVACÍM
+OPRÁVNĚNÍM
+OBLAST 2
+P2-0355
+V7a
+× 
+×
+RUBEŠOVA
+RUBEŠOVA
+RUBEŠOVA
+V10d
+RÉSERVÉ
+PO-NE
+08-06 h
+S PLATNÝM
+PARKOVACÍM
+OPRÁVNĚNÍM
+OBLAST 2
+P2-0348
+STOP
+ŘÍMSKÁ
+ŘÍMSKÁ
+ŘÍMSKÁ
+ŘÍMSKÁ
+RUBEŠOVA
+MIMO
+VOZIDEL
+STAVBY
+CHODNÍK
+UZAVŘEN
+MIMO
+VOZIDEL
+STAVBY
+MIMO
+VOZIDEL
+STAVBY
+MIMO
+VOZIDEL
+STAVBY
+CHODNÍK ZA       m
+UZAVŘEN,
+PŘEJDĚTE NA
+DRUHOU STRANU
+55
+OD ...
+DO ...
+OD ...
+DO ...
+CHODNÍK ZA       m
+UZAVŘEN,
+PŘEJDĚTE NA
+DRUHOU STRANU
+55
+OD ...
+DO ...
+OD ...
+DO ...
+OD ...
+DO ...
+OD ...
+DO ...
+OD ...
+DO ...
+MIMO
+VOZIDEL
+STAVBY
+POZOR,
+PROCHÁZÍTE
+STAVBOU
+CHODNÍK
+UZAVŘEN
+MIMO
+VOZIDEL
+STAVBY
+CHODNÍK
+UZAVŘEN
+CHODNÍK ZA       m
+UZAVŘEN,
+PŘEJDĚTE NA
+DRUHOU STRANU
+30
+CHODNÍK
+UZAVŘEN
+CHODNÍK ZA 15m
+UZAVŘEN,
+OBEJDĚTE ZPRAVA
+RUBEŠOVA
+ŘÍMSKÁ
+RUBEŠOVA
+ŘÍMSKÁ
+VÁCLAVSKÉ NÁM.
+OD ...
+DO ...
+RÉSERVÉ
+PO-NE
+08-06 h
+S PLATNÝM
+PARKOVACÍM
+OPRÁVNĚNÍM
+OBLAST 2
+P2-0345
+Název akce:
+Měřítko:
+Datum:
+Odpovědný projektant:
+Název název výkresu:
+Podpis:
+Podpis:
+Vypracoval:
+Změna:
+Číslo příl.:
+Formát
+-
+Stupeň:
+Investor:
+Id. číslo
+dok.:
+1:500
+Ing. Jan Růžička
+Property Two s.r.o.
+Na Florenci 2139/2
+25 D0116
+10/2025
+A0
+07c
+Projektant:
+tel.: +420 603 325 759
+190 00 Praha 9
+Čerpadlová 1034/2b
+www.dio-consult.cz
+DIO Consult Prague s.r.o.
+info@dio-consult.cz
+Ing. Matěj Procházka
+VYDÁNO 2026 09 08
+DIO SITUACE 4c. ETAPA
+DOPRAVNĚ INŽENÝRSKÁ OPATŘENÍ
+CENTRUM VINOHRADSKÁ
+Vinohradská, PRAHA 2 - VINOHRADY
+RDS
+Souprava č.:
+110 00 Praha 1
+
+</pre><br><button onclick="toggle('text-110-42859736')">Zpět</button></td></tr>
 </table>
 <h2>Dashboard 115 Praha 3</h2>
 <table id="table-115" class="sortable" data-asc="false" border=1 cellpadding=6>
@@ -249131,386 +250131,6 @@ Rozpis schváleného rozpočtu MČ
 28/28
 
 </pre><br><button onclick="toggle('text-119-27105939')">Zpět</button></td></tr>
-<tr style="font-weight:bold" data-created-at="2026-07-02 13:36:15 +0200" data-relevance="false" data-text="oop_vrbenskeho_x_nn4991_uprava_dz. 
- 
- 
-1/4 
-úřad městské části praha 7 | u průhonu 1338/38, 170 00 praha 7 | datová schránka: r44b2x7 
-ičo: 000 63 754 | +420 220 144 111 | podatelna@praha7 | www.praha7.cz 
- 
- 
- 
-městská část praha 7 
-úřad městské části 
-odbor dopravy 
-oddělení silničního správního úřadu 
-naše značka 
-č.j.: mč p7            /odo/zal 
-sp. zn.: 
- 
-vyřizuje 
-bc. tomáš zalabák  
-tel.: 220 144 026 
-zalabakt@praha7.cz 
- 
-praha | datum 
-01.07.2026
-městská část praha 7 
-u průhonu 1338/38 
-170 00 praha 7 
-ič: 000 63 754
-opatření obecné povahy 
- 
-městská část praha 7, úřad městské části, odbor dopravy, jako příslušný silniční správní úřad (dále jen 
-„správní  orgán“)  dle  ustanovení  §  124  odst.  6  zákona  č.  361/2000  sb.,  o  provozu  na  pozemních 
-komunikacích, ve znění pozdějších předpisů, (dále jen „zákon o silničním provozu“), obecně závazné 
-vyhlášky  č.  55/2000  sb.  hlavního  města  prahy,  kterou  se  vydává  statut  hlavního  města  prahy, 
-v platném znění zahájil dne 30. 03. 2026 na základě žádosti městské části praha 7, sídlem: u průhonu 
-1338/38, praha 7, řízení o vydání opatření obecné povahy podle ustanovení § 171 a ustanovení § 173 
-zákona  č.  500/2004  sb.,  správní  řád,  ve  znění  pozdějších  předpisů  (dále  jen  „správní  řád“)  a  po 
-předložení  písemného  vyjádření  příslušného  orgánu  policie  čr,  krajského  ředitelství  policie  hl.  m. 
-prahy,  odboru  služby  dopravní  policie  podle  ustanovení  §  77  odst.  1  písm.  c)  a  odst.  5  zákona  o 
-silničním provozu a podle vyhlášky č. 294/2015 sb., kterou se provádí zákon o silničním provozu   
-stanovuje místní úpravu provozu na pozemních komunikacích  
-spočívající: 
- 
-v osazení svislého dopravního značení b11 (zákaz vjezdu všech motorových vozidel) 
-s dodatkovou  tabulkou  e13  s textem:  „mimo  vozidel  s povolením  úmč  praha  7“  na 
-křižovatce komunikací vrbenského s komunikací nn4991, praha 7.  
- 
-v odstranění svislého dopravního značení b1 (zákaz vjezdu všech vozidel v obou směrech) na 
-křižovatce komunikací vrbenského s komunikací nn4991, praha 7.  
- 
-návrh je přehledně zobrazen v příloze odsouhlasené dokumentace, která je nedílnou součástí tohoto 
-stanovení. za těchto podmínek:  
-
- 
-úřad městské části praha 7 | u průhonu 1338/38, 170 00 praha 7 | datová schránka: r44b2x7 
-ičo: 000 63 754 | +420 220 144 111 | podatelna@praha7 | www.praha7.cz 
- 
-2/4 
-a) správní orgán předmětný návrh opatření obecné povahy projednal s dotčeným orgánem podle 
-ustanovení  §  77  odst.  2  písm.  b)  zákona  o  provozu  na  pozemních  komunikacích  a  podle 
-ustanovení § 172 odst. 1 správního řádu. souhlasné stanovisko vydal příslušný orgán policie 
-české republiky, krajské ředitelství policie hl. m. prahy, odbor služby dopravní policie ze dne 
-14. 05. 2026 č. j.: krpa-107363-1/čj-2026-0000dž.   
-b) instalace a umístění dopravního značení bude provedeno tak, aby nebránilo provádění údržby 
-komunikace.   
-c) zjistí-li  správní  orgán  závažné  skutečnosti  odůvodňující  změnu  či  zrušení  této  přechodné 
-úpravy, zahájí postup podle § 171 a násl. zákona č. 500/2004 sb., správní řád směřující k vydání 
-opatření obecné povahy, kterým se tato úprava změní nebo zruší. 
-d) instalace  dopravního  značení  bude  provedena  v termínu  od  01.  08.  2026  trvale,  odbornou 
-firmou dle klimatických podmínek.  
- 
-stanovení dopravního značení nenahrazuje povolení, stanovisko, posouzení, případně jiné opatření 
-dotčeného správního úřadu vyžadované zvláštními předpisy. 
-odůvodnění: 
-návrh na stanovení přechodné úpravy provozu na křižovatce komunikací vrbenského a nn4991, praha 
-7, předkládá žadatel městské části praha 7, sídlem: u průhonu 1338/38, praha 7, na základě žádosti 
-ze dne 30. 03. 2026. předmětem návrhu je stanovení přechodné úpravy provozu spočívající v osazení 
-svislého dopravního značení b11 (zákaz vjezdu všech motorových vozidel) s dodatkovou tabulkou e13 
-s  textem:  „mimo  vozidel  s  povolením  úmč  praha  7“,  a  současně  odstranění  stávajícího 
-svislého dopravního značení b1 (zákaz vjezdu všech vozidel v obou směrech). 
-důvodem pro navrženou změnu místní úpravy provozu je realizovaná změna funkčního využití prostoru 
-nacházejícího se za uvedeným dopravním značením. v dané lokalitě došlo k vytvoření pobytového a 
-herního  prostoru  určeného  pro  děti  a  mládež,  čímž  došlo  ke  změně  dopravních  nároků  a  zvýšení 
-požadavků na zajištění bezpečnosti provozu. 
-s  ohledem  na  charakter  území  a  předpokládaný  zvýšený  pohyb  zranitelných  účastníků  provozu, 
-zejména dětí, je nezbytné přijmout opatření vedoucí ke zklidnění dopravy a omezení vjezdu motorových 
-vozidel. navržené dopravní značení b11 v kombinaci s dodatkovou tabulkou e13 umožňuje regulovat 
-vjezd motorových vozidel pouze na nezbytný okruh vozidel s povolením vydaným městskou částí praha 
-7, čímž bude zachována dopravní obslužnost území při současném minimalizování negativních vlivů 
-dopravy. 
-
- 
-úřad městské části praha 7 | u průhonu 1338/38, 170 00 praha 7 | datová schránka: r44b2x7 
-ičo: 000 63 754 | +420 220 144 111 | podatelna@praha7 | www.praha7.cz 
- 
-3/4 
-stávající  dopravní  značení  b1  neumožňuje  takto  specifickou  regulaci  a  neodpovídá  aktuálnímu 
-funkčnímu  využití  území  ani  požadavkům  na jeho  bezpečné  užívání,  proto  bylo  přistoupeno k jeho 
-odstranění. navržená místní úprava provozu je v souladu s cílem zvýšení bezpečnosti a plynulosti 
-provozu na pozemních komunikacích a odpovídá změněným podmínkám v dané lokalitě.  
- 
-navrhovaná úprava je v souladu s ustanovením § 78 odst. 2 zákona o silničním provozu, který uvádí, 
-že  dopravní  značení  a  zařízení  se  má  užívat  pouze  v  nezbytně  nutném  rozsahu,  jak  to  vyžaduje 
-bezpečnost,  nebo  plynulost silničního  provozu,  nebo  jiný  důležitý  veřejný  zájem.  na  základě  shora 
-popsaného, má správní orgán za prokázané, že navrhovaná úprava je nezbytná z hlediska bezpečnosti 
-a plynulosti dopravy. správní orgán tak konstatuje, že navrhovaná úprava je z veřejného zájmu únosná.   
-v souladu s ustanovení § 77 odst. 5 zákona o silničním provozu, stanoví místní úpravu provozu na 
-pozemních komunikacích příslušný správní orgán opatřením obecné povahy, jde-li o světelné signály, 
-příkazové a zákazové dopravní značky, dopravní značky upravující přednost a dodatkové tabulky k nim 
-nebo jiné dopravní značky ukládající účastníkům silničního provozu povinnosti odchylné od obecné 
-úpravy  provozu  na  pozemních  komunikacích.  opatření  obecné  povahy  nebo  jeho  návrh  zveřejní 
-správní orgán na úředních deskách obecních úřadů v obcích, jejichž správních obvodů se opatření 
-obecné povahy týká, jen vztahuje-li se stanovení místní úpravy provozu na pozemních komunikacích 
-k provozu v zastavěném území dotčené obce nebo může-li tímto stanovením dojít ke zvýšení hustoty 
-provozu v zastavěném území dotčené obce.  
-správní  orgán  projednal  postupem  podle  ustanovení  §  77  odst.  3  zákona  o  silničním  provozu  věc 
-s dotčeným  orgánem.  podkladem  pro  vydání  tohoto  opatření  obecné  povahy  je  stanovisko  policie 
-české  republiky,  krajské  ředitelství  policie  hlavního  města  prahy,  odbor  služby  dopravní  policie, 
-oddělení dopravního inženýrství, kongresová 2, praha 4, vydané pod č. j.: krpa-107363-1/čj-2026-
-0000dž ze dne 14. 05. 2026.  
-v souladu s ustanovení § 172 odst. 1 správního řádu doručil správní orgán oznámení o návrhu opatření 
-obecné povahy ve věci stanovení místní úpravy provozu dotčeným osobám veřejnou vyhláškou podle 
-ustanovení § 25 správního řádu. oznámení o návrhu opatření obecné povahy pro stanovení místní 
-úpravy provozu na pozemních komunikacích bylo vyvěšeno na úřední desce úmč praha 7 v termínu 
-od 14. 05. 2026 do 29. 06. 2026. 
-v oznámení o návrhu opatření obecné povahy správní orgán poučil dotčené osoby, že v souladu s 
-ustanovení § 172 odst. 4 správního řádu může k návrhu stanovení místní úpravy provozu kdokoli, jehož 
-práva,  povinnosti  nebo  zájmy  mohou  být  tímto  opatřením  obecné  povahy  přímo  dotčeny,  uplatnit 
-písemné připomínky a v souladu s ustanovení § 172 odst. 5 správního řádu mohou k návrhu stanovení 
-místní úpravy provozu vlastníci nemovitostí, jejichž práva, povinnosti nebo zájmy související s výkonem 
-
- 
-úřad městské části praha 7 | u průhonu 1338/38, 170 00 praha 7 | datová schránka: r44b2x7 
-ičo: 000 63 754 | +420 220 144 111 | podatelna@praha7 | www.praha7.cz 
- 
-4/4 
-vlastnického  práva  mohou  být  tímto  opatřením  obecné  povahy  přímo  dotčeny,  podat  proti  návrhu 
-písemné odůvodněné námitky ve lhůtě 30 dnů ode dne jeho zveřejnění.  
-na základě vyvěšení návrhu na opatření obecné povahy nebyly podány od zveřejnění žádné námitky 
-a připomínky.  
-všechny zákonem požadované  podmínky pro stanovení místní úpravy provozu  na pozemních 
-komunikacích  byly  splněny.  vzhledem  k  výše  uvedenému  a  také  vzhledem  k  tomu,  že  správním 
-orgánem byly  shromážděny dostatečné podklady pro vydání stanovení,  bylo rozhodnuto tak, jak je 
-uvedeno ve výrokové části tohoto opatření obecné povahy. 
-poučení: 
-ve  smyslu  ustanovení  §  173  odst.  1  správního  řádu,  opatření  obecné  povahy  nabývá  účinnosti 
-patnáctým dnem po dni vyvěšení veřejné vyhlášky. ve smyslu ustanovení § 173 odst. 2 správního řádu 
-proti opatření obecné povahy nelze podat řádný opravný prostředek. opatření obecné povahy nabývá 
-účinnosti patnáctým dnem po dni vyvěšení veřejné vyhlášky. ve smyslu ustanovení § 101a až § 101d 
-zákona č. 150/2002 sb., soudní řád správní, ve znění pozdějších předpisů, je možný přezkum u soudu.            
-otisk úředního razítka 
- 
-ing. jan kovařík v.r.  
- 
- 
- 
- 
- 
-           za správnost vyhotovení 
- 
-vedoucí odboru dopravy  
- 
- 
- 
- 
- 
-           bc. tomáš zalabák  
- 
- 
-toto oznámení musí být vyvěšeno po dobu 15 dnů 
- 
-vyvěšeno dne: …………………………..                             sejmuto dne:……………………………. 
- 
-příloha: situace dopravního značení  
-realizace: 
-městská část praha 7, u průhonu 1338/38, 170 00 praha 7 
-na vědomí: 
-policie čr, křp hl. m. prahy, osdp, kongresová 2, 140 21 praha 4 
-technická správa komunikací hl. m. prahy, a.s., veletržní 24, 170 00 praha 7 
- 
-tomáš 
-zalabák
-digitálně 
-podepsal tomáš 
-zalabák 
-datum: 
-2026.07.01 
-08:43:49 +02&amp;#39;00&amp;#39;
-
-" data-title="OOP_Vrbenskeho_x_NN4991_uprava_DZ." data-keywords="oop" data-attachment="OOP_Vrbenskeho_x_NN4991_uprava_DZ (pdf, 393 KB)" data-text-row-id="text-119-28687382"><td>2026-07-02 13:36:15 +0200</td><td>28687382</td><td>OOP_Vrbenskeho_x_NN4991_uprava_DZ.<span class='recent-badge'>Nedávno</span></td><td>oop</td><td>false</td><td></td><td>OOP_Vrbenskeho_x_NN4991_uprava_DZ (pdf, 393 KB)</td><td><button onclick="toggle('text-119-28687382')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/28687382">odkaz</a></td></tr>
-<tr id="text-119-28687382" class="text-row" style="display:none"><td colspan="9"><pre>
- 
- 
-1/4 
-Úřad městské části Praha 7 | U Průhonu 1338/38, 170 00 Praha 7 | datová schránka: r44b2x7 
-IČO: 000 63 754 | +420 220 144 111 | podatelna@praha7 | www.praha7.cz 
- 
- 
- 
-Městská část Praha 7 
-Úřad městské části 
-Odbor dopravy 
-Oddělení silničního správního úřadu 
-Naše značka 
-Č.j.: MČ P7            /ODO/Zal 
-Sp. zn.: 
- 
-Vyřizuje 
-Bc. Tomáš Zalabák  
-tel.: 220 144 026 
-zalabakt@praha7.cz 
- 
-Praha | datum 
-01.07.2026
-Městská část Praha 7 
-U Průhonu 1338/38 
-170 00 Praha 7 
-IČ: 000 63 754
-Opatření obecné povahy 
- 
-Městská část Praha 7, Úřad městské části, odbor dopravy, jako příslušný silniční správní úřad (dále jen 
-„správní  orgán“)  dle  ustanovení  §  124  odst.  6  zákona  č.  361/2000  Sb.,  o  provozu  na  pozemních 
-komunikacích, ve znění pozdějších předpisů, (dále jen „zákon o silničním provozu“), Obecně závazné 
-vyhlášky  č.  55/2000  Sb.  hlavního  města  Prahy,  kterou  se  vydává  Statut  hlavního  města  Prahy, 
-v platném znění zahájil dne 30. 03. 2026 na základě žádosti Městské části Praha 7, sídlem: U Průhonu 
-1338/38, Praha 7, řízení o vydání opatření obecné povahy podle ustanovení § 171 a ustanovení § 173 
-zákona  č.  500/2004  Sb.,  správní  řád,  ve  znění  pozdějších  předpisů  (dále  jen  „správní  řád“)  a  po 
-předložení  písemného  vyjádření  příslušného  orgánu  Policie  ČR,  Krajského  ředitelství  policie  hl.  m. 
-Prahy,  odboru  služby  dopravní  policie  podle  ustanovení  §  77  odst.  1  písm.  c)  a  odst.  5  zákona  o 
-silničním provozu a podle vyhlášky č. 294/2015 Sb., kterou se provádí zákon o silničním provozu   
-stanovuje místní úpravu provozu na pozemních komunikacích  
-spočívající: 
- 
-v osazení svislého dopravního značení B11 (zákaz vjezdu všech motorových vozidel) 
-s dodatkovou  tabulkou  E13  s textem:  „MIMO  VOZIDEL  S POVOLENÍM  ÚMČ  PRAHA  7“  na 
-křižovatce komunikací Vrbenského s komunikací NN4991, Praha 7.  
- 
-v odstranění svislého dopravního značení B1 (zákaz vjezdu všech vozidel v obou směrech) na 
-křižovatce komunikací Vrbenského s komunikací NN4991, Praha 7.  
- 
-Návrh je přehledně zobrazen v příloze odsouhlasené dokumentace, která je nedílnou součástí tohoto 
-stanovení. Za těchto podmínek:  
-
- 
-Úřad městské části Praha 7 | U Průhonu 1338/38, 170 00 Praha 7 | datová schránka: r44b2x7 
-IČO: 000 63 754 | +420 220 144 111 | podatelna@praha7 | www.praha7.cz 
- 
-2/4 
-a) Správní orgán předmětný návrh opatření obecné povahy projednal s dotčeným orgánem podle 
-ustanovení  §  77  odst.  2  písm.  b)  zákona  o  provozu  na  pozemních  komunikacích  a  podle 
-ustanovení § 172 odst. 1 správního řádu. Souhlasné stanovisko vydal příslušný orgán Policie 
-České republiky, Krajské ředitelství Policie hl. m. Prahy, odbor služby dopravní policie ze dne 
-14. 05. 2026 č. j.: KRPA-107363-1/Čj-2026-0000DŽ.   
-b) Instalace a umístění dopravního značení bude provedeno tak, aby nebránilo provádění údržby 
-komunikace.   
-c) Zjistí-li  správní  orgán  závažné  skutečnosti  odůvodňující  změnu  či  zrušení  této  přechodné 
-úpravy, zahájí postup podle § 171 a násl. zákona č. 500/2004 Sb., správní řád směřující k vydání 
-opatření obecné povahy, kterým se tato úprava změní nebo zruší. 
-d) Instalace  dopravního  značení  bude  provedena  v termínu  od  01.  08.  2026  trvale,  odbornou 
-firmou dle klimatických podmínek.  
- 
-Stanovení dopravního značení nenahrazuje povolení, stanovisko, posouzení, případně jiné opatření 
-dotčeného správního úřadu vyžadované zvláštními předpisy. 
-Odůvodnění: 
-Návrh na stanovení přechodné úpravy provozu na křižovatce komunikací Vrbenského a NN4991, Praha 
-7, předkládá žadatel Městské části Praha 7, sídlem: U Průhonu 1338/38, Praha 7, na základě žádosti 
-ze dne 30. 03. 2026. Předmětem návrhu je stanovení přechodné úpravy provozu spočívající v osazení 
-svislého dopravního značení B11 (zákaz vjezdu všech motorových vozidel) s dodatkovou tabulkou E13 
-s  textem:  „MIMO  VOZIDEL  S  POVOLENÍM  ÚMČ  PRAHA  7“,  a  současně  odstranění  stávajícího 
-svislého dopravního značení B1 (zákaz vjezdu všech vozidel v obou směrech). 
-Důvodem pro navrženou změnu místní úpravy provozu je realizovaná změna funkčního využití prostoru 
-nacházejícího se za uvedeným dopravním značením. V dané lokalitě došlo k vytvoření pobytového a 
-herního  prostoru  určeného  pro  děti  a  mládež,  čímž  došlo  ke  změně  dopravních  nároků  a  zvýšení 
-požadavků na zajištění bezpečnosti provozu. 
-S  ohledem  na  charakter  území  a  předpokládaný  zvýšený  pohyb  zranitelných  účastníků  provozu, 
-zejména dětí, je nezbytné přijmout opatření vedoucí ke zklidnění dopravy a omezení vjezdu motorových 
-vozidel. Navržené dopravní značení B11 v kombinaci s dodatkovou tabulkou E13 umožňuje regulovat 
-vjezd motorových vozidel pouze na nezbytný okruh vozidel s povolením vydaným Městskou částí Praha 
-7, čímž bude zachována dopravní obslužnost území při současném minimalizování negativních vlivů 
-dopravy. 
-
- 
-Úřad městské části Praha 7 | U Průhonu 1338/38, 170 00 Praha 7 | datová schránka: r44b2x7 
-IČO: 000 63 754 | +420 220 144 111 | podatelna@praha7 | www.praha7.cz 
- 
-3/4 
-Stávající  dopravní  značení  B1  neumožňuje  takto  specifickou  regulaci  a  neodpovídá  aktuálnímu 
-funkčnímu  využití  území  ani  požadavkům  na jeho  bezpečné  užívání,  proto  bylo  přistoupeno k jeho 
-odstranění. Navržená místní úprava provozu je v souladu s cílem zvýšení bezpečnosti a plynulosti 
-provozu na pozemních komunikacích a odpovídá změněným podmínkám v dané lokalitě.  
- 
-Navrhovaná úprava je v souladu s ustanovením § 78 odst. 2 zákona o silničním provozu, který uvádí, 
-že  dopravní  značení  a  zařízení  se  má  užívat  pouze  v  nezbytně  nutném  rozsahu,  jak  to  vyžaduje 
-bezpečnost,  nebo  plynulost silničního  provozu,  nebo  jiný  důležitý  veřejný  zájem.  Na  základě  shora 
-popsaného, má správní orgán za prokázané, že navrhovaná úprava je nezbytná z hlediska bezpečnosti 
-a plynulosti dopravy. Správní orgán tak konstatuje, že navrhovaná úprava je z veřejného zájmu únosná.   
-V souladu s ustanovení § 77 odst. 5 zákona o silničním provozu, stanoví místní úpravu provozu na 
-pozemních komunikacích příslušný správní orgán opatřením obecné povahy, jde-li o světelné signály, 
-příkazové a zákazové dopravní značky, dopravní značky upravující přednost a dodatkové tabulky k nim 
-nebo jiné dopravní značky ukládající účastníkům silničního provozu povinnosti odchylné od obecné 
-úpravy  provozu  na  pozemních  komunikacích.  Opatření  obecné  povahy  nebo  jeho  návrh  zveřejní 
-správní orgán na úředních deskách obecních úřadů v obcích, jejichž správních obvodů se opatření 
-obecné povahy týká, jen vztahuje-li se stanovení místní úpravy provozu na pozemních komunikacích 
-k provozu v zastavěném území dotčené obce nebo může-li tímto stanovením dojít ke zvýšení hustoty 
-provozu v zastavěném území dotčené obce.  
-Správní  orgán  projednal  postupem  podle  ustanovení  §  77  odst.  3  zákona  o  silničním  provozu  věc 
-s dotčeným  orgánem.  Podkladem  pro  vydání  tohoto  opatření  obecné  povahy  je  stanovisko  Policie 
-České  republiky,  Krajské  ředitelství  policie  hlavního  města  Prahy,  odbor  služby  dopravní  policie, 
-oddělení dopravního inženýrství, Kongresová 2, Praha 4, vydané pod č. j.: KRPA-107363-1/Čj-2026-
-0000DŽ ze dne 14. 05. 2026.  
-V souladu s ustanovení § 172 odst. 1 správního řádu doručil správní orgán oznámení o návrhu opatření 
-obecné povahy ve věci stanovení místní úpravy provozu dotčeným osobám veřejnou vyhláškou podle 
-ustanovení § 25 správního řádu. Oznámení o návrhu opatření obecné povahy pro stanovení místní 
-úpravy provozu na pozemních komunikacích bylo vyvěšeno na úřední desce ÚMČ Praha 7 v termínu 
-od 14. 05. 2026 do 29. 06. 2026. 
-V oznámení o návrhu opatření obecné povahy správní orgán poučil dotčené osoby, že v souladu s 
-ustanovení § 172 odst. 4 správního řádu může k návrhu stanovení místní úpravy provozu kdokoli, jehož 
-práva,  povinnosti  nebo  zájmy  mohou  být  tímto  opatřením  obecné  povahy  přímo  dotčeny,  uplatnit 
-písemné připomínky a v souladu s ustanovení § 172 odst. 5 správního řádu mohou k návrhu stanovení 
-místní úpravy provozu vlastníci nemovitostí, jejichž práva, povinnosti nebo zájmy související s výkonem 
-
- 
-Úřad městské části Praha 7 | U Průhonu 1338/38, 170 00 Praha 7 | datová schránka: r44b2x7 
-IČO: 000 63 754 | +420 220 144 111 | podatelna@praha7 | www.praha7.cz 
- 
-4/4 
-vlastnického  práva  mohou  být  tímto  opatřením  obecné  povahy  přímo  dotčeny,  podat  proti  návrhu 
-písemné odůvodněné námitky ve lhůtě 30 dnů ode dne jeho zveřejnění.  
-Na základě vyvěšení návrhu na opatření obecné povahy nebyly podány od zveřejnění žádné námitky 
-a připomínky.  
-Všechny zákonem požadované  podmínky pro stanovení místní úpravy provozu  na pozemních 
-komunikacích  byly  splněny.  Vzhledem  k  výše  uvedenému  a  také  vzhledem  k  tomu,  že  správním 
-orgánem byly  shromážděny dostatečné podklady pro vydání stanovení,  bylo rozhodnuto tak, jak je 
-uvedeno ve výrokové části tohoto opatření obecné povahy. 
-Poučení: 
-Ve  smyslu  ustanovení  §  173  odst.  1  správního  řádu,  opatření  obecné  povahy  nabývá  účinnosti 
-patnáctým dnem po dni vyvěšení veřejné vyhlášky. Ve smyslu ustanovení § 173 odst. 2 správního řádu 
-proti opatření obecné povahy nelze podat řádný opravný prostředek. Opatření obecné povahy nabývá 
-účinnosti patnáctým dnem po dni vyvěšení veřejné vyhlášky. Ve smyslu ustanovení § 101a až § 101d 
-zákona č. 150/2002 Sb., soudní řád správní, ve znění pozdějších předpisů, je možný přezkum u soudu.            
-otisk úředního razítka 
- 
-Ing. Jan Kovařík v.r.  
- 
- 
- 
- 
- 
-           Za správnost vyhotovení 
- 
-vedoucí odboru dopravy  
- 
- 
- 
- 
- 
-           Bc. Tomáš Zalabák  
- 
- 
-Toto oznámení musí být vyvěšeno po dobu 15 dnů 
- 
-Vyvěšeno dne: …………………………..                             Sejmuto dne:……………………………. 
- 
-Příloha: situace dopravního značení  
-Realizace: 
-Městská část Praha 7, U Průhonu 1338/38, 170 00 Praha 7 
-Na vědomí: 
-Policie ČR, KŘP hl. m. Prahy, OSDP, Kongresová 2, 140 21 Praha 4 
-Technická správa komunikací hl. m. Prahy, a.s., Veletržní 24, 170 00 Praha 7 
- 
-Tomáš 
-Zalabák
-Digitálně 
-podepsal Tomáš 
-Zalabák 
-Datum: 
-2026.07.01 
-08:43:49 +02&amp;#39;00&amp;#39;
-
-</pre><br><button onclick="toggle('text-119-28687382')">Zpět</button></td></tr>
 <tr style="font-weight:bold" data-created-at="2026-07-04 00:48:42 +0200" data-relevance="false" data-text="oop_-_filmbusters_nataceni_bubenska_pplk._sochora._16.7.2026.pdf 
  
  
@@ -319039,6 +319659,756 @@ Datum:
 10:40:41 +01&amp;#39;00&amp;#39;
 
 </pre><br><button onclick="toggle('text-119-42508517')">Zpět</button></td></tr>
+<tr style="font-weight:bold" data-created-at="2026-12-28 17:13:29 +0100" data-relevance="false" data-text="oop_-_filmbusters_bubenska_stross. 
+ 
+ 
+1/3 
+úřad městské části praha 7 | u průhonu 1338/38, 170 00 praha 7 | datová schránka: r44b2x7 
+ičo: 000 63 754 | +420 220 144 111 | podatelna@praha7 | www.praha7.cz 
+ 
+ 
+městská část praha 7 
+úřad městské části 
+odbor dopravy 
+oddělení silničního správního úřadu 
+naše značka 
+č.j.: mč p7            /odo/zal 
+sp. zn.: 
+ 
+vyřizuje 
+bc. tomáš zalabák  
+tel.: 220 144 026 
+zalabakt@praha7.cz 
+ 
+praha | datum 
+28.12.2026
+filmbusters s.r.o.  
+husitská 107/3 
+130 00 praha 3 
+ič: 142 51 868
+ 
+opatření obecné povahy 
+ 
+úřad městské části praha 7, odbor dopravy, jako příslušný silniční správní úřad (dále jen „správní 
+orgán“) dle ustanovení § 124 odst. 6 zákona č. 361/2000 sb., o provozu na pozemních komunikacích, 
+ve znění pozdějších předpisů (dále jen „zákon o provozu na pozemních komunikacích“), v rozsahu dle 
+obecně závazné vyhlášky č. 55/2000 sb. hlavního města prahy, kterou se vydává statut hlavního 
+města prahy, ve znění pozdějších předpisů a podle ustanovení §171 a ustanovení § 173 odst. 1 zákona 
+č. 500/2004 sb., správní řád, ve znění pozdějších předpisů (dále jen „správní řád“) zahájil na základě 
+žádosti filmbusters s.r.o., sídlem husitská 107/3, 130 00 praha 3, ič: 142 51 868, řízení o stanovení 
+přechodné úpravy provozu na pozemní komunikaci bubenská 1, nn1340, strossmayerovo náměstí 6, 
+podané dne 23. 12. 2026 a po projednání s příslušným orgánem policie čr, krajské ředitelství policie 
+hl. m. prahy – odbor služby dopravní policie 
+v y d á v á 
+ 
+podle ustanovení § 77 odst. 1 písm. c) a ustanovení § 78 zákona o provozu na pozemních 
+komunikacích a vyhlášky č. 294/2015 sb., kterou se provádějí pravidla provozu na pozemních 
+komunikacích 
+opatření obecné povahy  
+stanovení přechodné úpravy provozu na pozemní komunikaci  
+ 
+spočívající v umístění přechodného svislého dopravního značení b28, e13, e8d, ip13 na místní 
+komunikaci bubenská 1, nn1340, strossmayerovo náměstí 6, praha 7 v rozsahu dle přiložené 
+dokumentace, která je nedílnou součástí tohoto stanovení, za níže uvedených podmínek pro jejich 
+realizaci: 
+ 
+
+ 
+úřad městské části praha 7 | u průhonu 1338/38, 170 00 praha 7 | datová schránka: r44b2x7 
+ičo: 000 63 754 | +420 220 144 111 | podatelna@praha7 | www.praha7.cz 
+2/3 
+a) osazení dopravního značení a zařízení bude provedeno v souladu s vyjádřením policie české 
+republiky, krajské ředitelství policie hl. m. prahy, odbor služby dopravní policie ze dne 20. 01. 
+2026 vedené pod č. j.: krpa-26665-1/čj-2026-0000dž-s 3, dále dle tp 65, tp 66, čsn en 
+12899-1 a vyhláškou č. 294/2015 sb., kterou se provádějí pravidla provozu na pozemních 
+komunikacích. 
+b) veškeré dopravní značení bude osazeno na odpovídajících nosičích. umístěním dopravního 
+značení nesmí být narušeno vnímání dopravní situace. instalace a umístění dopravního značení 
+bude provedeno tak, aby nebránilo provádění údržby komunikace.        
+c) zjistí-li správní orgán závažné skutečnosti odůvodňující změnu či zrušení této přechodné 
+úpravy, zahájí postup podle § 171 a násl. správního řádu směřující k vydání opatření obecné 
+povahy, kterým se tato úprava změní nebo zruší. 
+d) žadatel zodpovídá po celou dobu za umístění přechodného dz podle grafického schématu a 
+bude zajišťovat každodenní kontrolu přechodného dz. po ukončení prací bude veškeré 
+přechodné dz ihned odstraněno a stávající uvedeno do původního stavu. 
+e) termín osazení dopravního značení je po nabytí účinnosti opatření obecné povahy (nejméně 7 
+dní předem) platnost dopravního značení:   
+08. 01. 2027 – 10. 01. 2027   
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  
+stanovení dopravního značení nenahrazuje povolení, stanovisko, posouzení, případně jiné opatření 
+dotčeného správního úřadu vyžadované zvláštními předpisy.  
+    
+odůvodnění: 
+dne 23. 12. 2026 podal žadatel filmbusters s.r.o., sídlem husitská 107/3, 130 00 praha 3, ič: 142 51 
+868 žádost o stanovení přechodné úpravy provozu na pozemní komunikaci, která se týká osazení 
+přechodného dopravního značení z důvodu natáčení televizního spotu „jira“ na část vozovky v ulici 
+bubenská, nn1340, strossmayerovo náměstí, praha 7. správní orgán stanovil předmětnou 
+přechodnou úpravu dále po projednání s dotčeným orgánem policie české republiky a na základě 
+nájemní smlouvy se správcem komunikací, po zjištění, že žádost je důvodná a že povolená úprava je 
+při znalosti místních poměrů z dopravního hlediska a veřejného zájmu únosná. instalace dopravního 
+značení souvisí se zvláštním užíváním komunikací a je zdůvodněna potřebou zajistit pořizování 
+audiovizuálního díla.  
+v souladu s ustanovením § 77 odst. 5 zákona o silničním provozu správní orgán nedoručuje návrh 
+opatření obecné povahy a nevyzývá dotčené osoby k podávání připomínek nebo námitek, neboť se 
+jedná o stanovení přechodné úpravy provozu na pozemních komunikacích. 
+ 
+
+ 
+úřad městské části praha 7 | u průhonu 1338/38, 170 00 praha 7 | datová schránka: r44b2x7 
+ičo: 000 63 754 | +420 220 144 111 | podatelna@praha7 | www.praha7.cz 
+3/3 
+poučení o opravném prostředku: 
+opatření obecné povahy nabývá účinnosti pátým dnem po vyvěšení.  ve smyslu ustanovení § 173 odst. 
+2 správního řádu, proti opatření obecné povahy nelze podat řádný opravný prostředek. ve smyslu 
+ustanovení §101 a násl. soudního řádu správního je možný přezkum u soudu. 
+ 
+ 
+ 
+otisk úředního razítka 
+ 
+ing. jan kovařík v.r.  
+ 
+ 
+ 
+ 
+ 
+           za správnost vyhotovení 
+ 
+vedoucí odboru dopravy  
+ 
+ 
+ 
+ 
+ 
+           bc. tomáš zalabák  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+                   
+příloha:  
+situace dopravního značení  
+ 
+ 
+ 
+
+" data-title="OOP_-_Filmbusters_Bubenska_Stross." data-keywords="oop" data-attachment="OOP_-_Filmbusters_Bubenska_Stross (pdf, 226 KB)" data-text-row-id="text-119-42807952"><td>2026-12-28 17:13:29 +0100</td><td>42807952</td><td>OOP_-_Filmbusters_Bubenska_Stross.<span class='recent-badge'>Nedávno</span></td><td>oop</td><td>false</td><td></td><td>OOP_-_Filmbusters_Bubenska_Stross (pdf, 226 KB)</td><td><button onclick="toggle('text-119-42807952')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/42807952">odkaz</a></td></tr>
+<tr id="text-119-42807952" class="text-row" style="display:none"><td colspan="9"><pre>
+ 
+ 
+1/3 
+Úřad městské části Praha 7 | U Průhonu 1338/38, 170 00 Praha 7 | datová schránka: r44b2x7 
+IČO: 000 63 754 | +420 220 144 111 | podatelna@praha7 | www.praha7.cz 
+ 
+ 
+Městská část Praha 7 
+Úřad městské části 
+Odbor dopravy 
+Oddělení silničního správního úřadu 
+Naše značka 
+Č.j.: MČ P7            /ODO/Zal 
+Sp. zn.: 
+ 
+Vyřizuje 
+Bc. Tomáš Zalabák  
+tel.: 220 144 026 
+zalabakt@praha7.cz 
+ 
+Praha | datum 
+28.12.2026
+Filmbusters s.r.o.  
+Husitská 107/3 
+130 00 Praha 3 
+IČ: 142 51 868
+ 
+Opatření obecné povahy 
+ 
+Úřad městské části Praha 7, odbor dopravy, jako příslušný silniční správní úřad (dále jen „správní 
+orgán“) dle ustanovení § 124 odst. 6 zákona č. 361/2000 Sb., o provozu na pozemních komunikacích, 
+ve znění pozdějších předpisů (dále jen „zákon o provozu na pozemních komunikacích“), v rozsahu dle 
+Obecně závazné vyhlášky č. 55/2000 Sb. hlavního města Prahy, kterou se vydává Statut hlavního 
+města Prahy, ve znění pozdějších předpisů a podle ustanovení §171 a ustanovení § 173 odst. 1 zákona 
+č. 500/2004 Sb., správní řád, ve znění pozdějších předpisů (dále jen „správní řád“) zahájil na základě 
+žádosti Filmbusters s.r.o., sídlem Husitská 107/3, 130 00 Praha 3, IČ: 142 51 868, řízení o stanovení 
+přechodné úpravy provozu na pozemní komunikaci Bubenská 1, NN1340, Strossmayerovo náměstí 6, 
+podané dne 23. 12. 2026 a po projednání s příslušným orgánem Policie ČR, Krajské ředitelství Policie 
+hl. m. Prahy – odbor služby dopravní policie 
+v y d á v á 
+ 
+podle ustanovení § 77 odst. 1 písm. c) a ustanovení § 78 zákona o provozu na pozemních 
+komunikacích a vyhlášky č. 294/2015 Sb., kterou se provádějí pravidla provozu na pozemních 
+komunikacích 
+opatření obecné povahy  
+stanovení přechodné úpravy provozu na pozemní komunikaci  
+ 
+spočívající v umístění přechodného svislého dopravního značení B28, E13, E8d, IP13 na místní 
+komunikaci Bubenská 1, NN1340, Strossmayerovo náměstí 6, Praha 7 v rozsahu dle přiložené 
+dokumentace, která je nedílnou součástí tohoto stanovení, za níže uvedených podmínek pro jejich 
+realizaci: 
+ 
+
+ 
+Úřad městské části Praha 7 | U Průhonu 1338/38, 170 00 Praha 7 | datová schránka: r44b2x7 
+IČO: 000 63 754 | +420 220 144 111 | podatelna@praha7 | www.praha7.cz 
+2/3 
+a) Osazení dopravního značení a zařízení bude provedeno v souladu s vyjádřením Policie České 
+republiky, Krajské ředitelství Policie hl. m. Prahy, odbor služby dopravní policie ze dne 20. 01. 
+2026 vedené pod č. j.: KRPA-26665-1/Čj-2026-0000DŽ-S 3, dále dle TP 65, TP 66, ČSN EN 
+12899-1 a vyhláškou č. 294/2015 Sb., kterou se provádějí pravidla provozu na pozemních 
+komunikacích. 
+b) Veškeré dopravní značení bude osazeno na odpovídajících nosičích. Umístěním dopravního 
+značení nesmí být narušeno vnímání dopravní situace. Instalace a umístění dopravního značení 
+bude provedeno tak, aby nebránilo provádění údržby komunikace.        
+c) Zjistí-li správní orgán závažné skutečnosti odůvodňující změnu či zrušení této přechodné 
+úpravy, zahájí postup podle § 171 a násl. správního řádu směřující k vydání opatření obecné 
+povahy, kterým se tato úprava změní nebo zruší. 
+d) Žadatel zodpovídá po celou dobu za umístění přechodného DZ podle grafického schématu a 
+bude zajišťovat každodenní kontrolu přechodného DZ. Po ukončení prací bude veškeré 
+přechodné DZ ihned odstraněno a stávající uvedeno do původního stavu. 
+e) Termín osazení dopravního značení je po nabytí účinnosti opatření obecné povahy (nejméně 7 
+dní předem) Platnost dopravního značení:   
+08. 01. 2027 – 10. 01. 2027   
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  
+Stanovení dopravního značení nenahrazuje povolení, stanovisko, posouzení, případně jiné opatření 
+dotčeného správního úřadu vyžadované zvláštními předpisy.  
+    
+Odůvodnění: 
+Dne 23. 12. 2026 podal žadatel Filmbusters s.r.o., sídlem Husitská 107/3, 130 00 Praha 3, IČ: 142 51 
+868 žádost o stanovení přechodné úpravy provozu na pozemní komunikaci, která se týká osazení 
+přechodného dopravního značení z důvodu natáčení televizního spotu „JIRA“ na část vozovky v ulici 
+Bubenská, NN1340, Strossmayerovo náměstí, Praha 7. Správní orgán stanovil předmětnou 
+přechodnou úpravu dále po projednání s dotčeným orgánem Policie České republiky a na základě 
+nájemní smlouvy se správcem komunikací, po zjištění, že žádost je důvodná a že povolená úprava je 
+při znalosti místních poměrů z dopravního hlediska a veřejného zájmu únosná. Instalace dopravního 
+značení souvisí se zvláštním užíváním komunikací a je zdůvodněna potřebou zajistit pořizování 
+audiovizuálního díla.  
+V souladu s ustanovením § 77 odst. 5 zákona o silničním provozu správní orgán nedoručuje návrh 
+opatření obecné povahy a nevyzývá dotčené osoby k podávání připomínek nebo námitek, neboť se 
+jedná o stanovení přechodné úpravy provozu na pozemních komunikacích. 
+ 
+
+ 
+Úřad městské části Praha 7 | U Průhonu 1338/38, 170 00 Praha 7 | datová schránka: r44b2x7 
+IČO: 000 63 754 | +420 220 144 111 | podatelna@praha7 | www.praha7.cz 
+3/3 
+Poučení o opravném prostředku: 
+Opatření obecné povahy nabývá účinnosti pátým dnem po vyvěšení.  Ve smyslu ustanovení § 173 odst. 
+2 správního řádu, proti opatření obecné povahy nelze podat řádný opravný prostředek. Ve smyslu 
+ustanovení §101 a násl. soudního řádu správního je možný přezkum u soudu. 
+ 
+ 
+ 
+otisk úředního razítka 
+ 
+Ing. Jan Kovařík v.r.  
+ 
+ 
+ 
+ 
+ 
+           Za správnost vyhotovení 
+ 
+vedoucí odboru dopravy  
+ 
+ 
+ 
+ 
+ 
+           Bc. Tomáš Zalabák  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+                   
+Příloha:  
+Situace dopravního značení  
+ 
+ 
+ 
+
+</pre><br><button onclick="toggle('text-119-42807952')">Zpět</button></td></tr>
+<tr style="font-weight:bold" data-created-at="2026-12-28 17:13:33 +0100" data-relevance="true" data-text="verejna_vyhlaska_-_milady_h_a_kamenicka_box_cyklo_moto. 
+ 
+ 
+1/4 
+úřad městské části praha 7 | u průhonu 1338/38, 170 00 praha 7 | datová schránka: r44b2x7 
+ičo: 000 63 754 | +420 220 144 111 | podatelna@praha7 | www.praha7.cz 
+ 
+ 
+ 
+městská část praha 7 
+úřad městské části 
+odbor dopravy 
+oddělení silničního správního úřadu 
+naše značka 
+č.j.: mč p7            /odo/zal 
+sp. zn.: 
+ 
+vyřizuje 
+bc. tomáš zalabák  
+tel.: 220 144 026 
+zalabakt@praha7.cz 
+ 
+praha | datum 
+23.12.2026
+technická správa komunikací 
+hl. m. prahy, a.s.  
+veletržní 1623/24 
+170 00 praha 7 
+ič: 034 47 286
+ 
+veřejná vyhláška 
+ 
+oznámení o návrhu opatření obecné povahy pro stanovení místní úpravy provozu na 
+pozemních komunikacích  
+ 
+úřad  městské  části  praha  7,  odbor  dopravy,  jako  příslušný  silniční  správní  úřad  (dále  jen  „správní 
+orgán“) dle ustanovení § 124 odst. 6 zákona č. 361/2000 sb., o provozu na pozemních komunikacích, 
+ve znění pozdějších předpisů, (dále jen „zákon o provozu na pozemních komunikacích“) a obecně 
+závazné vyhlášky č. 55/2000 sb. hlavního města prahy, kterou se vydává statut hlavního města prahy, 
+v platném znění zahájil dne 02. 12. 2026 na základě žádosti městské části praha 7, sídlem: u průhonu 
+1338/38, praha 7 řízení o návrhu opatření obecné povahy podle ustanovení §171 a ustanovení § 173 
+odst. 1 zákona č. 500/2004 sb., správní řád, ve znění pozdějších předpisů (dále jen „správní řád“) a 
+podle ustanovení § 77 odst. 1 písm. c) a odst. 5 zákona o provozu na pozemních komunikacích a 
+vyhlášky č. 294/2015 sb., ve znění pozdějších předpisů, kterou se provádí zákon o silničním provozu, 
+předkládá  
+ 
+návrh na stanovení místní úpravy provozu na pozemních komunikacích 
+  
+spočívající: 
+ 
+• 
+ve vyznačení vodorovného dopravního značení v4 (vodící čára), v15 (nápis na vozovce) ve 
+formě symbolů p (parkování), 202 (motocykl) a 217 (jízdní kolo) na komunikaci milady horákové 
+na křižovatce s komunikací kamenická.  
+
+ 
+úřad městské části praha 7 | u průhonu 1338/38, 170 00 praha 7 | datová schránka: r44b2x7 
+ičo: 000 63 754 | +420 220 144 111 | podatelna@praha7 | www.praha7.cz 
+ 
+2/4 
+• 
+ve  zkrácení  vodorovného  dopravního  značení  v10g  (omezené  parkování)  a  v13  (šikmé 
+rovnoběžné  čáry)  dle  navržené  organizace  dopravy  na  komunikaci  milady  horákové  na 
+křižovatce s komunikací kamenická. 
+• 
+v osazení  zahrazovacích  flexi  pružných  sloupků (13  ks)  na komunikaci milady  horákové  na 
+křižovatce s komunikací kamenická. 
+ 
+návrh je přehledně zobrazen v příloze odsouhlasené dokumentace, která je nedílnou součástí tohoto 
+stanovení.  
+ 
+správní  orgán  předmětný  návrh  opatření  obecné  povahy  projednal  s dotčeným  orgánem  podle 
+ustanovení § 77 odst. 2 písm. b) zákona o provozu na pozemních komunikacích a podle ustanovení § 
+172  odst.  1  správního  řádu.  souhlasné  stanovisko  vydal  příslušný  orgán  policie  české  republiky, 
+krajské ředitelství policie hl. m. prahy, odbor služby dopravní policie ze dne 04. 12. 2026 č. j.: krpa-
+393263-2/čj-2026-0000dž.  
+  
+instalace dopravního značení a zařízení bude provedena k 15. 03. 2027 s účinností od 16. 03. 2027 
+trvale. 
+ 
+v souladu  s ustanovení  §  172  odst.  4  správního  řádu,  může  kdokoli  k návrhu  uplatnit  písemné 
+připomínky, jestliže se domnívá, že jeho práva a povinnosti mohou být tímto opatřením přímo dotčeny. 
+v souladu  s  ustanovením  §  172  odst.  5  správního  řádu  mohou  k tomuto  návrhu  podat  písemné 
+odůvodněné  námitky  vlastníci  nemovitostí,  jejichž  práva,  povinnosti  nebo  zájmy  mohou  být  tímto 
+návrhem přímo dotčeni. připomínky a námitky proti návrhu lze podat u městské části, praha 7, úřad 
+městské části, odbor dopravy, u průhonu 1338/38, 170 00 praha 7.   
+ 
+správní orgán ve smyslu ustanovení § 172 odst. 1 správního řádu 
+ 
+vyzývá dotčené osoby, aby ve lhůtě 30 dnů  
+ 
+ode  dne  jeho  zveřejnění  proti  návrhu  opatření  obecné  povahy  podávaly  písemné  připomínky  nebo 
+písemně odůvodněné námitky doručením ke správnímu orgánu. 
+ 
+odůvodnění: 
+návrh  na  stanovení  místní  úpravy  provozu  na  místní  komunikaci  milady  horákové  na  křižovatce 
+s místní komunikací kamenická, praha 7, předkládá žadatel městské části praha 7, sídlem: u průhonu 
+1338/38, praha 7, na základě žádosti ze dne 02. 02. 2026. důvodem pro stanovení navrhované místní 
+
+ 
+úřad městské části praha 7 | u průhonu 1338/38, 170 00 praha 7 | datová schránka: r44b2x7 
+ičo: 000 63 754 | +420 220 144 111 | podatelna@praha7 | www.praha7.cz 
+ 
+3/4 
+úpravy provozu je zajištění bezpečnosti a plynulosti silničního provozu, zejména ochrana chodců a 
+zajištění průjezdnosti tramvajové trati v předmětném úseku ulice milady horákové. 
+v  uvedené  lokalitě  dochází  opakovaně  k  situacím,  kdy  motorová  vozidla  při  parkování  nebo  jiném 
+zastavení zasahují do prostoru tramvajové tratě, čímž dochází k blokování průjezdu tramvají ve směru 
+ke strossmayerovu náměstí. současné prostorové uspořádání předmětného místa zároveň umožňuje 
+najíždění motorových vozidel na plochu chodníku, případně do prostoru přechodu pro chodce, což 
+představuje potenciální bezpečnostní riziko pro chodce. 
+navržená  úprava  spočívá  ve  zkrácení  stávajícího  dopravního  stínu,  vyznačení  parkovacího  stání 
+určeného pro jízdní kola a koloběžky a v osazení zahrazovacích sloupků v prostoru chodníku. účelem 
+těchto opatření je jednoznačnější vymezení jednotlivých dopravních ploch, usměrnění pohybu 
+účastníků silničního provozu a zamezení neoprávněnému vjíždění a najíždění motorových vozidel na 
+chodník a do prostoru přechodu pro chodce. osazením zahrazovacích sloupků bude současně fyzicky 
+zamezeno najíždění motorových vozidel na plochu chodníku a do prostoru určeného pro pohyb chodců. 
+navržená místní úprava provozu tak reaguje na zjištěné dopravní problémy v daném místě a sleduje 
+zejména  zvýšení  bezpečnosti  a  ochrany  chodců,  omezení  možnosti  neoprávněného  zastavení  a 
+parkování motorových vozidel v prostoru tramvajové tratě a zajištění plynulého průjezdu tramvají. 
+navrhovaná úprava je v souladu s ustanovením § 78 odst. 2 zákona o silničním provozu, který uvádí, 
+že  dopravní  značení  a  zařízení  se  má  užívat  pouze  v  nezbytně  nutném  rozsahu,  jak  to  vyžaduje 
+bezpečnost,  nebo  plynulost silničního  provozu,  nebo  jiný  důležitý  veřejný  zájem.  na  základě  shora 
+popsaného, má správní orgán za prokázané, že navrhovaná úprava je nezbytná z hlediska bezpečnosti 
+a plynulosti dopravy. správní orgán tak konstatuje, že navrhovaná úprava je z veřejného zájmu únosná.  
+navrhovanou úpravou dochází ke změnám práv a povinností pro účastníky provozu na pozemních 
+komunikacích, a proto správní orgán vydává toto oznámení formou veřejné vyhlášky.  
+ 
+poučení: 
+proti  návrhu  opatření  obecné  povahy  nelze  podat  opravný  prostředek.  k  návrhu  je  možno  uplatit 
+písemné  připomínky  a  písemné  námitky.  v souladu  s ustanovením  §  172  odst.  5  správního  řádu 
+v návaznosti na § 39 odst. 1 správního řádu je pro uplatnění připomínek a námitek stanovena lhůta 30 
+dnů ode dne doručení návrhu opatření obecného povahy. k námitkám a připomínkám podaných po 
+termínu se dle ustanovení § 41 správního řádu nepřihlíží.  
+ 
+
+ 
+úřad městské části praha 7 | u průhonu 1338/38, 170 00 praha 7 | datová schránka: r44b2x7 
+ičo: 000 63 754 | +420 220 144 111 | podatelna@praha7 | www.praha7.cz 
+ 
+4/4 
+ 
+ 
+otisk úředního razítka 
+ 
+ing. jan kovařík v.r.  
+ 
+ 
+ 
+ 
+ 
+          za správnost vyhotovení 
+ 
+vedoucí odboru dopravy  
+ 
+ 
+ 
+ 
+ 
+          bc. tomáš zalabák  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+                  
+toto oznámení musí být vyvěšeno po dobu 45 dnů 
+ 
+vyvěšeno dne: …………………………..                             sejmuto dne:……………………………. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+příloha:  
+situace dopravního značení  
+tomáš 
+zalabák
+digitálně 
+podepsal tomáš 
+zalabák 
+datum: 
+2026.12.23 
+13:27:46 +01&amp;#39;00&amp;#39;
+
+" data-title="Verejna_vyhlaska_-_Milady_H_a_Kamenicka_box_cyklo_moto." data-keywords="cyklo" data-attachment="Verejna_vyhlaska_-_Milady_H_a_Kamenicka_box_cyklo_moto (pdf, 268 KB)" data-text-row-id="text-119-42807954"><td>2026-12-28 17:13:33 +0100</td><td>42807954</td><td>Verejna_vyhlaska_-_Milady_H_a_Kamenicka_box_cyklo_moto.<span class='recent-badge'>Nedávno</span></td><td>cyklo</td><td>true</td><td>cyklo</td><td>Verejna_vyhlaska_-_Milady_H_a_Kamenicka_box_cyklo_moto (pdf, 268 KB)</td><td><button onclick="toggle('text-119-42807954')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/42807954">odkaz</a></td></tr>
+<tr id="text-119-42807954" class="text-row" style="display:none"><td colspan="9"><pre>
+ 
+ 
+1/4 
+Úřad městské části Praha 7 | U Průhonu 1338/38, 170 00 Praha 7 | datová schránka: r44b2x7 
+IČO: 000 63 754 | +420 220 144 111 | podatelna@praha7 | www.praha7.cz 
+ 
+ 
+ 
+Městská část Praha 7 
+Úřad městské části 
+Odbor dopravy 
+Oddělení silničního správního úřadu 
+Naše značka 
+Č.j.: MČ P7            /ODO/Zal 
+Sp. zn.: 
+ 
+Vyřizuje 
+Bc. Tomáš Zalabák  
+tel.: 220 144 026 
+zalabakt@praha7.cz 
+ 
+Praha | datum 
+23.12.2026
+Technická správa komunikací 
+hl. m. Prahy, a.s.  
+Veletržní 1623/24 
+170 00 Praha 7 
+IČ: 034 47 286
+ 
+VEŘEJNÁ VYHLÁŠKA 
+ 
+Oznámení o návrhu opatření obecné povahy pro stanovení místní úpravy provozu na 
+pozemních komunikacích  
+ 
+Úřad  městské  části  Praha  7,  odbor  dopravy,  jako  příslušný  silniční  správní  úřad  (dále  jen  „správní 
+orgán“) dle ustanovení § 124 odst. 6 zákona č. 361/2000 Sb., o provozu na pozemních komunikacích, 
+ve znění pozdějších předpisů, (dále jen „zákon o provozu na pozemních komunikacích“) a Obecně 
+závazné vyhlášky č. 55/2000 Sb. hlavního města Prahy, kterou se vydává Statut hlavního města Prahy, 
+v platném znění zahájil dne 02. 12. 2026 na základě žádosti Městské části Praha 7, sídlem: U Průhonu 
+1338/38, Praha 7 řízení o návrhu opatření obecné povahy podle ustanovení §171 a ustanovení § 173 
+odst. 1 zákona č. 500/2004 Sb., správní řád, ve znění pozdějších předpisů (dále jen „správní řád“) a 
+podle ustanovení § 77 odst. 1 písm. c) a odst. 5 zákona o provozu na pozemních komunikacích a 
+vyhlášky č. 294/2015 Sb., ve znění pozdějších předpisů, kterou se provádí zákon o silničním provozu, 
+předkládá  
+ 
+návrh na stanovení místní úpravy provozu na pozemních komunikacích 
+  
+spočívající: 
+ 
+• 
+ve vyznačení vodorovného dopravního značení V4 (vodící čára), V15 (nápis na vozovce) ve 
+formě symbolů P (parkování), 202 (motocykl) a 217 (jízdní kolo) na komunikaci Milady Horákové 
+na křižovatce s komunikací Kamenická.  
+
+ 
+Úřad městské části Praha 7 | U Průhonu 1338/38, 170 00 Praha 7 | datová schránka: r44b2x7 
+IČO: 000 63 754 | +420 220 144 111 | podatelna@praha7 | www.praha7.cz 
+ 
+2/4 
+• 
+ve  zkrácení  vodorovného  dopravního  značení  V10g  (omezené  parkování)  a  V13  (šikmé 
+rovnoběžné  čáry)  dle  navržené  organizace  dopravy  na  komunikaci  Milady  Horákové  na 
+křižovatce s komunikací Kamenická. 
+• 
+v osazení  zahrazovacích  flexi  pružných  sloupků (13  ks)  na komunikaci Milady  Horákové  na 
+křižovatce s komunikací Kamenická. 
+ 
+Návrh je přehledně zobrazen v příloze odsouhlasené dokumentace, která je nedílnou součástí tohoto 
+stanovení.  
+ 
+Správní  orgán  předmětný  návrh  opatření  obecné  povahy  projednal  s dotčeným  orgánem  podle 
+ustanovení § 77 odst. 2 písm. b) zákona o provozu na pozemních komunikacích a podle ustanovení § 
+172  odst.  1  správního  řádu.  Souhlasné  stanovisko  vydal  příslušný  orgán  Policie  České  republiky, 
+Krajské ředitelství Policie hl. m. Prahy, odbor služby dopravní policie ze dne 04. 12. 2026 č. j.: KRPA-
+393263-2/Čj-2026-0000DŽ.  
+  
+Instalace dopravního značení a zařízení bude provedena k 15. 03. 2027 s účinností od 16. 03. 2027 
+trvale. 
+ 
+V souladu  s ustanovení  §  172  odst.  4  správního  řádu,  může  kdokoli  k návrhu  uplatnit  písemné 
+připomínky, jestliže se domnívá, že jeho práva a povinnosti mohou být tímto opatřením přímo dotčeny. 
+V souladu  s  ustanovením  §  172  odst.  5  správního  řádu  mohou  k tomuto  návrhu  podat  písemné 
+odůvodněné  námitky  vlastníci  nemovitostí,  jejichž  práva,  povinnosti  nebo  zájmy  mohou  být  tímto 
+návrhem přímo dotčeni. Připomínky a námitky proti návrhu lze podat u Městské části, Praha 7, Úřad 
+městské části, odbor dopravy, U Průhonu 1338/38, 170 00 Praha 7.   
+ 
+Správní orgán ve smyslu ustanovení § 172 odst. 1 správního řádu 
+ 
+vyzývá dotčené osoby, aby ve lhůtě 30 dnů  
+ 
+ode  dne  jeho  zveřejnění  proti  návrhu  opatření  obecné  povahy  podávaly  písemné  připomínky  nebo 
+písemně odůvodněné námitky doručením ke správnímu orgánu. 
+ 
+Odůvodnění: 
+Návrh  na  stanovení  místní  úpravy  provozu  na  místní  komunikaci  Milady  Horákové  na  křižovatce 
+s místní komunikací Kamenická, Praha 7, předkládá žadatel Městské části Praha 7, sídlem: U Průhonu 
+1338/38, Praha 7, na základě žádosti ze dne 02. 02. 2026. Důvodem pro stanovení navrhované místní 
+
+ 
+Úřad městské části Praha 7 | U Průhonu 1338/38, 170 00 Praha 7 | datová schránka: r44b2x7 
+IČO: 000 63 754 | +420 220 144 111 | podatelna@praha7 | www.praha7.cz 
+ 
+3/4 
+úpravy provozu je zajištění bezpečnosti a plynulosti silničního provozu, zejména ochrana chodců a 
+zajištění průjezdnosti tramvajové trati v předmětném úseku ulice Milady Horákové. 
+V  uvedené  lokalitě  dochází  opakovaně  k  situacím,  kdy  motorová  vozidla  při  parkování  nebo  jiném 
+zastavení zasahují do prostoru tramvajové tratě, čímž dochází k blokování průjezdu tramvají ve směru 
+ke Strossmayerovu náměstí. Současné prostorové uspořádání předmětného místa zároveň umožňuje 
+najíždění motorových vozidel na plochu chodníku, případně do prostoru přechodu pro chodce, což 
+představuje potenciální bezpečnostní riziko pro chodce. 
+Navržená  úprava  spočívá  ve  zkrácení  stávajícího  dopravního  stínu,  vyznačení  parkovacího  stání 
+určeného pro jízdní kola a koloběžky a v osazení zahrazovacích sloupků v prostoru chodníku. Účelem 
+těchto opatření je jednoznačnější vymezení jednotlivých dopravních ploch, usměrnění pohybu 
+účastníků silničního provozu a zamezení neoprávněnému vjíždění a najíždění motorových vozidel na 
+chodník a do prostoru přechodu pro chodce. Osazením zahrazovacích sloupků bude současně fyzicky 
+zamezeno najíždění motorových vozidel na plochu chodníku a do prostoru určeného pro pohyb chodců. 
+Navržená místní úprava provozu tak reaguje na zjištěné dopravní problémy v daném místě a sleduje 
+zejména  zvýšení  bezpečnosti  a  ochrany  chodců,  omezení  možnosti  neoprávněného  zastavení  a 
+parkování motorových vozidel v prostoru tramvajové tratě a zajištění plynulého průjezdu tramvají. 
+Navrhovaná úprava je v souladu s ustanovením § 78 odst. 2 zákona o silničním provozu, který uvádí, 
+že  dopravní  značení  a  zařízení  se  má  užívat  pouze  v  nezbytně  nutném  rozsahu,  jak  to  vyžaduje 
+bezpečnost,  nebo  plynulost silničního  provozu,  nebo  jiný  důležitý  veřejný  zájem.  Na  základě  shora 
+popsaného, má správní orgán za prokázané, že navrhovaná úprava je nezbytná z hlediska bezpečnosti 
+a plynulosti dopravy. Správní orgán tak konstatuje, že navrhovaná úprava je z veřejného zájmu únosná.  
+Navrhovanou úpravou dochází ke změnám práv a povinností pro účastníky provozu na pozemních 
+komunikacích, a proto správní orgán vydává toto oznámení formou veřejné vyhlášky.  
+ 
+Poučení: 
+Proti  návrhu  opatření  obecné  povahy  nelze  podat  opravný  prostředek.  K  návrhu  je  možno  uplatit 
+písemné  připomínky  a  písemné  námitky.  V souladu  s ustanovením  §  172  odst.  5  správního  řádu 
+v návaznosti na § 39 odst. 1 správního řádu je pro uplatnění připomínek a námitek stanovena lhůta 30 
+dnů ode dne doručení návrhu opatření obecného povahy. K námitkám a připomínkám podaných po 
+termínu se dle ustanovení § 41 správního řádu nepřihlíží.  
+ 
+
+ 
+Úřad městské části Praha 7 | U Průhonu 1338/38, 170 00 Praha 7 | datová schránka: r44b2x7 
+IČO: 000 63 754 | +420 220 144 111 | podatelna@praha7 | www.praha7.cz 
+ 
+4/4 
+ 
+ 
+otisk úředního razítka 
+ 
+Ing. Jan Kovařík v.r.  
+ 
+ 
+ 
+ 
+ 
+          Za správnost vyhotovení 
+ 
+vedoucí odboru dopravy  
+ 
+ 
+ 
+ 
+ 
+          Bc. Tomáš Zalabák  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+                  
+Toto oznámení musí být vyvěšeno po dobu 45 dnů 
+ 
+Vyvěšeno dne: …………………………..                             Sejmuto dne:……………………………. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Příloha:  
+Situace dopravního značení  
+Tomáš 
+Zalabák
+Digitálně 
+podepsal Tomáš 
+Zalabák 
+Datum: 
+2026.12.23 
+13:27:46 +01&amp;#39;00&amp;#39;
+
+</pre><br><button onclick="toggle('text-119-42807954')">Zpět</button></td></tr>
 </table>
 <h2>Dashboard 120 Praha 8</h2>
 <table id="table-120" class="sortable" data-asc="false" border=1 cellpadding=6>
@@ -515747,6 +517117,86 @@ Místní komunikace K Lipám (Litoměřická - Litvínovská) - zřízení stán
 02.02.2025
 
 </pre><br><button onclick="toggle('text-121-42408270')">Zpět</button></td></tr>
+<tr style="font-weight:bold" data-created-at="2026-12-29 10:32:05 +0100" data-relevance="false" data-text="návrh oop - na vyhlídce 
+77/12
+61/23
+47/6
+50
+45/9
+45/74
+47/76
+48/78
+860/60
+57/10
+61/8
+46/4
+63/95
+7
+prosecká
+na vyhlídce
+na proseku
+ip13c
+e13
+e13.úf
+v10g
+b28
+odstranit v10g.
+demontáž  
+ip13c+e13+e13.úf.
+montáž b28  
+na nový sloupek.
+s
+jtsk
+1 : 300
+0
+5 m
+zhotovitel: m.o.z. consult s.r.o.; radimova 2342/36; 169 00 praha 6
+návrh na stanovení trvalé změny místní úpravy provozu na pozemních komunikacích
+objednatel: městská část praha 9; sokolovská 14/324; 180 49 praha 9
+místní komunikace na vyhlídce (prosecká - na proseku) - zrušení úseku zóny placeného stání
+10.11.2026
+
+" data-title="Návrh OOP - Na Vyhlídce" data-keywords="navrh, oop" data-attachment="Na_Vyhlidce_-_zruseni_useku_ZPS_trvala.pdf" data-text-row-id="text-121-42857915"><td>2026-12-29 10:32:05 +0100</td><td>42857915</td><td>Návrh OOP - Na Vyhlídce<span class='recent-badge'>Nedávno</span></td><td>navrh, oop</td><td>false</td><td></td><td>Na_Vyhlidce_-_zruseni_useku_ZPS_trvala.pdf</td><td><button onclick="toggle('text-121-42857915')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/42857915">odkaz</a></td></tr>
+<tr id="text-121-42857915" class="text-row" style="display:none"><td colspan="9"><pre>
+77/12
+61/23
+47/6
+50
+45/9
+45/74
+47/76
+48/78
+860/60
+57/10
+61/8
+46/4
+63/95
+7
+Prosecká
+Na Vyhlídce
+Na Proseku
+IP13c
+E13
+E13.úf
+V10g
+B28
+Odstranit V10g.
+Demontáž  
+IP13c+E13+E13.úf.
+Montáž B28  
+na nový sloupek.
+S
+JTSK
+1 : 300
+0
+5 m
+Zhotovitel: M.O.Z. Consult s.r.o.; Radimova 2342/36; 169 00 Praha 6
+Návrh na stanovení trvalé změny místní úpravy provozu na pozemních komunikacích
+Objednatel: Městská část Praha 9; Sokolovská 14/324; 180 49 Praha 9
+Místní komunikace Na Vyhlídce (Prosecká - Na Proseku) - zrušení úseku zóny placeného stání
+10.11.2026
+
+</pre><br><button onclick="toggle('text-121-42857915')">Zpět</button></td></tr>
 </table>
 <h2>Dashboard 138 Praha 10</h2>
 <table id="table-138" class="sortable" data-asc="false" border=1 cellpadding=6>
@@ -663333,414 +664783,6 @@ VÝKRES: EDPIS: | REVIZE:
 DIO ČSN EN 12899-1. | 00 A2 C1
 
 </pre><br><button onclick="toggle('text-159-37141668')">Zpět</button></td></tr>
-<tr style="font-weight:bold" data-created-at="2026-10-21 04:21:31 +0200" data-relevance="false" data-text="rozpočtové opatření - usnesení rady č.2343 - k návrhu na navýšení rozpočtu vlastního hlavního města prahy v roce 2026 o poskytnutý investiční transfer ze státního rozpočtu ze státního fondu 
-hlavní město praha 
- 
-rada hlavního města prahy 
- 
-u s n e s e n í 
-rady hlavního města prahy 
- 
-číslo 2343 
-ze dne  19.10.2026 
-k návrhu na navýšení rozpočtu vlastního hlavního města prahy v roce 2026 o poskytnutý 
-investiční transfer ze státního rozpočtu ze státního fondu životního prostředí v souvislosti          
-s financováním projektu z modernizačního fondu v kap. 02 
- 
-rada hlavního města prahy   
-i .  
-s c h v a l u j e 
-úpravu rozpočtu vlastního hlavního města prahy na rok 2026 dle přílohy č. 1 tohoto 
-usnesení 
-i i .  u k l á d á 
-1.  mhmp - roz mhmp 
-1.  realizovat rozpočtové opatření dle bodu i. tohoto usnesení 
-termín: 23.10.2026 
-2.  mhmp - ene mhmp, mhmp - uct mhmp 
-1.  zajistit vrácení finančních prostředků od příspěvkové organizace pražské 
-centrum obnov. energie, ičo: 11842857, do rozpočtu hl.m. prahy v souladu       
-s bodem i. tohoto usnesení a přeúčtování výdajů minulých let 
-termín: 23.10.2026 
- 
- 
-doc. mudr. bohuslav svoboda, csc. v. r. 
-primátor hl.m. prahy 
- 
- 
- 
- 
- 
-mgr. ing. jaromír beránek v. r. 
-i. náměstek primátora hl.m. prahy 
- 
- 
- 
- 
- 
- 
- 
-  
-předkladatel:  radní ing. zdeněk kovářík 
-tisk: 
-r-59812  
-provede: 
-mhmp - roz mhmp, mhmp - ene mhmp, mhmp - uct mhmp 
- 
-na vědomí: 
-odborům mhmp  
-  
-  
-
-příloha č. 1 k usnesení rady hmp č. 2343 ze dne 19. 10. 2026
-ene mhmp
-0011131220058
-modernizační fond - investice
-0000
-4213
-90504
-5
-171
-0289
-654,9
-654 850,20
-c e l k e m
-654,9
-654 850,20
- 
-úprava rozpočtu kapitálových výdajů - mimo pol. 6363
-pražské centrum obnov. 
-energie
-0011131
-instalace fve na objektech hmp
-90504
-5
-171
-0289
-654,9
-654 850,20
-c e l k e m
-654,9
-654 850,20
-pražské centrum obnov. 
-energie
-0011131000437
-vrácení zaslané částky na předfinancování
-akce
-2115
-2229
-000
-0
-000
-0289
-654,9
-654 850,20
-c e l k e m
-654,9
-654 850,20
-úprava rozpočtu tř. 8 - financování
-roz mhmp
-0091620
-dočasně volné zdroje (včetně předfinancování)
-0000
-8115
-20
-1016
-c e l k e m
-  úprava rozpočtu vlastního hlavního města prahy 
-i. úprava rozpočtu příjmů  včetně tř. 8 - financování (strana md)
-odbor/organizace
-číslo akce/org
-účel / název akce
-odpa
-pol
-uz
-pj
-nástroj
-orj
-úprava 
-rozpočtu     
-(v tis. kč)
-částka 
-(v kč)
-ii. úprava rozpočtu výdajů včetně tř. 8 - financování (strana dal)
-odbor/organizace
-číslo akce/org
- název akce
-úprava celkových 
-nákladů  (v tis. kč)
-uz
-pj
-nástroj
-orj
-úprava 
-rozpočtu     
-(v tis. kč)
-částka 
-(v kč)
-0,0
-i. úprava rozpočtu příjmů  včetně tř. 8 - financování (strana md)
-odbor/organizace
-číslo akce/org
-účel / název akce
-odpa
-pol
-uz
-pj
-nástroj
-orj
-úprava rozpočtu    
-(v tis. kč)
-654,9
-654,9
-úprava 
-rozpočtu     
-(v tis. kč)
-částka 
-(v kč)
-ii. úprava rozpočtu výdajů včetně tř. 8 - financování (strana dal)
-odbor/organizace
-číslo akce/org
-účel / název akce
-odpa
-pol
-uz
-orj
-
-důvodová zpráva 
- 
-hlavní město praha přijalo na svůj účet investiční transfer v celkové výši 654 850,20 kč ze státního 
-fondu životního prostředí v rámci programu modernizační fond. finanční prostředky jsou určeny pro 
-příspěvkovou organizaci pražské centrum obnovitelné energie. 
-z tohoto důvodu je předkládán radě hlavního města prahy ke schválení materiál na navýšení objemu 
-rozpočtu příjmů a kapitálových výdajů vlastního hlavního města prahy v kapitole 02 – městská 
-infrastruktura v celkové výši o 654,9 tis. kč, a to ve struktuře uvedené v příloze č. 1 k usnesení.  
-uvedený projekt byl v minulých letech předfinancován z dočasně volných zdrojů hlavního města prahy, 
-a proto je součástí úpravy rozpočtu navrhováno vrácení finančních prostředků od příspěvkové 
-organizace zpět do rezervy hlavního města prahy (pol 8115) dočasně volné zdroje. 
-předmětná dotace se týkala smlouvy o dotaci č.           . v první žádosti a následně smlouvě se 
-počítalo s předem definovaným počtem objektů a instalací fve. po organizační změně na psoe/pcoe 
-a následné revizi připravenosti jednotlivých staveb jsme u některých dotačních smluv byli donuceni na 
-základě změnového řízení vyřadit některé budovy hmp, v důsledku čehož v dané dotaci pod smlouvou 
-č.            a rozhodnutím č.           zůstaly pouze dva objekty k realizaci. tyto objekty jsou 
-právě předmětem vyúčtování. takto se pokračovalo i u jiných dotačních smluv, případně po dohodě 
-s poskytovatelem dotace jsme vyjednali záměnu některých nepřipravených objektů za objekty vhodné 
-pro fve.  
-úkol pro odbory ene a uct je přeúčtování dotace prostředků z uz          , na který byly prostředky 
-poskytnuty v roce 2022 na uz           v částce 654 850,20 kč. 
- 
-přílohy: 
-č. 1 k dz – rozhodnutí o poskytnutí dotace a smlouva č.            o poskytnutí podpory ze sfžp  
-č. 2 k dz - dodatek č. 1 ke smlouvě č.            a dodatek č. 2 ke smlouvě č.            
-č. 3 k dz – účetní doklad o zaúčtování příjmů 
- 
- 
- 
-
-" data-title="Rozpočtové opatření - Usnesení Rady č.2343 - k návrhu na navýšení rozpočtu vlastního hlavního města Prahy v roce 2026 o poskytnutý investiční transfer ze státního rozpočtu ze Státního fondu" data-keywords="navrh" data-attachment="MHMPXPZXOM3C.pdf" data-text-row-id="text-159-37141698"><td>2026-10-21 04:21:31 +0200</td><td>37141698</td><td>Rozpočtové opatření - Usnesení Rady č.2343 - k návrhu na navýšení rozpočtu vlastního hlavního města Prahy v roce 2026 o poskytnutý investiční transfer ze státního rozpočtu ze Státního fondu<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td>MHMPXPZXOM3C.pdf</td><td><button onclick="toggle('text-159-37141698')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/37141698">odkaz</a></td></tr>
-<tr id="text-159-37141698" class="text-row" style="display:none"><td colspan="9"><pre>
-Hlavní město Praha 
- 
-RADA HLAVNÍHO MĚSTA PRAHY 
- 
-U S N E S E N Í 
-Rady hlavního města Prahy 
- 
-číslo 2343 
-ze dne  19.10.2026 
-k návrhu na navýšení rozpočtu vlastního hlavního města Prahy v roce 2026 o poskytnutý 
-investiční transfer ze státního rozpočtu ze Státního fondu životního prostředí v souvislosti          
-s financováním projektu z Modernizačního fondu v kap. 02 
- 
-Rada hlavního města Prahy   
-I .  
-s c h v a l u j e 
-úpravu rozpočtu vlastního hlavního města Prahy na rok 2026 dle přílohy č. 1 tohoto 
-usnesení 
-I I .  u k l á d á 
-1.  MHMP - ROZ MHMP 
-1.  realizovat rozpočtové opatření dle bodu I. tohoto usnesení 
-Termín: 23.10.2026 
-2.  MHMP - ENE MHMP, MHMP - UCT MHMP 
-1.  zajistit vrácení finančních prostředků od příspěvkové organizace Pražské 
-centrum obnov. energie, IČO: 11842857, do rozpočtu hl.m. Prahy v souladu       
-s bodem I. tohoto usnesení a přeúčtování výdajů minulých let 
-Termín: 23.10.2026 
- 
- 
-doc. MUDr. Bohuslav Svoboda, CSc. v. r. 
-primátor hl.m. Prahy 
- 
- 
- 
- 
- 
-Mgr. Ing. Jaromír Beránek v. r. 
-I. náměstek primátora hl.m. Prahy 
- 
- 
- 
- 
- 
- 
- 
-  
-Předkladatel:  radní Ing. Zdeněk Kovářík 
-Tisk: 
-R-59812  
-Provede: 
-MHMP - ROZ MHMP, MHMP - ENE MHMP, MHMP - UCT MHMP 
- 
-Na vědomí: 
-odborům MHMP  
-  
-  
-
-Příloha č. 1 k usnesení Rady HMP č. 2343 ze dne 19. 10. 2026
-ENE MHMP
-0011131220058
-Modernizační fond - investice
-0000
-4213
-90504
-5
-171
-0289
-654,9
-654 850,20
-C e l k e m
-654,9
-654 850,20
- 
-Úprava rozpočtu kapitálových výdajů - mimo pol. 6363
-PRAŽSKÉ CENTRUM OBNOV. 
-ENERGIE
-0011131
-Instalace FVE na objektech HMP
-90504
-5
-171
-0289
-654,9
-654 850,20
-C e l k e m
-654,9
-654 850,20
-PRAŽSKÉ CENTRUM OBNOV. 
-ENERGIE
-0011131000437
-vrácení zaslané částky na předfinancování
-akce
-2115
-2229
-000
-0
-000
-0289
-654,9
-654 850,20
-C e l k e m
-654,9
-654 850,20
-Úprava rozpočtu tř. 8 - financování
-ROZ MHMP
-0091620
-Dočasně volné zdroje (včetně předfinancování)
-0000
-8115
-20
-1016
-C e l k e m
-  Úprava rozpočtu vlastního hlavního města Prahy 
-I. Úprava rozpočtu příjmů  včetně tř. 8 - financování (strana MD)
-Odbor/Organizace
-Číslo akce/ORG
-Účel / Název akce
-ODPA
-POL
-UZ
-PJ
-NÁSTROJ
-ORJ
-Úprava 
-rozpočtu     
-(v tis. Kč)
-Částka 
-(v Kč)
-II. Úprava rozpočtu výdajů včetně tř. 8 - financování (strana DAL)
-Odbor/Organizace
-Číslo akce/ORG
- Název akce
-Úprava celkových 
-nákladů  (v tis. Kč)
-UZ
-PJ
-NÁSTROJ
-ORJ
-Úprava 
-rozpočtu     
-(v tis. Kč)
-Částka 
-(v Kč)
-0,0
-I. Úprava rozpočtu příjmů  včetně tř. 8 - financování (strana MD)
-Odbor/Organizace
-Číslo akce/ORG
-Účel / Název akce
-ODPA
-POL
-UZ
-PJ
-NÁSTROJ
-ORJ
-Úprava rozpočtu    
-(v tis. Kč)
-654,9
-654,9
-Úprava 
-rozpočtu     
-(v tis. Kč)
-Částka 
-(v Kč)
-II. Úprava rozpočtu výdajů včetně tř. 8 - financování (strana DAL)
-Odbor/Organizace
-Číslo akce/ORG
-Účel / Název akce
-ODPA
-POL
-UZ
-ORJ
-
-Důvodová zpráva 
- 
-Hlavní město Praha přijalo na svůj účet investiční transfer v celkové výši 654 850,20 Kč ze Státního 
-fondu životního prostředí v rámci programu Modernizační fond. Finanční prostředky jsou určeny pro 
-příspěvkovou organizaci Pražské centrum obnovitelné energie. 
-Z tohoto důvodu je předkládán Radě hlavního města Prahy ke schválení materiál na navýšení objemu 
-rozpočtu příjmů a kapitálových výdajů vlastního hlavního města Prahy v kapitole 02 – Městská 
-infrastruktura v celkové výši o 654,9 tis. Kč, a to ve struktuře uvedené v příloze č. 1 k usnesení.  
-Uvedený projekt byl v minulých letech předfinancován z dočasně volných zdrojů hlavního města Prahy, 
-a proto je součástí úpravy rozpočtu navrhováno vrácení finančních prostředků od příspěvkové 
-organizace zpět do rezervy hlavního města Prahy (POL 8115) dočasně volné zdroje. 
-Předmětná dotace se týkala smlouvy o dotaci č.           . V první žádosti a následně smlouvě se 
-počítalo s předem definovaným počtem objektů a instalací FVE. Po organizační změně na PSOE/PCOE 
-a následné revizi připravenosti jednotlivých staveb jsme u některých dotačních smluv byli donuceni na 
-základě změnového řízení vyřadit některé budovy HMP, v důsledku čehož v dané dotaci pod smlouvou 
-č.            a Rozhodnutím č.           zůstaly pouze dva objekty k realizaci. Tyto objekty jsou 
-právě předmětem vyúčtování. Takto se pokračovalo i u jiných dotačních smluv, případně po dohodě 
-s poskytovatelem dotace jsme vyjednali záměnu některých nepřipravených objektů za objekty vhodné 
-pro FVE.  
-Úkol pro odbory ENE a UCT je přeúčtování dotace prostředků z UZ          , na který byly prostředky 
-poskytnuty v roce 2022 na UZ           v částce 654 850,20 Kč. 
- 
-Přílohy: 
-č. 1 k DZ – Rozhodnutí o poskytnutí dotace a smlouva č.            o poskytnutí podpory ze SFŽP  
-č. 2 k DZ - Dodatek č. 1 ke smlouvě č.            a dodatek č. 2 ke smlouvě č.            
-č. 3 k DZ – Účetní doklad o zaúčtování příjmů 
- 
- 
- 
-
-</pre><br><button onclick="toggle('text-159-37141698')">Zpět</button></td></tr>
 <tr style="font-weight:bold" data-created-at="2026-10-21 04:21:32 +0200" data-relevance="false" data-text="rozpočtové opatření - usnesení rady č.2366 - k návrhu na úpravu rozpočtu vlastního hlavního města prahy na rok 2026 v kap. 04 
 hlavní město praha 
  
@@ -1007317,6 +1008359,142 @@ Spis:
 PKD-O4 sektor Kf 
 
 </pre><br><button onclick="toggle('text-159-42483674')">Zpět</button></td></tr>
+<tr style="font-weight:bold" data-created-at="2026-12-29 10:22:59 +0100" data-relevance="false" data-text="odpověď na žádost podle z. č. 106/1999 sb.- návrhy na zrušení mp, sp. zn. a stav řízení 
+sídlo: mariánské nám. 2/2, 110 00 praha 1
+pracoviště: jungmannova 35/29, 110 00 praha 1
+kontaktní centrum: 800 100 000
+e-mail: posta@praha.eu, id ds: 48ia97h
+1/2
+váš dopis zn./ze dne:
+vyřizuje/tel.:
+16.12.2026
+mgr. vanda kociánová
+č. j.:
+778 780 383
+mhmp 1310628/2026
+počet listů/příloh: 2/0
+sp. zn.:
+datum:
+s-mhmp 1295196/2026
+28.12.2026
+poskytnutí informace podle zákona č. 106/1999 sb., o svobodném přístupu k informacím, ve znění
+pozdějších předpisů
+váže
+magistrát hlavního města prahy, odbor územního rozvoje (dále jen „uzr mhmp“) jako povinný subjekt
+podle § 2 odst. 1 zákona č. 106/1999 sb., o svobodném přístupu k informacím, ve znění pozdějších předpisů
+(dále jen „infz“), obdržel dne 16.12.2026 vaši žádost o poskytnutí informace s názvem „žádost o informace
+ve smyslu zákona č. 106/1999 sb.“ (dále jen „žádost“), ve které uvádíte následující:
+„a) poskytnutí seznamu všech spisových značek, ve kterých se projednává, byť alespoň z části, návrh na
+zrušení opatření obecné povahy, kterým byl vydán aktuálně účinný metropolitní plán prahy, schválený
+zastupitelstvem hl. m. prahy pod č. 34/2, ze dne 28. 5. 2026, podle § 101a a násl. zákona č. 150/2002 sb.,
+soudního řádu správního,
+b) poskytnutí informace k výše uvedeným spisovým značkám, v jakém stavu se nachází řízení.“
+v souladu s § 14 odst. 5 písm. d) infz vám poskytujeme vámi požadované informace:
+níže uvádíme přehled spisových značek řízení vedených u městského soudu v praze (kromě řízení
+uvedeného pod bodem 10. níže uvedeného seznamu, sp. zn. 5 as 228/2026, které je vedené u nejvyššího
+správního soudu), v nichž je ke dni 28.12.2026 projednáván návrh na zrušení opatření obecné povahy nebo
+jeho části ze dne 28.5.2026, č. 001/2026, územní plán hl. m. prahy (metropolitní plán). přehled je seřazený
+od nejnověji podaného návrhu. ke každé spisové značce řízení poskytujeme také informace o stavu řízení
+ke dni 28.12.2026:
+1. 18 a 61/2026 - návrh doručen hlavnímu městu praha (dále jen „hmp“), běží lhůta k vyjádření;
+2. 17 a 77/2026 – ze strany hmp zasláno příslušnému soudu vyjádření k předmětnému návrhu;
+3. 17 a 75/2026 - ze strany hmp zasláno příslušnému soudu vyjádření k předmětnému návrhu;
+4. 17 a 73/2026 - ze strany hmp zasláno příslušnému soudu vyjádření k předmětnému návrhu;
+5. 15 a 72/2026 - ze strany hmp zasláno příslušnému soudu vyjádření k předmětnému návrhu;
+6. 12 a 87/2026 – ze strany hmp zasláno příslušnému soudu vyjádření k předmětnému návrhu;
+7. 15 a 68/2026 – nařízeno jednání ve věci;
+hlavní město praha
+magistrát hlavního města prahy
+odbor územního rozvoje
+oddělení právní a ekonomické
+*mhmpxpsexrw2*
+mhmpxpsexrw2
+
+2/2
+8. 12 a 81/2026 – návrh zamítnut na jednání rozsudkem dne 9.12.2026, písemné vyhotovení rozsudku
+hmp nebylo doručeno;
+9. 12 a 78/2026 – návrh zamítnut rozsudkem ze dne 23.11.2026, hmp neobdrželo informace ohledně
+podání kasační stížnosti v předmětné věci;
+10. 5 as 228/2026 – hmp doručena výzva k vyjádření se ke kasační stížnosti.
+s pozdravem
+ing. arch. filip foglar
+ředitel odboru územního rozvoje
+podepsáno elektronicky
+rozdělovn
+1.
+adresá
+2.
+uzr mhmp – spis
+
+" data-title="Odpověď na žádost podle z. č. 106/1999 Sb.- návrhy na zrušení MP, sp. zn. a stav řízení" data-keywords="navrh" data-attachment="MHMP_1310628_2026.pdf" data-text-row-id="text-159-42857496"><td>2026-12-29 10:22:59 +0100</td><td>42857496</td><td>Odpověď na žádost podle z. č. 106/1999 Sb.- návrhy na zrušení MP, sp. zn. a stav řízení<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td>MHMP_1310628_2026.pdf</td><td><button onclick="toggle('text-159-42857496')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/42857496">odkaz</a></td></tr>
+<tr id="text-159-42857496" class="text-row" style="display:none"><td colspan="9"><pre>
+Sídlo: Mariánské nám. 2/2, 110 00 Praha 1
+Pracoviště: Jungmannova 35/29, 110 00 Praha 1
+Kontaktní centrum: 800 100 000
+E-mail: posta@praha.eu, ID DS: 48ia97h
+1/2
+Váš dopis zn./ze dne:
+Vyřizuje/tel.:
+16.12.2026
+Mgr. Vanda Kociánová
+Č. j.:
+778 780 383
+MHMP 1310628/2026
+Počet listů/příloh: 2/0
+Sp. zn.:
+Datum:
+S-MHMP 1295196/2026
+28.12.2026
+Poskytnutí informace podle zákona č. 106/1999 Sb., o svobodném přístupu k informacím, ve znění
+pozdějších předpisů
+Váže
+Magistrát hlavního města Prahy, odbor územního rozvoje (dále jen „UZR MHMP“) jako povinný subjekt
+podle § 2 odst. 1 zákona č. 106/1999 Sb., o svobodném přístupu k informacím, ve znění pozdějších předpisů
+(dále jen „InfZ“), obdržel dne 16.12.2026 Vaši žádost o poskytnutí informace s názvem „Žádost o informace
+ve smyslu zákona č. 106/1999 Sb.“ (dále jen „Žádost“), ve které uvádíte následující:
+„a) Poskytnutí seznamu všech spisových značek, ve kterých se projednává, byť alespoň z části, návrh na
+zrušení opatření obecné povahy, kterým byl vydán aktuálně účinný Metropolitní plán Prahy, schválený
+zastupitelstvem hl. m. Prahy pod č. 34/2, ze dne 28. 5. 2026, podle § 101a a násl. zákona č. 150/2002 Sb.,
+soudního řádu správního,
+b) Poskytnutí informace k výše uvedeným spisovým značkám, v jakém stavu se nachází řízení.“
+V souladu s § 14 odst. 5 písm. d) InfZ Vám poskytujeme Vámi požadované informace:
+Níže uvádíme přehled spisových značek řízení vedených u Městského soudu v Praze (kromě řízení
+uvedeného pod bodem 10. níže uvedeného seznamu, sp. zn. 5 As 228/2026, které je vedené u Nejvyššího
+správního soudu), v nichž je ke dni 28.12.2026 projednáván návrh na zrušení opatření obecné povahy nebo
+jeho části ze dne 28.5.2026, č. 001/2026, Územní plán hl. m. Prahy (Metropolitní plán). Přehled je seřazený
+od nejnověji podaného návrhu. Ke každé spisové značce řízení poskytujeme také informace o stavu řízení
+ke dni 28.12.2026:
+1. 18 A 61/2026 - návrh doručen Hlavnímu městu Praha (dále jen „HMP“), běží lhůta k vyjádření;
+2. 17 A 77/2026 – ze strany HMP zasláno příslušnému soudu vyjádření k předmětnému návrhu;
+3. 17 A 75/2026 - ze strany HMP zasláno příslušnému soudu vyjádření k předmětnému návrhu;
+4. 17 A 73/2026 - ze strany HMP zasláno příslušnému soudu vyjádření k předmětnému návrhu;
+5. 15 A 72/2026 - ze strany HMP zasláno příslušnému soudu vyjádření k předmětnému návrhu;
+6. 12 A 87/2026 – ze strany HMP zasláno příslušnému soudu vyjádření k předmětnému návrhu;
+7. 15 A 68/2026 – nařízeno jednání ve věci;
+HLAVNÍ MĚSTO PRAHA
+MAGISTRÁT HLAVNÍHO MĚSTA PRAHY
+Odbor územního rozvoje
+Oddělení právní a ekonomické
+*MHMPXPSEXRW2*
+MHMPXPSEXRW2
+
+2/2
+8. 12 A 81/2026 – návrh zamítnut na jednání rozsudkem dne 9.12.2026, písemné vyhotovení rozsudku
+HMP nebylo doručeno;
+9. 12 A 78/2026 – návrh zamítnut rozsudkem ze dne 23.11.2026, HMP neobdrželo informace ohledně
+podání kasační stížnosti v předmětné věci;
+10. 5 As 228/2026 – HMP doručena výzva k vyjádření se ke kasační stížnosti.
+S pozdravem
+Ing. arch. Filip Foglar
+ředitel odboru územního rozvoje
+podepsáno elektronicky
+Rozdělovn
+1.
+Adresá
+2.
+UZR MHMP – spis
+
+</pre><br><button onclick="toggle('text-159-42857496')">Zpět</button></td></tr>
 </table>
 <h2>Dashboard 166 Praha 12</h2>
 <table id="table-166" class="sortable" data-asc="false" border=1 cellpadding=6>
@@ -1421583,6 +1422761,242 @@ T
 ||450/18ky[=|3xA4|sex|1:50
 
 </pre><br><button onclick="toggle('text-886-41984874')">Zpět</button></td></tr>
+<tr style="font-weight:bold" data-created-at="2026-12-28 18:23:59 +0100" data-relevance="false" data-text="oop_etapa 1a1b_strojírenská 
+1/
+j
+c
+o,i
+o
+n‘‘2j
+q)‘03‘
++
+ur
+-3
+3
+r(d
+fl n
+fl
+ur
+2
+n
+i
+
+:
+|
+732/83o
+732/20
+x
+a
+m
+k
+©
+:732/60á
+732/18
+k
+732/43:
+t
++
+;zlicín-východ
+dolejšák;
+704/9
+|
+-
+::
+;l
+i
+484/7
+7
+4
+k4a]
+484/3
+legenda:
+m
+provizorní
+značení
+503/6jodzzakyté
+==oplocenka
+==»pěšítrasy
+—+dopravnísměryiad
+749/31. [e23 provizomí
+povrch pro chodce
+če
+749/43=,
+=
+[zkrátkodobýzáborstavby
+a
+r[ezprovizomízastávkamhd
+—katastr
+o
+m
+-
+a
+ná
+20
+orasa,
+o
+eonsn,
+poznámky:
+zatí(£e)©(elitu
+—3-dzprovizorněrušenébudaénebozapadlované
+s
+m11|dotčenéobektystavbou
+pnépodortutivěsge
+zhotovitelem
+=ef=
+-pěšívazbyjsouvmaximálnémířezachovány
+450/489to
+-provizomípovrchy(chodníky,komunikace)budouzpevněnyadlenorempřipravenyzhotovitelem
+805/2
+33
+:
+4
+;j.m8
+&amp;quot;
+(doconsuáprague57.0.
+&amp;amp;lt;
+450/168a
+del:+428609326769consult
+8|493
+po
+|
+73b)po
+mo
+c=-
+p.
+1
+lanka
+přeložkakanalizace
+=-
+ulengetmulerova,praha17
+rds
+:
+:
+ine.aréšta„i
+v%
+69/13
+|etapa1bo
+699/16.
+[-]
+
+" data-title="OOP_etapa 1a1b_Strojírenská" data-keywords="oop" data-attachment="OOP_priloha_situace.pdf" data-text-row-id="text-886-42810544"><td>2026-12-28 18:23:59 +0100</td><td>42810544</td><td>OOP_etapa 1a1b_Strojírenská<span class='recent-badge'>Nedávno</span></td><td>oop</td><td>false</td><td></td><td>OOP_priloha_situace.pdf</td><td><button onclick="toggle('text-886-42810544')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/42810544">odkaz</a></td></tr>
+<tr id="text-886-42810544" class="text-row" style="display:none"><td colspan="9"><pre>
+1/
+J
+C
+o,I
+O
+N‘‘2j
+q)‘03‘
++
+Ur
+-3
+3
+r(D
+fl N
+fl
+Ur
+2
+N
+I
+
+:
+|
+732/83o
+732/20
+x
+a
+M
+k
+©
+:732/60Á
+732/18
+k
+732/43:
+T
++
+;Zlicín-východ
+Dolejšák;
+704/9
+|
+-
+::
+;l
+i
+484/7
+7
+4
+k4a]
+484/3
+Legenda:
+m
+Provizorní
+značení
+503/6JoDZzakyté
+==Oplocenka
+==»Pěšítrasy
+—+DopravnísměryIAD
+749/31. [E23 Provizomí
+povrch pro chodce
+če
+749/43=,
+=
+[ZKrátkodobýzáborstavby
+A
+R[EZProvizomízastávkaMHD
+—Katastr
+O
+m
+-
+a
+Ná
+20
+orasa,
+o
+eonsn,
+Poznámky:
+zatí(£E)©(elitu
+—3-DZprovizorněrušenébudaénebozapadlované
+S
+M11|dotčenéobektystavbou
+pnépodortutivěsge
+zhotovitelem
+=ef=
+-pěšívazbyjsouvmaximálnémířezachovány
+450/489to
+-provizomípovrchy(chodníky,Komunikace)budouzpevněnyadlenorempřipravenyzhotovitelem
+805/2
+33
+:
+4
+;J.M8
+&amp;quot;
+(DoConsuáPrague57.0.
+&amp;amp;lt;
+450/168a
+del:+428609326769CONSULT
+8|493
+po
+|
+73b)PO
+Mo
+C=-
+p.
+1
+lanka
+Přeložkakanalizace
+=-
+ulEngetmulerova,Praha17
+RDS
+:
+:
+ine.aRéšta„i
+V%
+69/13
+|Etapa1bo
+699/16.
+[-]
+
+</pre><br><button onclick="toggle('text-886-42810544')">Zpět</button></td></tr>
 </table>
 <h2>Dashboard 887 MČ Praha - Satalice</h2>
 <table id="table-887" class="sortable" data-asc="false" border=1 cellpadding=6>
@@ -1613913,438 +1615327,6 @@ Obdrží :
  
 
 </pre><br><button onclick="toggle('text-1043-23553586')">Zpět</button></td></tr>
-<tr style="font-weight:bold" data-created-at="2026-05-18 12:23:46 +0200" data-relevance="false" data-text="oop březí, křenice – stanovení.pdf 
-č.j.:            -muri/osad                  
-                   
-       18.5.2026
-č.ev.:            
-vyřizuje: marie růžičková dis.
-obec březí 
-obecní 101
-251 01 březí
-obec křenice
-k návsi 8
-250 84 křenice 
-                                                               veřejná vyhláška
-       opatření obecné povahy
-odbor správních agend a dopravy městského úřadu v říčanech jako příslušný orgán státní správy           
-ve věcech provozu na pozemních komunikacích dle § 124 odst. 6 zákona č. 361/2000 sb., o provozu 
-na pozemních komunikacích, ve znění pozdějších předpisů (dále jen zákon o provozu na pozemních 
-komunikacích) a v souladu s ust. § 171 a § 173 odst. 1 zákona č. 500/2004 sb. správní řád, ve znění 
-pozdějších předpisů, na základě posouzení žádosti adresáta, souhlasu policie čr křpsk di praha venkov 
-- jih ze dne 30.12.2026, č.j. krps-323714-2/čj-2025-011406, vyjádření ksús středočeského kraje ze 
-dne 11.12.2025, č.j. 8096/25/ksús/kht/pic
-vydává
-podle ust. § 77 odst. 1 písm. c), odst. 5 a § 78 zákona o provozu na pozemních komunikacích a vyhlášky                        
-č. 294/2015 sb., kterou se provádějí pravidla provozu na pozemních komunikacích, ve znění pozdějších 
-předpisů
-      opatření obecné povahy – 
-        stanovení místní úpravy provozu na pozemní komunikaci
-místo: 
-pozemní komunikace iii/10174, iii/10175, iii/10176, iii/10173 a místní 
-komunikace v obci březí a křenice
-důvod:
-bezpečností opatření, úpravy značení na základě pasportizace
-dopravní značení: 
-p 4
-dej přednost v jízdě!
-p 6
-stůj, dej přednost v jízdě! (i v retroreflexi)
-p 2
-hlavní pozemní komunikace
-
-č. ev.:            
-2
-p 3
-konec hlavní pozemní komunikace
-e 2b
-tvar křižovatky
-e 2d
-tvar dvou křižovatek
-e 3a,b
-vzdálenost 
-a 1a
-zatáčka vpravo
-a 1b
-zatáčka vlevo
-a 11
-přechod pro chodce
-a 12a
-chodci
-a 12b
-děti
-b 21a
-zákaz předjíždění 
-b 20a
-nejvyšší dovolená rychlost „50“
-b 20a
-nejvyšší dovolená rychlost „70“
-b 29
-zákaz stání
-ip 6
-přechod pro chodce
-ip 10a
-slepá pozemní komunikace
-ip 22
-se symbolem dz a 12a s textem „pozor chodci ve vozovce“
-iz 5a
-obytná zóna 
-iz 5b
-konec obytné zóny
-is 3c
-směrová tabule s cílem vpravo
-is 3b
-směrová tabule s cílem vlevo
-is 3a
-směrová tabule s cílem vpřed
-z 3
-vodicí tabule
-z 11g
-směrový sloupek
-v 10b
-stání kolmé
-v 18 
-optická psychologická brzda (bez akustického provedení)
-v 15
-nápis na vozovce symbol dz b 20a „40“ 
-v 15
-nápis na vozovce symbol dz b 20a „50“ 
-v 15
-nápis na vozovce symbol dz a 12a  
-v 15
-nápis na vozovce symbol dz a 12b  
-v 11a
-zastávka autobusu
-v 5
-příčná čára souvislá
-v 1a
-podélná čára souvislá
-v 2b
-podélná čára přerušovaná
-v 7a
-přechod pro chodce
-v 6b
-příčná čára souvislá s nápisem stop
-v 4
-vodicí čára
-v 12e
-bílá klikatá čára
-posun:
-iz 8a
-zóna s dopravním omezením
-iz 8b
-konec zóny s dopravním omezením
-iz 5a
-obytná zóna 
-iz 5b
-konec obytné zóny
-p 2
-hlavní pozemní komunikace
-e 2b
-tvar křižovatky
-is 3c
-směrová tabule s cílem vpravo
-is 3b
-směrová tabule s cílem vlevo
-odstraní se:
-p 4
-dej přednost v jízdě!
-p 1
-křižovatka s vedlejší pozemní komunikací
-ip 10a
-slepá pozemní komunikace
-
-č. ev.:            
-3
-a 7a
-nerovnost vozovky
-b 4
-zákaz vjezdu nákladních automobilů
-e 13
-„vjezd jen s povolením oú březí“
-b 21b
-konec zákazu předjíždění
-b 20a
-nejvyšší dovolená rychlost „30“
-dopravní značení bude provedeno dle zpracování dopravně inženýrského opatření, které 
-vypracovala společnost mpm restav s.r.o.
-- viz. příloha 
-podmínky:
-- dopravní značení bude provedeno podle přiložené situace odbornou firmou. 
-- dopravní značení a dopravní zařízení bude instalováno v souladu s vyhláškou č. 294/2015 sb., kterou 
-se provádějí pravidla provozu na pozemních komunikacích, dle čsn en 12899-1, čsn en 1436,                
-dle tp 65 „zásady pro dopravní značení na pozemních komunikacích“, tp 133 „zásady pro vodorovné 
-dopravní značení na pozemních komunikacích“.
-- dopravní značení bude instalováno na náklady žadatele.
-- dopravní značení a zařízení se stanovuje jako celek a musí být i jako celek zrealizováno.
-odůvodnění
-odbor správních agend a dopravy městského úřadu v říčanech jako příslušný orgán státní správy 
-obdržel dne 21.1.2026 žádost od žadatele obec březí, obecní 101, 251 01 březí, ič: 00640123 a obec 
-křenice, k návsi 8, 250 84 křenice, 00640182, které na základě plné moci zastupuje společnost mpm 
-restav s.r.o., v hatích, 208, 251 63 všestary, ič: 27435211, o vydání stanovení místní úpravy provozu 
-na pozemních komunikacích z důvodu zvýšení bezpečnosti na dotčených komunikacích v obci březí a 
-křenice. dne 25.3.2026 byl vydán návrh opatření obecné povahy. jelikož žadatel dne 9.4.2026 svou 
-žádost upravil byl vydán nový návrh opatření obecné povahy. změna spočívá v úpravě přiložené situace 
-březí mú. jedná se o upuštění od navržené změny maximální povolené rychlosti mezi křiž. „u křížku“ a 
-zastávkou směr křenice z důvodu nedokončení pěších vazeb v této oblasti. 
-vzhledem k tomu, že stanovení místní úpravy provozu dle žádosti splňuje všechny požadavky právních 
-předpisů a při jejím posuzování nebyla zjištěna žádná skutečnost, která by stanovení místní úpravy 
-provozu znemožnila, ssú na jejím základě vypracoval návrh oop. dne 9.4.2026 byl v souladu s § 172 
-odst. 1 správního řádu návrh opatření obecné povahy zveřejněn na úřední desce městského úřadu 
-říčany. návrh opatření obecné povahy byl z úřední desky sejmut dne 24.4.2026, tedy po uplynutí 
-zákonné 15 denní lhůty. dotčené osoby byly v návrhu vyzvány, že k němu mohou podávat připomínky 
-nebo námitky ve lhůtě 30 dnů ode dne zveřejnění. ve lhůtě 30 dnů ode dne zveřejnění návrhu opatření 
-obecné povahy k němu nebyly podány žádné písemné připomínky nebo námitky, proto mohl zdejší 
-správní orgán přistoupit k vydání tohoto opatření obecné povahy, jímž bylo návrhu na stanovení místní 
-úpravy provozu vyhověno. při vydání tohoto opatření obecné povahy, kterým se stanoví místní úprava 
-provozu na uvedených komunikacích vycházel zdejší správní orgán z obsahu návrhu navrhovatele. na 
-základě předložených dokladů a po zvážení návrhu, dospěl zdejší správní orgán k závěru, že návrhu 
-vyhoví a opatření obecné povahy vydá a stanoví místní úpravu na výše uvedených komunikacích. 
-poučení
-opatření obecné povahy se oznamuje veřejnou vyhláškou a nabývá účinnosti patnáctým dnem po dni 
-vyvěšení veřejné vyhlášky.
-
-č. ev.:            
-4
-proti opatření obecné povahy dle ust. § 173 odst. 2 zák. č. 500/2004 sb. správní řád, ve znění pozdějších 
-předpisů, nelze podat opravný prostředek.
-odbor správních agend a dopravy městského úřadu v říčanech a policie čr krajské ředitelství policie 
-středočeského kraje si vyhrazuje právo toto ustanovení změnit, upravit, doplnit, popřípadě zrušit, 
-pokud si to bude vyžadovat veřejný zájem nebo v případě, že dopravní značení bude umístěno 
-v rozporu se stanovenými podmínkami.
-                      marie růžičková dis. 
-    oprávněná úřední osoba 
-    „otisk úředního razítka“
-přílohy:
-- dle textu
-toto oznámení musí být vyvěšeno po dobu 15 dnů.
-vyvěšeno dne: …………………………………… sejmuto dne: ……………………………………..
-razítko a podpis orgánu, který potvrzuje vyvěšení a sejmutí:
-obdrží:
-- adresát (v zastoupení)
-- policie čr křpsk di praha venkov – jih
-- ksús středočeského kraje 
-- obec březí (se žádostí o vyvěšení na úřední desku)
-- obec křenice (se žádostí o vyvěšení na úřední desku)
-- město říčany (k vyvěšení)  
-
-" data-title="OOP Březí, křenice – stanovení.pdf" data-keywords="oop" data-attachment="OOP Březí, křenice – stanovení.pdf" data-text-row-id="text-1043-25493960"><td>2026-05-18 12:23:46 +0200</td><td>25493960</td><td>OOP Březí, křenice – stanovení.pdf<span class='recent-badge'>Nedávno</span></td><td>oop</td><td>false</td><td></td><td>OOP Březí, křenice – stanovení.pdf</td><td><button onclick="toggle('text-1043-25493960')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/25493960">odkaz</a></td></tr>
-<tr id="text-1043-25493960" class="text-row" style="display:none"><td colspan="9"><pre>
-Č.j.:            -MURI/OSAD                  
-                   
-       18.5.2026
-Č.ev.:            
-Vyřizuje: Marie Růžičková DiS.
-Obec Březí 
-Obecní 101
-251 01 Březí
-Obec Křenice
-K Návsi 8
-250 84 Křenice 
-                                                               VEŘEJNÁ VYHLÁŠKA
-       OPATŘENÍ OBECNÉ POVAHY
-Odbor správních agend a dopravy Městského úřadu v Říčanech jako příslušný orgán státní správy           
-ve věcech provozu na pozemních komunikacích dle § 124 odst. 6 zákona č. 361/2000 Sb., o provozu 
-na pozemních komunikacích, ve znění pozdějších předpisů (dále jen zákon o provozu na pozemních 
-komunikacích) a v souladu s ust. § 171 a § 173 odst. 1 zákona č. 500/2004 Sb. správní řád, ve znění 
-pozdějších předpisů, na základě posouzení žádosti adresáta, souhlasu Policie ČR KŘPSK DI Praha venkov 
-- JIH ze dne 30.12.2026, č.j. KRPS-323714-2/ČJ-2025-011406, vyjádření KSÚS Středočeského kraje ze 
-dne 11.12.2025, č.j. 8096/25/KSÚS/KHT/PIC
-vydává
-podle ust. § 77 odst. 1 písm. c), odst. 5 a § 78 zákona o provozu na pozemních komunikacích a Vyhlášky                        
-č. 294/2015 Sb., kterou se provádějí pravidla provozu na pozemních komunikacích, ve znění pozdějších 
-předpisů
-      opatření obecné povahy – 
-        stanovení místní úpravy provozu na pozemní komunikaci
-Místo: 
-pozemní komunikace III/10174, III/10175, III/10176, III/10173 a místní 
-komunikace v obci Březí a Křenice
-Důvod:
-bezpečností opatření, úpravy značení na základě pasportizace
-Dopravní značení: 
-P 4
-dej přednost v jízdě!
-P 6
-stůj, dej přednost v jízdě! (i v retroreflexi)
-P 2
-hlavní pozemní komunikace
-
-Č. ev.:            
-2
-P 3
-konec hlavní pozemní komunikace
-E 2b
-tvar křižovatky
-E 2d
-tvar dvou křižovatek
-E 3a,b
-vzdálenost 
-A 1a
-zatáčka vpravo
-A 1b
-zatáčka vlevo
-A 11
-přechod pro chodce
-A 12a
-chodci
-A 12b
-děti
-B 21a
-zákaz předjíždění 
-B 20a
-nejvyšší dovolená rychlost „50“
-B 20a
-nejvyšší dovolená rychlost „70“
-B 29
-zákaz stání
-IP 6
-přechod pro chodce
-IP 10a
-slepá pozemní komunikace
-IP 22
-se symbolem DZ A 12a s textem „POZOR CHODCI VE VOZOVCE“
-IZ 5a
-obytná zóna 
-IZ 5b
-konec obytné zóny
-IS 3c
-směrová tabule s cílem vpravo
-IS 3b
-směrová tabule s cílem vlevo
-IS 3a
-směrová tabule s cílem vpřed
-Z 3
-vodicí tabule
-Z 11g
-směrový sloupek
-V 10b
-stání kolmé
-V 18 
-optická psychologická brzda (bez akustického provedení)
-V 15
-nápis na vozovce symbol DZ B 20a „40“ 
-V 15
-nápis na vozovce symbol DZ B 20a „50“ 
-V 15
-nápis na vozovce symbol DZ A 12a  
-V 15
-nápis na vozovce symbol DZ A 12b  
-V 11a
-zastávka autobusu
-V 5
-příčná čára souvislá
-V 1a
-podélná čára souvislá
-V 2b
-podélná čára přerušovaná
-V 7a
-přechod pro chodce
-V 6b
-příčná čára souvislá s nápisem STOP
-V 4
-vodicí čára
-V 12e
-bílá klikatá čára
-Posun:
-IZ 8a
-zóna s dopravním omezením
-IZ 8b
-konec zóny s dopravním omezením
-IZ 5a
-obytná zóna 
-IZ 5b
-konec obytné zóny
-P 2
-hlavní pozemní komunikace
-E 2b
-tvar křižovatky
-IS 3c
-směrová tabule s cílem vpravo
-IS 3b
-směrová tabule s cílem vlevo
-Odstraní se:
-P 4
-dej přednost v jízdě!
-P 1
-křižovatka s vedlejší pozemní komunikací
-IP 10a
-slepá pozemní komunikace
-
-Č. ev.:            
-3
-A 7a
-nerovnost vozovky
-B 4
-zákaz vjezdu nákladních automobilů
-E 13
-„VJEZD JEN S POVOLENÍM OÚ BŘEZÍ“
-B 21b
-konec zákazu předjíždění
-B 20a
-nejvyšší dovolená rychlost „30“
-Dopravní značení bude provedeno dle zpracování Dopravně inženýrského opatření, které 
-vypracovala společnost MPM RESTAV s.r.o.
-- viz. příloha 
-Podmínky:
-- Dopravní značení bude provedeno podle přiložené situace odbornou firmou. 
-- Dopravní značení a dopravní zařízení bude instalováno v souladu s vyhláškou č. 294/2015 Sb., kterou 
-se provádějí pravidla provozu na pozemních komunikacích, dle ČSN EN 12899-1, ČSN EN 1436,                
-dle TP 65 „Zásady pro dopravní značení na pozemních komunikacích“, TP 133 „zásady pro vodorovné 
-dopravní značení na pozemních komunikacích“.
-- Dopravní značení bude instalováno na náklady žadatele.
-- Dopravní značení a zařízení se stanovuje jako celek a musí být i jako celek zrealizováno.
-Odůvodnění
-Odbor správních agend a dopravy Městského úřadu v Říčanech jako příslušný orgán státní správy 
-obdržel dne 21.1.2026 žádost od žadatele Obec Březí, Obecní 101, 251 01 Březí, IČ: 00640123 a Obec 
-Křenice, K Návsi 8, 250 84 Křenice, 00640182, které na základě plné moci zastupuje společnost MPM 
-RESTAV s.r.o., V Hatích, 208, 251 63 Všestary, IČ: 27435211, o vydání stanovení místní úpravy provozu 
-na pozemních komunikacích z důvodu zvýšení bezpečnosti na dotčených komunikacích v obci Březí a 
-Křenice. Dne 25.3.2026 byl vydán návrh opatření obecné povahy. Jelikož žadatel dne 9.4.2026 svou 
-žádost upravil byl vydán nový návrh opatření obecné povahy. Změna spočívá v úpravě přiložené situace 
-Březí MÚ. Jedná se o upuštění od navržené změny maximální povolené rychlosti mezi křiž. „u křížku“ a 
-zastávkou směr Křenice z důvodu nedokončení pěších vazeb v této oblasti. 
-Vzhledem k tomu, že stanovení místní úpravy provozu dle žádosti splňuje všechny požadavky právních 
-předpisů a při jejím posuzování nebyla zjištěna žádná skutečnost, která by stanovení místní úpravy 
-provozu znemožnila, SSÚ na jejím základě vypracoval návrh OOP. Dne 9.4.2026 byl v souladu s § 172 
-odst. 1 správního řádu návrh opatření obecné povahy zveřejněn na úřední desce Městského úřadu 
-Říčany. Návrh opatření obecné povahy byl z úřední desky sejmut dne 24.4.2026, tedy po uplynutí 
-zákonné 15 denní lhůty. Dotčené osoby byly v návrhu vyzvány, že k němu mohou podávat připomínky 
-nebo námitky ve lhůtě 30 dnů ode dne zveřejnění. Ve lhůtě 30 dnů ode dne zveřejnění návrhu opatření 
-obecné povahy k němu nebyly podány žádné písemné připomínky nebo námitky, proto mohl zdejší 
-správní orgán přistoupit k vydání tohoto opatření obecné povahy, jímž bylo návrhu na stanovení místní 
-úpravy provozu vyhověno. Při vydání tohoto opatření obecné povahy, kterým se stanoví místní úprava 
-provozu na uvedených komunikacích vycházel zdejší správní orgán z obsahu návrhu navrhovatele. Na 
-základě předložených dokladů a po zvážení návrhu, dospěl zdejší správní orgán k závěru, že návrhu 
-vyhoví a opatření obecné povahy vydá a stanoví místní úpravu na výše uvedených komunikacích. 
-Poučení
-Opatření obecné povahy se oznamuje veřejnou vyhláškou a nabývá účinnosti patnáctým dnem po dni 
-vyvěšení veřejné vyhlášky.
-
-Č. ev.:            
-4
-Proti opatření obecné povahy dle ust. § 173 odst. 2 zák. č. 500/2004 Sb. správní řád, ve znění pozdějších 
-předpisů, nelze podat opravný prostředek.
-Odbor správních agend a dopravy Městského úřadu v Říčanech a Policie ČR Krajské ředitelství Policie 
-Středočeského kraje si vyhrazuje právo toto ustanovení změnit, upravit, doplnit, popřípadě zrušit, 
-pokud si to bude vyžadovat veřejný zájem nebo v případě, že dopravní značení bude umístěno 
-v rozporu se stanovenými podmínkami.
-                      Marie Růžičková DiS. 
-    oprávněná úřední osoba 
-    „otisk úředního razítka“
-Přílohy:
-- dle textu
-Toto oznámení musí být vyvěšeno po dobu 15 dnů.
-Vyvěšeno dne: …………………………………… Sejmuto dne: ……………………………………..
-Razítko a podpis orgánu, který potvrzuje vyvěšení a sejmutí:
-Obdrží:
-- adresát (v zastoupení)
-- Policie ČR KŘPSK DI Praha venkov – JIH
-- KSÚS Středočeského kraje 
-- Obec Březí (se žádostí o vyvěšení na úřední desku)
-- Obec Křenice (se žádostí o vyvěšení na úřední desku)
-- Město Říčany (k vyvěšení)  
-
-</pre><br><button onclick="toggle('text-1043-25493960')">Zpět</button></td></tr>
 <tr style="font-weight:bold" data-created-at="2026-05-18 16:16:52 +0200" data-relevance="false" data-text="veřejná vyhláška – oop, stanovení místní úpravy provozu na pozemních komunikacích ulice baštěcká v k. ú. předboj a k . ú. bašť 
 u
 redboj
@@ -1783149,530 +1784131,6 @@ KSÚS Středočeského kraje
 Spolek přátel dopravy, z.s.
 
 </pre><br><button onclick="toggle('text-1043-40443688')">Zpět</button></td></tr>
-<tr style="font-weight:bold" data-created-at="2026-11-27 13:24:26 +0100" data-relevance="false" data-text="návrh střednědobého výhledu rozpočtu na období 2027 až 2029 
-obec zlonín, ičo 00241067
-keo4 1.15.0 ur060
-návrh střednědobého výhledu rozpočtu
-období: 2027 až 2029
-datum sestavení:25.11.2026
-příjmy
-název
-par
-pol
-org1
-org2
-celkem
-rok 2027
-rok 2028
-rok 2029
-daňové příjmy
-1xxx
-xxxxxx
-xxxxxxxxxxxxx
-95 957 335,00
-31 957 335,00
-32 000 000,00
-32 000 000,00
-xxxx
-nedaňové příjmy
-2xxx
-xxxxxx
-xxxxxxxxxxxxx
-10 749 900,00
-3 549 900,00
-3 600 000,00
-3 600 000,00
-xxxx
-přijaté transfery
-4xxx
-xxxxxx
-xxxxxxxxxxxxx
-23 406 000,00
-7 802 000,00
-7 802 000,00
-7 802 000,00
-xxxx
-43 309 235,00
-43 402 000,00
-43 402 000,00
-130 113 235,00
-celkem
-rok 2028
-rok 2027
-rok 2029
-celkem
-výdaje
-název
-par
-pol
-org1
-org2
-celkem
-rok 2027
-rok 2028
-rok 2029
-běžné výdaje
-5xxx
-xxxxxx
-xxxxxxxxxxxxx
-112 543 128,00
-37 343 128,00
-37 600 000,00
-37 600 000,00
-xxxx
-kapitálové výdaje
-6xxx
-xxxxxx
-xxxxxxxxxxxxx
-20 473 707,00
-9 539 707,00
-5 467 000,00
-5 467 000,00
-xxxx
-46 882 835,00
-43 067 000,00
-43 067 000,00
-133 016 835,00
-celkem
-rok 2028
-rok 2027
-rok 2029
-celkem
-financování
-název
-par
-pol
-org1
-org2
-celkem
-rok 2027
-rok 2028
-rok 2029
-uhrazené splátky dlouhodobých
-8124
-xxxxxx
-xxxxxxxxxxxxx
--1 005 000,00
--335 000,00
--335 000,00
--335 000,00
-xxxx
-změny stavu krátkodobých
-8115
-xxxxxx
-xxxxxxxxxxxxx
-3 908 600,00
-3 908 600,00
-0,00
-0,00
-xxxx
-dlouhodobé přijaté půjčené
-8123
-xxxxxx
-xxxxxxxxxxxxx
-0,00
-0,00
-0,00
-0,00
-xxxx
-3 573 600,00
--335 000,00
--335 000,00
-2 903 600,00
-celkem
-rok 2028
-rok 2027
-rok 2029
-celkem
-zpracováno programem keo4 © alis spol. s r. o.
-1/2
-
-obec zlonín, ičo 00241067
-keo4 1.15.0 ur060
-návrh střednědobého výhledu rozpočtu
-rok 2029
-rok 2027
-rok 2028
-příjmy
-výdaje
-financování
-rozdíl
-43 309 235,00
-43 402 000,00
-43 402 000,00
-rekapitulace
-130 113 235,00
-celkem
-43 067 000,00
-46 882 835,00
-43 067 000,00
-133 016 835,00
--335 000,00
-3 573 600,00
--335 000,00
-2 903 600,00
-0,00
-0,00
-0,00
-0,00
-počet záznamů: 8
-zpracováno programem keo4 © alis spol. s r. o.
-2/2
-
-" data-title="Návrh střednědobého výhledu rozpočtu na období 2027 až 2029" data-keywords="navrh" data-attachment="Strednedoby_vyhled_rozpoctu17235545315077330482.pdf" data-text-row-id="text-1043-40563475"><td>2026-11-27 13:24:26 +0100</td><td>40563475</td><td>Návrh střednědobého výhledu rozpočtu na období 2027 až 2029<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td>Strednedoby_vyhled_rozpoctu17235545315077330482.pdf</td><td><button onclick="toggle('text-1043-40563475')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/40563475">odkaz</a></td></tr>
-<tr id="text-1043-40563475" class="text-row" style="display:none"><td colspan="9"><pre>
-Obec Zlonín, IČO 00241067
-KEO4 1.15.0 UR060
-Návrh střednědobého výhledu rozpočtu
-Období: 2027 až 2029
-Datum sestavení:25.11.2026
-Příjmy
-Název
-Par
-Pol
-org1
-org2
-Celkem
-rok 2027
-rok 2028
-rok 2029
-DAŇOVÉ PŘÍJMY
-1XXX
-XXXXXX
-XXXXXXXXXXXXX
-95 957 335,00
-31 957 335,00
-32 000 000,00
-32 000 000,00
-XXXX
-NEDAŇOVÉ PŘÍJMY
-2XXX
-XXXXXX
-XXXXXXXXXXXXX
-10 749 900,00
-3 549 900,00
-3 600 000,00
-3 600 000,00
-XXXX
-PŘIJATÉ TRANSFERY
-4XXX
-XXXXXX
-XXXXXXXXXXXXX
-23 406 000,00
-7 802 000,00
-7 802 000,00
-7 802 000,00
-XXXX
-43 309 235,00
-43 402 000,00
-43 402 000,00
-130 113 235,00
-Celkem
-rok 2028
-rok 2027
-rok 2029
-CELKEM
-Výdaje
-Název
-Par
-Pol
-org1
-org2
-Celkem
-rok 2027
-rok 2028
-rok 2029
-BĚŽNÉ VÝDAJE
-5XXX
-XXXXXX
-XXXXXXXXXXXXX
-112 543 128,00
-37 343 128,00
-37 600 000,00
-37 600 000,00
-XXXX
-KAPITÁLOVÉ VÝDAJE
-6XXX
-XXXXXX
-XXXXXXXXXXXXX
-20 473 707,00
-9 539 707,00
-5 467 000,00
-5 467 000,00
-XXXX
-46 882 835,00
-43 067 000,00
-43 067 000,00
-133 016 835,00
-Celkem
-rok 2028
-rok 2027
-rok 2029
-CELKEM
-Financování
-Název
-Par
-Pol
-org1
-org2
-Celkem
-rok 2027
-rok 2028
-rok 2029
-Uhrazené splátky dlouhodobých
-8124
-XXXXXX
-XXXXXXXXXXXXX
--1 005 000,00
--335 000,00
--335 000,00
--335 000,00
-XXXX
-Změny stavu krátkodobých
-8115
-XXXXXX
-XXXXXXXXXXXXX
-3 908 600,00
-3 908 600,00
-0,00
-0,00
-XXXX
-Dlouhodobé přijaté půjčené
-8123
-XXXXXX
-XXXXXXXXXXXXX
-0,00
-0,00
-0,00
-0,00
-XXXX
-3 573 600,00
--335 000,00
--335 000,00
-2 903 600,00
-Celkem
-rok 2028
-rok 2027
-rok 2029
-CELKEM
-Zpracováno programem KEO4 © ALIS spol. s r. o.
-1/2
-
-Obec Zlonín, IČO 00241067
-KEO4 1.15.0 UR060
-Návrh střednědobého výhledu rozpočtu
-rok 2029
-rok 2027
-rok 2028
-Příjmy
-Výdaje
-Financování
-Rozdíl
-43 309 235,00
-43 402 000,00
-43 402 000,00
-Rekapitulace
-130 113 235,00
-Celkem
-43 067 000,00
-46 882 835,00
-43 067 000,00
-133 016 835,00
--335 000,00
-3 573 600,00
--335 000,00
-2 903 600,00
-0,00
-0,00
-0,00
-0,00
-Počet záznamů: 8
-Zpracováno programem KEO4 © ALIS spol. s r. o.
-2/2
-
-</pre><br><button onclick="toggle('text-1043-40563475')">Zpět</button></td></tr>
-<tr style="font-weight:bold" data-created-at="2026-11-27 13:34:06 +0100" data-relevance="false" data-text="návrh střednědobého výhledu rozpočtu obce větrušice na roky 2027-2029 
-v tis. kč
-2027
-2028
-2029
-peněžní aktiva na počátku roku
-26 927
-26 927
-18 272
-příjmy
-daňové přijmy
-15 186
-15 566
-15 955
-nedaňové přjímy
-4 253
-4 359
-4 468
-kapitálové přímy
-0
-0
-0
-ostatní příjmy
-622
-638
-654
-příjmy celkem
-20 061
-20 563
-21 077
-aktiva celkem
-46 988
-47 489
-39 349
-přijaté úvěry
-úvěry krátkodobé
-0
-0
-0
-přijaté úvěry celkem 
-0
-0
-0
-výdaje 
-běžné výdaje + rezervní fond
-14 129
-14 553
-14 990
-kapitálové (investiční) výdaje
-4 760
-13 500
-4 900
-výdaje celkem 
-18 889
-28 053
-19 890
-splátka jistiny krátkodobých úvěrů
-0
-0
-0
-splátka jistiny a úroků dlouhodobých úvěrů
-1 172
-1 164
-1 164
-splátky jistin úvěrů
-1 172
-1 164
-1 164
-výdaje + splátky úvěru
-20 061
-29 217
-21 054
-hotovost na konci roku
-26 927
-18 272
-18 295
-komentář:
-návrh - rozpočtový výhled 2027-2029
-střednědobý výhled je sestaven tak, aby zajistil běžný provoz obce a investice do majetku obce.  daňové příjmy jsou započítány v 
-letech 2028 a 2029 vždy o 2,5% vyšší oproti roku předchozímu.
-rozpočtový výhled zahrnuje příjmy z nájmu nebytových prostor, zpětný odběr od společnosti eko-kom, stočné a odpady. počítáme 
-s pravidelnou splátkou úvěru za čov a kanalizaci. dále s dotací na provoz dětské skupiny.
-běžné výdaje jsou pro rok 2028 a 2029 navýšeni o inflaci ve výši 3% navýšeny, tak aby byl zajištěn provoz obce, zajištěna běžná 
-oprava majetku a drobné investice. v roce 2028 jsou oproti předchozím letem vyšší kapitálové (investiční) výdaje a to z důvodu 
-předpokládané rozsáhlé rekonstukce rybníka / hasičské nádrže. v roce 2027 je plánováno vysoutěžení vhodného dodavatele a 
-zahájení prací. oprava rybníka bude financována z prostředků, které byly naspořeny v minulých letech, případně z přidělené dotace. 
-z tohoto důvodu je v roce 2028 rozpčet schodkový. obec nepředpokládá využívat financování od finančních institucí.
-obec se bude v případě vypsání vhodných dotací snažít využít i tento zdroj financování. v současné době obec žádá o dotaci na 
-opravu rybníka / hasičské nádrže.
-
-" data-title="Návrh střednědobého výhledu rozpočtu obce Větrušice na roky 2027-2029" data-keywords="navrh" data-attachment="NÁVRH - rozpočtový výhled 2027-2029.pdf" data-text-row-id="text-1043-40564229"><td>2026-11-27 13:34:06 +0100</td><td>40564229</td><td>Návrh střednědobého výhledu rozpočtu obce Větrušice na roky 2027-2029<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td>NÁVRH - rozpočtový výhled 2027-2029.pdf</td><td><button onclick="toggle('text-1043-40564229')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/40564229">odkaz</a></td></tr>
-<tr id="text-1043-40564229" class="text-row" style="display:none"><td colspan="9"><pre>
-v tis. Kč
-2027
-2028
-2029
-Peněžní aktiva na počátku roku
-26 927
-26 927
-18 272
-Příjmy
-Daňové přijmy
-15 186
-15 566
-15 955
-Nedaňové přjímy
-4 253
-4 359
-4 468
-Kapitálové přímy
-0
-0
-0
-Ostatní příjmy
-622
-638
-654
-Příjmy celkem
-20 061
-20 563
-21 077
-Aktiva celkem
-46 988
-47 489
-39 349
-Přijaté úvěry
-Úvěry krátkodobé
-0
-0
-0
-Přijaté úvěry celkem 
-0
-0
-0
-Výdaje 
-Běžné výdaje + rezervní fond
-14 129
-14 553
-14 990
-Kapitálové (investiční) výdaje
-4 760
-13 500
-4 900
-Výdaje celkem 
-18 889
-28 053
-19 890
-Splátka jistiny krátkodobých úvěrů
-0
-0
-0
-Splátka jistiny a úroků dlouhodobých úvěrů
-1 172
-1 164
-1 164
-Splátky jistin úvěrů
-1 172
-1 164
-1 164
-Výdaje + splátky úvěru
-20 061
-29 217
-21 054
-Hotovost na konci roku
-26 927
-18 272
-18 295
-KOMENTÁŘ:
-NÁVRH - Rozpočtový výhled 2027-2029
-Střednědobý výhled je sestaven tak, aby zajistil běžný provoz obce a investice do majetku obce.  Daňové příjmy jsou započítány v 
-letech 2028 a 2029 vždy o 2,5% vyšší oproti roku předchozímu.
-Rozpočtový výhled zahrnuje příjmy z nájmu nebytových prostor, zpětný odběr od společnosti EKO-KOM, stočné a odpady. Počítáme 
-s pravidelnou splátkou úvěru za ČOV a kanalizaci. Dále s dotací na provoz dětské skupiny.
-Běžné výdaje jsou pro rok 2028 a 2029 navýšeni o inflaci ve výši 3% navýšeny, tak aby byl zajištěn provoz obce, zajištěna běžná 
-oprava majetku a drobné investice. V roce 2028 jsou oproti předchozím letem vyšší kapitálové (investiční) výdaje a to z důvodu 
-předpokládané rozsáhlé rekonstukce rybníka / hasičské nádrže. V roce 2027 je plánováno vysoutěžení vhodného dodavatele a 
-zahájení prací. Oprava rybníka bude financována z prostředků, které byly naspořeny v minulých letech, případně z přidělené dotace. 
-Z tohoto důvodu je v roce 2028 rozpčet schodkový. Obec nepředpokládá využívat financování od finančních institucí.
-Obec se bude v případě vypsání vhodných dotací snažít využít i tento zdroj financování. V současné době obec žádá o dotaci na 
-opravu rybníka / hasičské nádrže.
-
-</pre><br><button onclick="toggle('text-1043-40564229')">Zpět</button></td></tr>
 <tr style="font-weight:bold" data-created-at="2026-11-27 13:34:07 +0100" data-relevance="false" data-text="návrh rozpočtu obce větrušice na rok 2027 
 i. rozpočtové příjmy
 paragraf
@@ -1875207,6 +1875665,1346 @@ Datum: 2026.12.21
 09:12:30 +01&amp;#39;00&amp;#39;
 
 </pre><br><button onclick="toggle('text-1043-42711798')">Zpět</button></td></tr>
+<tr style="font-weight:bold" data-created-at="2026-12-28 17:27:39 +0100" data-relevance="false" data-text="oznámení o návrhu stanovení múp - čelákovice, ul. žižkova, ul. zdeňka austa, ul. lidická 
+chodská ulice
+ulice zdeňka austa
+zahradní ulice
+zahradní ulice
+lidická ulice
+lidická ulice
+lidická ulice
+ulice u hájku
+žižkova ulice
+žižkova ulice
+žižkova ulice
+polská ulice
+polská ulice
+polská ulice
+autoopravna
+chodská ulice
+zahradní ulice
+etapa  v
+etapa  viii
+etapa  viii
+etapa  v
+etapa  v
+etapa  viii
+et.  iv
+etapa  viii
+etapa  viii
+etapa  iv
+žižkova ulice
+polská ulice
+chodská ulice
+polská ulice
+etapa  iv
+úprava dopravního značení
+09
+zodpovědný projektant:
+datum:
+měřítko:
+stupeň:
+zak. č.:
+ing. zdeněk fiedler
+dps
+č. přílohy:
+12/2026
+2244
+hip:
+vypracoval:
+ing. zdeněk fiedler
+ing. pavel tománek
+čelákovice jiřina
+místo:
+investor:
+město čelákovice, náměstí 5. května 1. 250 88 čelákovice
+stavba:
+komunikace včetně odvodnění, městská část jiřina
+příloha:
+etapa  viii
+revize:
+12.26
+servis isa s.r.o.
+ičo: 28945077
+markupova 2707/10, 193 00 praha 9
+tel.:          , e-mail: info@servis-isa.cz
+stávající značení
+nové/ rušené  značení
+mgr. lucie hanousková
+policie české republiky
+důvod podepsání: za správnost vyhotovení
+čas podepsání: 15.12.2026 7:24:08
+
+" data-title="Oznámení o návrhu stanovení MÚP - Čelákovice, ul. Žižkova, ul. Zdeňka Austa, ul. Lidická" data-keywords="navrh" data-attachment="295-26 příloha I.pdf" data-text-row-id="text-1043-42808280"><td>2026-12-28 17:27:39 +0100</td><td>42808280</td><td>Oznámení o návrhu stanovení MÚP - Čelákovice, ul. Žižkova, ul. Zdeňka Austa, ul. Lidická<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td>295-26 příloha I.pdf</td><td><button onclick="toggle('text-1043-42808280')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/42808280">odkaz</a></td></tr>
+<tr id="text-1043-42808280" class="text-row" style="display:none"><td colspan="9"><pre>
+Chodská ulice
+ulice Zdeňka Austa
+Zahradní ulice
+Zahradní ulice
+Lidická ulice
+Lidická ulice
+Lidická ulice
+ulice U Hájku
+Žižkova ulice
+Žižkova ulice
+Žižkova ulice
+Polská ulice
+Polská ulice
+Polská ulice
+autoopravna
+Chodská ulice
+Zahradní ulice
+ETAPA  V
+ETAPA  VIII
+ETAPA  VIII
+ETAPA  V
+ETAPA  V
+ETAPA  VIII
+ET.  IV
+ETAPA  VIII
+ETAPA  VIII
+ETAPA  IV
+Žižkova ulice
+Polská ulice
+Chodská ulice
+Polská ulice
+ETAPA  IV
+ÚPRAVA DOPRAVNÍHO ZNAČENÍ
+09
+Zodpovědný projektant:
+Datum:
+Měřítko:
+Stupeň:
+Zak. č.:
+Ing. Zdeněk Fiedler
+DPS
+Č. přílohy:
+12/2026
+2244
+HIP:
+Vypracoval:
+Ing. Zdeněk Fiedler
+Ing. Pavel Tománek
+Čelákovice Jiřina
+Místo:
+Investor:
+Město Čelákovice, náměstí 5. května 1. 250 88 Čelákovice
+Stavba:
+KOMUNIKACE VČETNĚ ODVODNĚNÍ, MĚSTSKÁ ČÁST JIŘINA
+Příloha:
+ETAPA  VIII
+Revize:
+12.26
+SERVIS ISA s.r.o.
+IČO: 28945077
+Markupova 2707/10, 193 00 PRAHA 9
+tel.:          , e-mail: info@servis-isa.cz
+STÁVAJÍCÍ ZNAČENÍ
+NOVÉ/ RUŠENÉ  ZNAČENÍ
+Mgr. Lucie Hanousková
+POLICIE ČESKÉ REPUBLIKY
+Důvod podepsání: Za správnost vyhotovení
+Čas podepsání: 15.12.2026 7:24:08
+
+</pre><br><button onclick="toggle('text-1043-42808280')">Zpět</button></td></tr>
+<tr style="font-weight:bold" data-created-at="2026-12-29 08:46:52 +0100" data-relevance="false" data-text="veřejná vyhláška – oop – stanovení přechodné úpravy provozu obecnými a vybranými schématy na silnicích ii. a iii. třídy pro rok 2027 
+strana 1 z 5
+  
+vaše značka/ze dne:
+spis. znak.:
+           -muri
+č.e.:
+č.j.: 
+           
+           -muri/osad/2003
+útvar měú:
+odbor správních agend a dopravy
+          dle rozdělovníku
+vyřizuje:
+lukáš kopecký
+telefon (linka):
+274
+e-mail:
+lukas.kopecky@ricany.cz 
+v říčanech dne: 22.12.2026
+veřejná vyhláška
+opatření obecné povahy
+stanovení přechodné úpravy provozu obecnými a vybranými schématy na 
+silnicích ii. a iii. třídy pro rok 2027 
+městský  úřad  říčany,  odbor  správních  agend  a  dopravy,  jako  místně  příslušný  obecní  úřad  obce  s 
+rozšířenou působností podle ustanovení § 124 odst. 6 zákona č. 361/2000 sb., o provozu na pozemních 
+komunikacích a o změnách některých zákonů (zákon o silničním provozu), ve znění pozdějších předpisů 
+(dále  jen  „zákon  o  silničním  provozu“),  na  základě  podnětu,  kterou  podala  společnost  zkp  kladno, 
+s.r.o., vinařice 669, 273 07 vinařice, ičo: 47545445, dne 22. 10. 2026, a po souhlasu dotčeného orgánu 
+policie  české  republiky,  krajského  ředitelství  policie  středočeského  kraje,  územního  odboru  praha 
+venkov – jih, dopravního inspektorátu, ze dne 17.12.2026 , v souladu s § 77 odst. 1 písm. c) a odst. 4 
+zákona  o  silničním  provozu  a  podle  §  171  a  násl.  zákona  č.  500/2004  sb.,  správní  řád,  ve  znění 
+pozdějších předpisů,
+s t a n o v u j e
+přechodnou úpravu provozu pro vybrané nebo opakované činnosti spojené se správou, údržbou a 
+opravami pozemních komunikací na silnicích ii. a iii. třídy ve správním obvodu obce s rozšířenou 
+působností říčany, ksús, csm oblast velké popovice a říčany
+dle obecných schémat z tp 66: 
+   
+•
+obecnými schématy č. b/1, b/2, b/3, b/4, b/5.1, b/5.2, b/6, b/7, b/8, b/14.2, b/14.3,  
+
+strana 2 z 5
+b/24, b/25.1 dle části b technických podmínek tp 66 – označení pracovních míst v obci
+•
+obecnými schématy č. c/1, c/2, c/3, c/4, c/5, c/6, c/7, c/11, c/12, c/13, c/14 dle 
+části c technických podmínek tp 66 – označení pracovních míst mimo obec
+•
+pracovní místo může být doplněno o dz a 8, a 17, e 4
+důvod: zajištění bezpečnosti a plynulosti provozu pro vybrané nebo opakované činností, spojené se 
+správou, údržbou a opravami pozemních komunikací   
+platnost stanovení: 1. 1. 2027 – 31. 12. 2027
+odpovědná osoba: zdeněk šnajdr, telefonní spojení: 606 770 877, cestmistr, zkp kladno, s.r.o., 
+vinařice 669, 273 07 vinařice
+podmínky stanovení přechodné úpravy provozu:  
+1.   trvání přechodné úpravy provozu: 1. 1. 2027 – 31. 12. 2027.
+2.    dopravní značení a dopravní zařízení musí být provedeny a umístěny v souladu s vyhláškou č. 
+294/2015  sb.,  ve  znění  pozdějších  předpisů,  normou  čsn  en  12899-1  a  zásadami  pro 
+označování pracovních míst na pozemních komunikacích (tp 66). 
+3.    při označování pracovních míst smí být použita obecná schémata z tp 66 a uvedená v tomto 
+opatření obecné povahy. jakékoliv odchylky od těchto schémat nebo jiný rozsah dopravního 
+značení  podléhají  samostatnému  stanovení  přechodné  úpravy  provozu.  použitá  schémata 
+mohou být doplněna o dz a 8, a 17 a e 4
+4.    žadatel,  resp.  prováděcí  firma,  musí  ohlásit  odboru  dopravy  –  silničnímu  správnímu  úřadu 
+městského  úřadu  říčany  s minimálním  předstihem  3  pracovních  dní  zahájení  opakované 
+činnosti vykonávané podle tohoto ustanovení. v oznámení bude minimálně uvedeno: 
+•
+specifikace činnosti, která bude na silnici ii. a iii. třídy prováděna,
+•
+termín provádění opakované činnosti,
+•
+místo použití schématu (tj. označení silnice, kilometráž a katastrální území obce),
+•
+označení použitého schématu
+•
+identifikační  údaje  osoby,  která  bude  činnost  provádět  (název,  sídlo,  ičo,  jméno, 
+příjmení a telefon osoby zodpovědné za provádění konkrétní činnosti),
+•
+identifikační  údaje  osoby  včetně  telefonnímu  kontaktu  zodpovědné  za  instalaci  a 
+údržbu dopravního značení 
+    5.    žadatel, resp. prováděcí firma, musí zadat do aplikace http://jsu.jsdi.cz  národního dopravního  
+            informačního centra, se sídlem slovenská 1142/7, 702 00 ostrava – přívoz, omezení provozu a 
+            jeho skutečnou dobu. správce, resp. prováděcí firma musí být před osazením přechodné úpravy 
+            provozu schopna prokázat, že prostřednictvím aplikace zveřejnil omezení provozu.
+      6.  toto stanovení přechodné úpravy provozu lze využít, pokud bude odboru dopravy –   
+            silničnímu správnímu úřadu městského úřadu říčany řádně tj. zejména včas, nahlášeno   
+            použití schématu, omezení provozu bude zadáno do shora uvedené aplikace, a ze strany  
+
+strana 3 z 5
+měú říčany odboru správních agend a dopravy nebude vysloven nesouhlas s využitím tohoto 
+stanovení a dále při splnění podmínek uvedených níže.
+        7.   ohlášená činnost musí být započata a ukončena v průběhu jednoho kalendářního dne.
+        8.   schéma lze použít, budou-li zároveň splněny následující podmínky:
+•
+ohlášená činnost bude ve stejném úseku prováděna max. 2 po sobě jdoucí dny,   
+                              dopravní značení a zařízení musí být umístěno v souladu s podmínkou iv. tohoto 
+                             stanovení,
+•
+délka uzavřeného úseku nepřesáhne 100 m,
+•
+v uzavřeném úseku se nesmí nacházet autobusová zastávka,
+•
+nesmí  být  omezeno  právo  využívání  sjezdu  na  sousední  nemovitosti  či  nesmí  být 
+uzavřena křižovatka.
+9.    organizování, zabezpečení dopravních omezení a umístění přechodného dopravního značení 
+je  povinen  zajistit  žadatel  nebo  jím  pověřená  osoba  a  na  vyzvání  příslušného  silničního 
+správního  úřadu  nebo  policie  čr  neprodleně  poskytnout  informace  o  důvodech  a  rozsahu 
+dopravního omezení.
+10. dopravní značení a zařízení musí být po celou dobu prací viditelné z dostatečné vzdálenosti, 
+udržováno ve funkčním stavu (čistotě), správně umístěno, nesmí být překryto zelení, sloupy, 
+reklamním zařízením apod. a musí být zabezpečeno tak, aby vlivem povětrnostních podmínek 
+nebo provozu nedocházelo k jeho deformaci, posunutí, pootočení apod. musí být umístěno 
+tak, aby netvořilo překážku rozhledových poměrů, a nesmí zasahovat do průjezdního profilu 
+komunikace.  bezprostředně  po  dokončení  prací  bude  přechodné  dopravní  značení  ihned 
+odstraněno a případně zakryté stávající značení uvedeno do původního stavu.
+11. zastavovat vozidla nebo řídit provoz při pracích na pozemní komunikaci smí pouze osoby k 
+tomu oprávněné podle § 79 odst. 1 písm. f) a j) zákona o silničním provozu, (osoby pověřené 
+správcem  pozemní  komunikace  a  proškolené  osoby).  tyto  osoby  jsou  povinny  dodržovat 
+ustanovení § 79 uvedeného zákona (zejména být náležitě ustrojeny a vybaveny předepsaným 
+oděvem a zastavovacím terčem). po celou dobu provádění prací musí být zajištěn bezpečný a 
+plynulý průjezd vozidlům integrovaného záchranného systému.
+12. omezení silničního provozu v místech prací smí být pouze částečné, bez odklonu dopravy na    
+jinou komunikaci (bez objížďky), kdy musí vždy zůstat alespoň jeden jízdní pruh plně průjezdný.
+13. vedení  provozu  v  oblasti  pracovního  místa  musí  být  pro  účastníky  silničního  provozu  včas 
+rozeznatelné, jednoznačně pochopitelné a bezpečné.
+14. s  pracemi,  pro  něž  je  pracovní  místo  zřizováno,  smí  být  započato  teprve  poté,  co  je  již 
+instalováno veškeré stanovené dopravní značení, světelné signály a dopravní zařízení.
+15. pokud je to možné, provádí se práce spojené s označením pracovního místa v době nízkých 
+intenzit provozu, tj. mimo dopravní špičky.
+16. při  pracích  spojených  s  označením  pracovního  místa  musí  být  zajištěna  bezpečnost  osob 
+vykonávajících tyto práce i bezpečnost silničního provozu.
+
+strana 4 z 5
+17. v případě nesouladu stávajícího dopravního značení s přechodným dopravním značením musí 
+být  dočasná  neplatnost  stávající  značky  vyznačena  jejím  přeškrtnutím  páskou  s  oranžovo-
+červeným pruhem o šířce min. 50 mm z retro reflexního materiálu (třídy min. r1 dle čsn en 
+12899-1) tak, aby při jejím odstranění nedošlo k poškození činné plochy značky nebo zakrytím. 
+tímto způsobem nelze zrušit platnost dopravní značky upravující přednost, kterou je v případě 
+nesouladu nutné zcela zakrýt.
+18. nedodržení podmínek tohoto stanovení může být důvodem pro neudělení souhlasu 
+s využitím  tohoto  stanovení  pro  další  nahlašované  činnosti  a  následný  postih,  jakožto 
+přestupku dle ust. § 42b zákona o pozemních komunikacích
+     
+odůvodnění:
+žadatel  podal  dne  22.  10.  2026  podnět  o  stanovení  přechodné  úpravy  provozu  pro  vybrané  a 
+opakované činnosti spojené se správou a údržbou pozemních komunikací na silnicích ii. a iii. třídy ve 
+správním obvodu obce s rozšířenou působností říčany. návrh obecných schémat dopravního značení 
+byl projednán s dotčeným orgánem policie české republiky, krajským ředitelstvím policie 
+středočeského kraje, územním odborem praha venkov – jih, dopravním inspektorátem, který k němu 
+dal souhlas dne 17.12.2026. správní úřad podnět posoudil z hlediska bezpečnosti a plynulosti silničního 
+provozu  a  shledal,  že  stanovení  přechodné  úpravy  provozu  je  vhodné  pro  bezpečné  provádění 
+vybraných a opakovaných činností, spojených se správou, údržbou a opravami pozemních komunikací. 
+podle  §  77  odst.  4  a  5  zákona  o  silničním  provozu  se  při  stanovení  přechodné  úpravy  provozu 
+nedoručuje návrh opatření obecné povahy a nevyzývají se dotčené osoby k podání připomínek nebo 
+námitek.
+poučení:
+proti opatření obecné povahy nelze dle ust. § 173 odst. 2 správního řádu podat opravný prostředek. 
+opatření obecné povahy nabývá dle § 77 odst. 5 zákona o silničním provozu účinnosti pátým dnem po 
+dni vyvěšení veřejné vyhlášky. městský úřad říčany, odbor správních agend a dopravy, si vyhrazuje 
+právo toto stanovení změnit nebo doplnit, jestliže to bude vyžadovat změna silničního provozu nebo 
+veřejný zájem. 
+lukáš kopecký
+oprávněná úřední osoba
+„otisk úředního razítka“
+rozdělovník – obdrží:
+zkp kladno, s.r.o., vinařice 669, 273 07 vinařice
+policie čr křpsk di praha venkov – jih
+ksús středočeského kraje 
+
+strana 5 z 5
+s žádostí o zveřejnění na úřední desce:
+město říčany,
+obec babice                                                                                                          
+obec křížkový újezdec
+obec říčany
+obec březí                                                                                                
+obec kunice
+obec senohraby
+obec černé voděrady
+obec louňovice
+obec sluštice
+obec čestlice
+obec mirošovice
+obec stránčice
+obec dobřejovice
+obec mnichovice
+obec struhařov
+obec doubek
+obec modletice
+obec stříbrná skalice
+obec herink
+obec mukařov
+obec sulice
+obec hrusice
+obec nučice
+obec světice
+obec jevany
+obec nupaky
+obec svojetice
+obec kaliště
+obec oleška
+obec štíhlice
+obec kamenice
+obec ondřejov
+obec tehov
+obec klokočná
+obec oplany
+obec tehovec
+obec konojedy
+obec pětihosty
+obec velké popovice
+obec kostelec nad černými lesy obec petříkov
+obec vlkančice
+obec kostelec u křížků
+obec popovičky
+obec všestary
+obec kozojedy
+obec prusice
+obec výžerky
+obec křenice
+obec radějovice
+obec vyžlovka
+obec zvánovice
+
+" data-title="Veřejná vyhláška – OOP – STANOVENÍ PŘECHODNÉ ÚPRAVY PROVOZU OBECNÝMI A VYBRANÝMI SCHÉMATY NA SILNICÍCH II. A III. TŘÍDY PRO ROK 2027" data-keywords="oop" data-attachment="Veřejná vyhláška – OOP – STANOVENÍ PŘECHODNÉ ÚPRAVY PROVOZU OBECNÝMI A VYBRANÝMI SCHÉMATY NA SILNICÍCH II. A III. TŘÍDY PRO ROK 2027" data-text-row-id="text-1043-42851258"><td>2026-12-29 08:46:52 +0100</td><td>42851258</td><td>Veřejná vyhláška – OOP – STANOVENÍ PŘECHODNÉ ÚPRAVY PROVOZU OBECNÝMI A VYBRANÝMI SCHÉMATY NA SILNICÍCH II. A III. TŘÍDY PRO ROK 2027<span class='recent-badge'>Nedávno</span></td><td>oop</td><td>false</td><td></td><td>Veřejná vyhláška – OOP – STANOVENÍ PŘECHODNÉ ÚPRAVY PROVOZU OBECNÝMI A VYBRANÝMI SCHÉMATY NA SILNICÍCH II. A III. TŘÍDY PRO ROK 2027</td><td><button onclick="toggle('text-1043-42851258')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/42851258">odkaz</a></td></tr>
+<tr id="text-1043-42851258" class="text-row" style="display:none"><td colspan="9"><pre>
+Strana 1 z 5
+  
+Vaše značka/ze dne:
+Spis. znak.:
+           -MURI
+Č.e.:
+Č.j.: 
+           
+           -MURI/OSAD/2003
+Útvar MěÚ:
+Odbor správních agend a dopravy
+          Dle rozdělovníku
+Vyřizuje:
+Lukáš Kopecký
+Telefon (linka):
+274
+E-mail:
+lukas.kopecky@ricany.cz 
+V Říčanech dne: 22.12.2026
+VEŘEJNÁ VYHLÁŠKA
+OPATŘENÍ OBECNÉ POVAHY
+STANOVENÍ PŘECHODNÉ ÚPRAVY PROVOZU OBECNÝMI A VYBRANÝMI SCHÉMATY NA 
+SILNICÍCH II. A III. TŘÍDY PRO ROK 2027 
+Městský  úřad  Říčany,  odbor  správních  agend  a  dopravy,  jako  místně  příslušný  obecní  úřad  obce  s 
+rozšířenou působností podle ustanovení § 124 odst. 6 zákona č. 361/2000 Sb., o provozu na pozemních 
+komunikacích a o změnách některých zákonů (zákon o silničním provozu), ve znění pozdějších předpisů 
+(dále  jen  „zákon  o  silničním  provozu“),  na  základě  podnětu,  kterou  podala  společnost  ZKP  Kladno, 
+s.r.o., Vinařice 669, 273 07 Vinařice, IČO: 47545445, dne 22. 10. 2026, a po souhlasu dotčeného orgánu 
+Policie  České  republiky,  Krajského  ředitelství  policie  Středočeského  kraje,  územního  odboru  Praha 
+venkov – JIH, dopravního inspektorátu, ze dne 17.12.2026 , v souladu s § 77 odst. 1 písm. c) a odst. 4 
+zákona  o  silničním  provozu  a  podle  §  171  a  násl.  zákona  č.  500/2004  Sb.,  správní  řád,  ve  znění 
+pozdějších předpisů,
+s t a n o v u j e
+přechodnou úpravu provozu pro vybrané nebo opakované činnosti spojené se správou, údržbou a 
+opravami pozemních komunikací na silnicích II. a III. třídy ve správním obvodu obce s rozšířenou 
+působností Říčany, KSÚS, CSM oblast Velké Popovice a Říčany
+dle obecných schémat z TP 66: 
+   
+•
+Obecnými schématy č. B/1, B/2, B/3, B/4, B/5.1, B/5.2, B/6, B/7, B/8, B/14.2, B/14.3,  
+
+Strana 2 z 5
+B/24, B/25.1 dle části B Technických podmínek TP 66 – označení pracovních míst v obci
+•
+Obecnými schématy č. C/1, C/2, C/3, C/4, C/5, C/6, C/7, C/11, C/12, C/13, C/14 dle 
+části C Technických podmínek TP 66 – označení pracovních míst mimo obec
+•
+Pracovní místo může být doplněno o DZ A 8, A 17, E 4
+Důvod: Zajištění bezpečnosti a plynulosti provozu pro vybrané nebo opakované činností, spojené se 
+správou, údržbou a opravami pozemních komunikací   
+Platnost stanovení: 1. 1. 2027 – 31. 12. 2027
+Odpovědná osoba: Zdeněk Šnajdr, telefonní spojení: 606 770 877, cestmistr, ZKP Kladno, s.r.o., 
+Vinařice 669, 273 07 Vinařice
+Podmínky stanovení přechodné úpravy provozu:  
+1.   Trvání přechodné úpravy provozu: 1. 1. 2027 – 31. 12. 2027.
+2.    Dopravní značení a dopravní zařízení musí být provedeny a umístěny v souladu s vyhláškou č. 
+294/2015  Sb.,  ve  znění  pozdějších  předpisů,  normou  ČSN  EN  12899-1  a  Zásadami  pro 
+označování pracovních míst na pozemních komunikacích (TP 66). 
+3.    Při označování pracovních míst smí být použita obecná schémata z TP 66 a uvedená v tomto 
+opatření obecné povahy. Jakékoliv odchylky od těchto schémat nebo jiný rozsah dopravního 
+značení  podléhají  samostatnému  stanovení  přechodné  úpravy  provozu.  Použitá  schémata 
+mohou být doplněna o DZ A 8, A 17 a E 4
+4.    Žadatel,  resp.  prováděcí  firma,  musí  ohlásit  odboru  dopravy  –  silničnímu  správnímu  úřadu 
+Městského  úřadu  Říčany  s minimálním  předstihem  3  pracovních  dní  zahájení  opakované 
+činnosti vykonávané podle tohoto ustanovení. V oznámení bude minimálně uvedeno: 
+•
+specifikace činnosti, která bude na silnici II. a III. třídy prováděna,
+•
+termín provádění opakované činnosti,
+•
+místo použití schématu (tj. označení silnice, kilometráž a katastrální území obce),
+•
+označení použitého schématu
+•
+identifikační  údaje  osoby,  která  bude  činnost  provádět  (název,  sídlo,  IČO,  jméno, 
+příjmení a telefon osoby zodpovědné za provádění konkrétní činnosti),
+•
+identifikační  údaje  osoby  včetně  telefonnímu  kontaktu  zodpovědné  za  instalaci  a 
+údržbu dopravního značení 
+    5.    Žadatel, resp. prováděcí firma, musí zadat do aplikace http://jsu.jsdi.cz  národního dopravního  
+            informačního centra, se sídlem Slovenská 1142/7, 702 00 Ostrava – Přívoz, omezení provozu a 
+            jeho skutečnou dobu. Správce, resp. prováděcí firma musí být před osazením přechodné úpravy 
+            provozu schopna prokázat, že prostřednictvím aplikace zveřejnil omezení provozu.
+      6.  Toto stanovení přechodné úpravy provozu lze využít, pokud bude odboru dopravy –   
+            silničnímu správnímu úřadu Městského úřadu Říčany řádně tj. zejména včas, nahlášeno   
+            použití schématu, omezení provozu bude zadáno do shora uvedené aplikace, a ze strany  
+
+Strana 3 z 5
+MěÚ Říčany odboru správních agend a dopravy nebude vysloven nesouhlas s využitím tohoto 
+stanovení a dále při splnění podmínek uvedených níže.
+        7.   Ohlášená činnost musí být započata a ukončena v průběhu jednoho kalendářního dne.
+        8.   Schéma lze použít, budou-li zároveň splněny následující podmínky:
+•
+ohlášená činnost bude ve stejném úseku prováděna max. 2 po sobě jdoucí dny,   
+                              dopravní značení a zařízení musí být umístěno v souladu s podmínkou IV. tohoto 
+                             stanovení,
+•
+délka uzavřeného úseku nepřesáhne 100 m,
+•
+v uzavřeném úseku se nesmí nacházet autobusová zastávka,
+•
+nesmí  být  omezeno  právo  využívání  sjezdu  na  sousední  nemovitosti  či  nesmí  být 
+uzavřena křižovatka.
+9.    Organizování, zabezpečení dopravních omezení a umístění přechodného dopravního značení 
+je  povinen  zajistit  žadatel  nebo  jím  pověřená  osoba  a  na  vyzvání  příslušného  silničního 
+správního  úřadu  nebo  Policie  ČR  neprodleně  poskytnout  informace  o  důvodech  a  rozsahu 
+dopravního omezení.
+10. Dopravní značení a zařízení musí být po celou dobu prací viditelné z dostatečné vzdálenosti, 
+udržováno ve funkčním stavu (čistotě), správně umístěno, nesmí být překryto zelení, sloupy, 
+reklamním zařízením apod. a musí být zabezpečeno tak, aby vlivem povětrnostních podmínek 
+nebo provozu nedocházelo k jeho deformaci, posunutí, pootočení apod. Musí být umístěno 
+tak, aby netvořilo překážku rozhledových poměrů, a nesmí zasahovat do průjezdního profilu 
+komunikace.  Bezprostředně  po  dokončení  prací  bude  přechodné  dopravní  značení  ihned 
+odstraněno a případně zakryté stávající značení uvedeno do původního stavu.
+11. Zastavovat vozidla nebo řídit provoz při pracích na pozemní komunikaci smí pouze osoby k 
+tomu oprávněné podle § 79 odst. 1 písm. f) a j) zákona o silničním provozu, (osoby pověřené 
+správcem  pozemní  komunikace  a  proškolené  osoby).  Tyto  osoby  jsou  povinny  dodržovat 
+ustanovení § 79 uvedeného zákona (zejména být náležitě ustrojeny a vybaveny předepsaným 
+oděvem a zastavovacím terčem). Po celou dobu provádění prací musí být zajištěn bezpečný a 
+plynulý průjezd vozidlům integrovaného záchranného systému.
+12. Omezení silničního provozu v místech prací smí být pouze částečné, bez odklonu dopravy na    
+jinou komunikaci (bez objížďky), kdy musí vždy zůstat alespoň jeden jízdní pruh plně průjezdný.
+13. Vedení  provozu  v  oblasti  pracovního  místa  musí  být  pro  účastníky  silničního  provozu  včas 
+rozeznatelné, jednoznačně pochopitelné a bezpečné.
+14. S  pracemi,  pro  něž  je  pracovní  místo  zřizováno,  smí  být  započato  teprve  poté,  co  je  již 
+instalováno veškeré stanovené dopravní značení, světelné signály a dopravní zařízení.
+15. Pokud je to možné, provádí se práce spojené s označením pracovního místa v době nízkých 
+intenzit provozu, tj. mimo dopravní špičky.
+16. Při  pracích  spojených  s  označením  pracovního  místa  musí  být  zajištěna  bezpečnost  osob 
+vykonávajících tyto práce i bezpečnost silničního provozu.
+
+Strana 4 z 5
+17. V případě nesouladu stávajícího dopravního značení s přechodným dopravním značením musí 
+být  dočasná  neplatnost  stávající  značky  vyznačena  jejím  přeškrtnutím  páskou  s  oranžovo-
+červeným pruhem o šířce min. 50 mm z retro reflexního materiálu (třídy min. R1 dle ČSN EN 
+12899-1) tak, aby při jejím odstranění nedošlo k poškození činné plochy značky nebo zakrytím. 
+Tímto způsobem nelze zrušit platnost dopravní značky upravující přednost, kterou je v případě 
+nesouladu nutné zcela zakrýt.
+18. Nedodržení podmínek tohoto stanovení může být důvodem pro neudělení souhlasu 
+s využitím  tohoto  stanovení  pro  další  nahlašované  činnosti  a  následný  postih,  jakožto 
+přestupku dle ust. § 42b zákona o pozemních komunikacích
+     
+Odůvodnění:
+Žadatel  podal  dne  22.  10.  2026  podnět  o  stanovení  přechodné  úpravy  provozu  pro  vybrané  a 
+opakované činnosti spojené se správou a údržbou pozemních komunikací na silnicích II. a III. třídy ve 
+správním obvodu obce s rozšířenou působností Říčany. Návrh obecných schémat dopravního značení 
+byl projednán s dotčeným orgánem Policie České republiky, Krajským ředitelstvím policie 
+Středočeského kraje, územním odborem Praha venkov – JIH, dopravním inspektorátem, který k němu 
+dal souhlas dne 17.12.2026. Správní úřad podnět posoudil z hlediska bezpečnosti a plynulosti silničního 
+provozu  a  shledal,  že  stanovení  přechodné  úpravy  provozu  je  vhodné  pro  bezpečné  provádění 
+vybraných a opakovaných činností, spojených se správou, údržbou a opravami pozemních komunikací. 
+Podle  §  77  odst.  4  a  5  zákona  o  silničním  provozu  se  při  stanovení  přechodné  úpravy  provozu 
+nedoručuje návrh opatření obecné povahy a nevyzývají se dotčené osoby k podání připomínek nebo 
+námitek.
+Poučení:
+Proti opatření obecné povahy nelze dle ust. § 173 odst. 2 správního řádu podat opravný prostředek. 
+Opatření obecné povahy nabývá dle § 77 odst. 5 zákona o silničním provozu účinnosti pátým dnem po 
+dni vyvěšení veřejné vyhlášky. Městský úřad Říčany, odbor správních agend a dopravy, si vyhrazuje 
+právo toto stanovení změnit nebo doplnit, jestliže to bude vyžadovat změna silničního provozu nebo 
+veřejný zájem. 
+Lukáš Kopecký
+oprávněná úřední osoba
+„otisk úředního razítka“
+Rozdělovník – obdrží:
+ZKP Kladno, s.r.o., Vinařice 669, 273 07 Vinařice
+Policie ČR KŘPSK DI Praha venkov – JIH
+KSÚS Středočeského kraje 
+
+Strana 5 z 5
+S žádostí o zveřejnění na úřední desce:
+Město Říčany,
+Obec Babice                                                                                                          
+Obec Křížkový Újezdec
+Obec Říčany
+Obec Březí                                                                                                
+Obec Kunice
+Obec Senohraby
+Obec Černé Voděrady
+Obec Louňovice
+Obec Sluštice
+Obec Čestlice
+Obec Mirošovice
+Obec Stránčice
+Obec Dobřejovice
+Obec Mnichovice
+Obec Struhařov
+Obec Doubek
+Obec Modletice
+Obec Stříbrná Skalice
+Obec Herink
+Obec Mukařov
+Obec Sulice
+Obec Hrusice
+Obec Nučice
+Obec Světice
+Obec Jevany
+Obec Nupaky
+Obec Svojetice
+Obec Kaliště
+Obec Oleška
+Obec Štíhlice
+Obec Kamenice
+Obec Ondřejov
+Obec Tehov
+Obec Klokočná
+Obec Oplany
+Obec Tehovec
+Obec Konojedy
+Obec Pětihosty
+Obec Velké Popovice
+Obec Kostelec nad Černými lesy Obec Petříkov
+Obec Vlkančice
+Obec Kostelec u Křížků
+Obec Popovičky
+Obec Všestary
+Obec Kozojedy
+Obec Prusice
+Obec Výžerky
+Obec Křenice
+Obec Radějovice
+Obec Vyžlovka
+Obec Zvánovice
+
+</pre><br><button onclick="toggle('text-1043-42851258')">Zpět</button></td></tr>
+<tr style="font-weight:bold" data-created-at="2026-12-29 11:16:25 +0100" data-relevance="true" data-text="obecní úřad nupaky / návrh zadání nového územního plánu nupaky 
+obecní úřad nupaky 
+nupacká 106, 251 01 nupaky 
+strana 1 z 9 
+ 
+ 
+ 
+ 
+zadání územního plánu nupaky –  
+návrh 
+21.12.2026 
+zpracoval: obecní úřad nupaky, ing. arch. radek boček, zástupce pořizovatele 
+ 
+ 
+za pořizovatele obecní úřad nupaky: 
+ 
+ 
+ 
+• 
+bc. pavla kučerová, starostka obce:  
+ 
+ 
+ 
+• 
+ing. arch. radek boček, zástupce pořizovatele  
+ 
+ing. 
+arch. 
+radek 
+boček
+digitálně 
+podepsal 
+ing. arch. 
+radek boček 
+datum: 
+2026.12.21 
+09:25:26 
++01&amp;#39;00&amp;#39;
+pavla 
+kučerová
+digitálně podepsal 
+pavla kučerová 
+datum: 2026.12.21 
+09:29:10 +01&amp;#39;00&amp;#39;
+
+obecní úřad nupaky 
+nupacká 106, 251 01 nupaky 
+strana 2 z 9 
+ 
+a. požadavky na základní koncepci rozvoje území obce a ochrany jeho hodnot 
+1. nový územní plán bude přiměřeně vycházet ze stávajícího územního plánu obce nupaky (nabytí 
+účinnosti 1.12.2002) ve znění změny č. 1 (nabytí účinnosti 28.12.2006) a změny č. 2 (nabytí účin-
+nosti 3.1.2017) územního plánu obce nupaky. 
+2. dále bude návrh nového územního plánu vycházet ze zpracované rozvojová studie nupaky, ate-
+lier kontext, březen 2025, analýza a návrhy možných variant rozvoje obce, a to zejména z její 
+analytické části. 
+3. dále bude při tvorbě návrhu nového územního plánu přiměřeně vycházeno ze závěrů materiálu 
+generel pro odolnější krajinu a intravilán obce nupaky, které je nyní zpracováván.  
+4. během projednání návrhu zadání budou uplatněny další požadavky dotčených orgánů, které bu-
+dou následně po jejich vyhodnocení zpracovány v příloze č. 1 tohoto zadání a bude na základě 
+jejich vyhodnocení postupováno při tvorbě návrhu nového územního plánu. 
+5. během projednání návrhu zadání budou uplatněny požadavky občanů a oprávněných investorů, 
+které budou následně po jejich vyhodnocení zpracovány v příloze č. 2 tohoto zadání a bude na 
+základě jejich vyhodnocení postupováno při tvorbě návrhu nového územního plánu. 
+6. k roku 2025 má obec nupaky 2 121 obyvatel. územní plán bude uvažovat s relativně konzervativ-
+ním nárůstem počtu obyvatel na 2 500 obyvatel k roku 2043 na základě zpracované demografické 
+studie pro obce nupaky pro roky 2025-2050.  
+7. bude aktualizována hranice zastavěného území k datu zpracování návrhu nového územního 
+plánu dle podkladní mapy kn, ve sporných případech dle skutečného stavu v území. 
+8. bude použita aktuální podkladní mapa kn k datu zpracování návrhu nového územního plánu. 
+9. budou prověřeny všechny v dnešním upo nupaky vymezené zastavitelné plochy, které doposud 
+nebyly konzumovány. v případě jejich nevhodného vymezení bude navrženo jejich navrácení do 
+nezastavěného území, v případě jejich urbanisticky vhodného vymezení bude jejich zastavitelnost 
+doplněna podmínkou pořízení územní studie a uzavření plánovací smlouvy mezi majiteli (pří-
+padně developery) a obcí nupaky.   
+10. na základě dříve uzavřené smlouvy bude navržena adice již vymezené zastavitelné plochy ko-
+merční na jižním okraji řešeného území úpo nupaky směrem východním od stávajícího areálu 
+společnosti ctp v prostoru mezi navrženou zastavitelnou plochou pro plochy komerční a ná-
+vrhem pokračování stavby pražského okruhu na dálnici d0, nicméně jedná se o nejkvalitnější ze-
+mědělskou půdu na i. a ii. třídě ochrany, jedná se nicméně o záměry umístěné do 500 m od 
+stavby nebo trasy dálnice d0. 
+11. bude řešeno celé správní území obce nupaky (stávající úpo ve znění obou změn řeší pouze pod-
+množinu správního území v rozsahu zastavěného území a vymezených zastavitelných ploch).  
+12. plochy budou děleny dle jejich funkčního využití v souladu s ust. §§ 15-33 vyhlášky č. 157/2024 
+sb. o územně analytických podkladech, územně plánovací dokumentaci a jednotném standardu. 
+13. pozemky ve vlastnictví čr parc. č. 231/5 (východně od nupak), 177/14, 177/17 (jihovýchodně od 
+nupak, za d0), a 173/2, 173/4 (zcela na jihovýchodní hranici správního území) budou prověřeny 
+
+obecní úřad nupaky 
+nupacká 106, 251 01 nupaky 
+strana 3 z 9 
+ 
+s možností návrhu pro hřbitov (pozemek 231/5), resp. pro veřejnou zeleň a přírodně kompono-
+vané sportoviště, tak, aby zde byl prokazatelný veřejný zájem a možnost převodu do vlastnictví 
+obce nupaky. v případě, že nebude možné navrhnout hřbitov na výše uvedených pozemcích, je 
+nutné navrhnout alternativní vhodné umístění hřbitova. 
+b. požadavky na urbanistickou koncepci,  
+14. bude přiměřeno vycházeno z dnes platného a účinného územního plánu obce nupaky ve znění 
+změny č. 1 a změny č. 2 a zpracované rozvojové studie nupaky, atelier kontext, březen 2025, 
+analýza a návrhy možných variant rozvoje obce, a to zejména z její analytické části.  
+15. návrh územního plánu navrhne vymezení prostoru pro občanskou vybavenost, veřejného i ko-
+merčního charakteru, např. obchod, lékařský dům, sociální služby, případně školské zařízení a 
+sportoviště.  
+c. požadavky na koncepci veřejné infrastruktury, 
+16. bude zachován současný systém odkanalizování obce nupaky na čov v soukromých rukou. část 
+veřejné kanalizace je v majetku obce, nicméně odkanalizováno je na čov ve vlastnictví společ-
+nosti hia, a.s., sídlo: za hotelem 217, 251 01 nupaky.   
+17. bude zachován současný systém řešení zásobování pitnou vodou, obec je napojena na centrální 
+vodovod, který je v soukromém vlastnictví výše uvedené společnosti hia, a.s. kapacita pitné vody 
+je dostatečná, vodovodní systém byl posílen přivaděčem od kolovrat.     
+18. ve spolupráci ve spolupráci s čez, a.s., coby dodavatelem elektrické energie, prověřit kapacity 
+trafostanic a případně navrhnout plochy pro nové trafostanice v návaznosti na množství navrho-
+vaných rozvojových ploch, není předpokládáno nové vedení vysokého nebo zvláště vysokého na-
+pětí ve správním území obce nupaky.   
+19. zásobování teplem je v sídle nupaky řešeno plynofikací, provozovatele je pražská plynárenská, 
+a.s., se sídlem praha 1 - nové město, národní 37, pro nové zastavitelné plochy bude doporučena 
+preference napojení staveb na stávající systém zásobování zemním plynem, stejně tak ale bude 
+připuštěno individuální řešení prostřednictvím obnovitelných zdrojů energie (zejména využití te-
+pelných čerpadel).   
+20. nově navržené zastavitelné plochy budou umožňovat napojení budoucích parcel na veřejně pří-
+stupné komunikace. dopravní dostupnost pro navrhované zastavitelné plochy bude nutné prově-
+řit a řešit napojitelnost těchto lokalit na pozemní komunikace.  
+21. návrh územního plánu zapoví umisťování fte ve volné krajiny, fte panely lze připustit pouze na 
+střechách stávajících i nově budovaných staveb.  
+22. návrh územního plánu zapoví výstavbu větrných elektráren ve volné krajině, nebude připouštět 
+ani umístění stožárů malých soukromých větrných elektráren na soukromých pozemcích. 
+23. na území obce nupaky v zastavěném území a na a zastavitelných plochách bude omezena mož-
+nost umísťovat stavby stožárů telekomunikačních operátorů jen na k tomu přímo určených plo-
+chách technické infrastruktury – elektronické komunikace. ve volné krajině budou tyto stavby 
+
+obecní úřad nupaky 
+nupacká 106, 251 01 nupaky 
+strana 4 z 9 
+ 
+připuštěny pouze na k tomu speciálně určených plochách a za podmínky uzavření plánovací 
+smlouvy s obcí nupaky.   
+24. komunální odpady jsou nyní odváženy 
+mimo správní území obce, nyní je využíván 
+také sběrný dvůr v sousední obci dobřejo-
+vice na základě smluvního vztahu mezi ob-
+cemi, návrh nového územního plánu vy-
+mezí plochu technické infrastruktury pro 
+sběrný dvůr pro velkoobjemový odpad, 
+který je dnes odvážen do skladu v dobřejo-
+vicích, předpoklad umístění na plochách 
+pro zemědělskou výrobu na severovýchod-
+ním okraji intravilánu sídla nupaky dle dnes 
+platného úpo nupaky (plocha je součástí 
+národní databáze brownfieldů).  
+25. dopravní řešení bude vycházet ze stávající 
+podoby úpo ve znění obou změn a bude 
+plně respektovat podobu nadřazené 
+územně plánovací dokumentace, záměr 
+d003, koridor dálnice d0, tzv. „pražský ok-
+ruh“ silničního okruhu kolem prahy, úsek 
+d1 – nupaky – říčany (- běchovice), +1 x 
+múk.  
+26. návrh územního plánu navrhne narovnání 
+stávající místní komunikaci na jihovýchodním okraji sídla nupaky napojující se na silnici iii/00312. 
+dále návrh územního plánu vymezí plochu pro kruhovou křižovatku a to včetně vymezení této 
+plochy jako vps dopravní infrastruktury s možností vyvlastnění v rozsahu přibližně dle obr. 
+vpravo. 
+27. návrh územního plánu navrhne nové cyklostezky propojující nupaky a okolní obce. 
+d. požadavky na koncepci uspořádání krajiny, 
+28. budou vymezeny plochy v nezastavitelném území dle příslušných ust. § vyhlášky 157/2024 sb. 
+s ohledem na členění dle aktuálního datového modelu mmr pro tvorbu územních plánů.  
+29. podél nupackého potoka (bezejmenná vodoteče tekoucí východním směrem od intravilánu sídla 
+nupaky) bude navržena plocha přírodní nebo plocha smíšená krajinná – přírodní priority v šíři 
+min. 20-30 m, zároveň bude tato vodoteč vymezena jako přírodní hodnota v území, hranice této 
+plochy bude respektovat stávající soukromé zahrady a jejich oplocení.  
+30. úses bude promítnut tzv. překryvnou vrstvou na lokální úrovni (nadregionální a regionální úses 
+ve správním území obce nupaky vymezen není), s dělením na biokoridory a biocentra, pouze ne-
+funkční prvky (např. oraná pole nebo intenzivně obhospodařované louky) budou nově vymezeny 
+
+obecní úřad nupaky 
+nupacká 106, 251 01 nupaky 
+strana 5 z 9 
+ 
+jako plochy přírodní (biocentra) nebo plochy smíšené krajinné (biokoridory), bude vycházeno ze 
+stávajícího úpo a z podkladů městského úřad říčany, odboru životního prostředí. nefunkční 
+prvky úses mohou být vymezeny jako „vu“, tedy „veřejně prospěšná opatření pro vytváření 
+prvků územního systému ekologické stability“.     
+31. budou vymezeny nové aleje a interakční prvky ve volné krajiny, jako podklad bude případně vyu-
+žití materiál „generel pro odolnější krajinu a intravilán obce nupaky“. 
+32. bude navržena obnova cestní sítě v krajině dle historických stop cest v krajině.  
+33. budou zapovězeny stavby ve volné krajině, které by mohly být negativními dominantami 
+(zejména objemné a vysoké zemědělské stavby, vysoké stožáry mobilních operátorů, větrné elek-
+trárny, fotovoltaické elektrárny). 
+34. v návrhu nového územního plánu nupaky budou koordinovány požadavky na území z hlediska 
+širších územních vztahů, tj. budou prověřeny veškeré návaznosti liniových a plošných prvků na 
+územní plány sousedních obcí, zejména dopravní stavby, návaznosti lokálních biokoridorů úses, 
+vedení vn, vedení dalších liniových sítí technické infrastruktury, apod. 
+e. požadavky na prověření vymezení veřejně prospěšných staveb, veřejně prospěš-
+ných opatření, asanací a staveb a opatření k zajišťování obrany a bezpečnosti 
+státu, 
+35. jako veřejně prospěné stavby s možností vyvlastnění budou vymezeny pouze nezbytné stavby 
+dopravní a technické infrastruktury a dále potřebné plochy pro vymezení staveb veřejně pro-
+spěšné občanské infrastruktury.  
+36. jak je uvedeno výše, nefunkční prvky úses mohou být vymezeny jako „vu“, tedy „veřejně pro-
+spěšná opatření pro vytváření prvků územního systému ekologické stability“. dále může být pří-
+padně navrženo vyvlastnění pro veřejná prostranství v sídle potřebná pro vytvoření systému ze-
+lené infrastruktury v rámci intravilánu sídla.      
+f. požadavky na prověření vymezení ploch a koridorů, ve kterých bude rozhodo-
+vání o změnách v území podmíněno vydáním regulačního plánu, zpracováním 
+územní studie, uzavřením plánovací smlouvy nebo architektonickou nebo urba-
+nistickou soutěží, 
+37. nebude apriori stanovena podmínka zpracování regulačního plánu, pokud se během společného 
+projednání návrhu neobjeví tento požadavek ze strany dotčených orgánů nebo během veřejného 
+ze strany oprávněných investorů, občanů nebo vedení obce. lze řešit stanovením základní pro-
+storové regulace (min. velikost stavebního pozemku, počet objektů v dané lokalitě, koeficient za-
+stavitelnosti pozemku, koeficient zastavitelnosti budovami, koeficient zeleně, výška staveb (max. 
+výška stavby do hřebene nebo atiky), počet nadzemních podlaží, možnost využití podkroví, pří-
+padně možnost ustupujícího podlaží, základní tvar střechy) přímo v územním plánu, případně vy-
+žadovat pro určité lokality pořízení a zpracování územní studie nebo regulačního plánu.  
+38. pro nově vymezované zastavitelné plochy bude stanovena podmínka uzavírání plánovacích 
+smluv, obvykle doprovázena podmínkou pořízení územní studie.  
+
+obecní úřad nupaky 
+nupacká 106, 251 01 nupaky 
+strana 6 z 9 
+ 
+39. územní studie bude navržena pouze tam, kde návrhem nového úp vznikne enkláva s 10 a více 
+potenciálními stavebními parcelami nebo kde si to významná složitost dané lokality vyžádá. 
+stejně tak je možné v rámci návrhu pro společné a veřejné projednání vymezit podmínku ús tam, 
+kde to bude vyžadováno dotčenými orgány nebo orgány obce.  
+g. požadavky na vymezení ploch a koridorů územních rezerv, 
+40. návrh územního plánu nebude vymezovat územní rezervy.  
+h. požadavky na zpracování variant řešení, 
+41. návrh územního plánu pro společné a veřejné projednání nebude primárně obsahovat variantní 
+řešení. 
+i. 
+požadavky na zpracování územního plánu s prvky regulačního plánu, 
+42. lze využít možnost zpracování územního plánu s prvky regulačního plánu jen pro určitou část 
+území, např. pro plochu, kde je řadová zástavba, prostor návesní nebo prostor v okolí důležitých 
+staveb.  
+j. požadavky na vyhodnocení předpokládaných vlivů územního plánu na udrži-
+telný rozvoj území 
+43. dne 21.12.2026 pořizovatel požádal o vydání stanoviska natura. na základě stanovisko kraj-
+ského úřadu středočeského kraje, odboru životního prostředí a zemědělství, č.j. ………………. ze 
+dne ……………… je/není požadováno hodnocení vlivů územního plánu nupaky na evl a ptačí ob-
+lasti soustavy natura 2000.  
+44. rovněž dne 21.12.2026 pořizovatel požádal o vydání stanoviska sea. na základě stanovisko kraj-
+ského úřadu středočeského kraje, odboru životního prostředí a zemědělství, č.j. ………………. ze 
+dne ……………… je/není požadováno hodnocení vlivů územního plánu nupaky na životní pro-
+středí.  
+45. na základě výše uvedeného bude/nebude součástí návrhu úp příloha „vyhodnocení předpoklá-
+daných vlivů územního plánu na udržitelný rozvoj území“. dojde-li nicméně v návrhu úp nupaky 
+k neúměrnému nárůstu návrhových ploch či vymezení ploch pro umístění záměrů podléhající po-
+souzení, může krajský úřad po společném jednání úp nupaky uplatnit požadavek na zpracování 
+vyhodnocení vlivů územního plánu nupaky na životní prostředí. stejně tak, dojde-li k podstatným 
+změnám podmínek, za kterých bylo vydáno toto stanovisko, a návrhem územního plánu dojde k 
+negativnímu ovlivnění soustavy natura 2000, může ve svém stanovisku k návrhu územního 
+plánu (§ 50 odst. 2 stavebního zákona) krajský úřad středočeského kraje požadovat posouzení 
+podle § 45i odst. 2 zákona č. 114/1992 sb., o ochraně přírody a krajiny. 
+ 
+k. upřesnění nebo doplnění uspořádání obsahu návrhu územního plánu a jeho odů-
+vodnění 
+
+obecní úřad nupaky 
+nupacká 106, 251 01 nupaky 
+strana 7 z 9 
+ 
+46. textová část bude zpracovaná přesně a v rozsahu dle stavebního zákona včetně prováděcích vy-
+hlášek účinných po 1.1.2027, maximálně stručně, jasně a jednoznačně pro výrokovou část a do-
+statečně odůvodněnou v části odůvodnění. 
+47. grafická část bude obsahovat tyto výkresy 
+• 
+č. 1 – výkres základního členění území 1: 5 000,  
+• 
+č. 2 – hlavní výkres 1: 5 000, v případě výřezu pro území s prvky rp 1: 1000  
+• 
+č. 3 – výkres veřejně prospěšných staveb, opatření a asanací 1: 5000, 
+• 
+č. 4 – výkres koncepce dopravy 1: 5000, 
+• 
+č. 5 – výkres koncepce technické infrastruktury 1: 5000, 
+------ 
+• 
+č. 6 – koordinační výkres 1: 5 000, 
+• 
+č. 7 – výkres širších vztahů 1: 50 000, 
+• 
+č. 8 – výkres předpokládaných záborů půdního fondu 1: 5 000.  
+48. pro zpracování územního plánu bude použit jednotný datový model pro tvorbu územních plánů 
+v aktuální podobě.  
+49. počet vyhotovení – 1x ve vytištěné podobě, 4x na usb nosiči, včetně elektronických autorizačních 
+razítek zodpovědného projektanta. 
+50. každá etapa bude odevzdána ke kontrole pořizovateli, kterým je obecní úřad nupaky, v jednom 
+pracovním výtisku a v souborech ve formátech pdf pro grafickou část a docx (na vyžádání doc) 
+pro texty. po vydání souhlasného písemného zápisu o převzetí jednotlivé etapy a tím potvrzení 
+její správnosti bude obci znovu předána 1x vytištěná podoba dokumentace.  
+51. dokumentace bude zpracována ve formátu pdf společnosti adobe a docx programu microsoft 
+word pro textovou část, grafická část ve formátu umožňující nahrání dokumentace na národní 
+geoportál územního plánování (preferován systém arcgis pro společnosti esri).  
+52. tento návrh zadání nového územního plánu bude po projednání dle ust. § 88 stavebního zákona 
+doplněn o kladně vypořádané požadavky dotčených orgánů dle přílohy č. 1 tohoto zadání, tedy 
+tam, kde je uveden výrok „respektovat“ a navazující pokyny. 
+53.  tento návrh zadání nového územního plánu bude po projednání dle ust. § 88 stavebního zákona 
+doplněn o kladně vypořádané požadavky občanů, sousedních obcí a oprávněných investorů dle 
+přílohy č. 2 tohoto zadání, tedy tam, kde je uveden výrok „vyhovět“, „vyhovět částečně“ 
+nebo „prověřit“ a navazující pokyny. 
+ 
+ 
+ 
+ 
+
+obecní úřad nupaky 
+nupacká 106, 251 01 nupaky 
+strana 8 z 9 
+ 
+respektovat = obvykle na základě požadavku dotčeného orgánu se ukládá plně vyhovět všem poža-
+davkům daného stanoviska v jeho výrokové části a těmito pokyny se řídit během zpracování navazují-
+cích etap tvorby územního plánu  
+vyhovět = primárně do návrhu územního plánu pro společné a pro veřejné projednání dle ust. § 94 
+a § 96-97 stavebního zákona se ukládá zapracovat požadované řešení, pokud zodpovědný projektant 
+na základě své zodpovědnosti za správnost, celistvost a úplnost jím zpracované územně plánovací do-
+kumentace a své zodpovědnosti za odbornou úroveň vybraných činností a dalších odborných čin-
+ností, pro které jí byla udělena autorizace (viz ust. § 12 odst. 1 autorizačního zákona) usoudí, že poža-
+dované řešení je možné z hlediska aspektů urbanistických, dopravních, technických, obcetvorných, 
+krajinářských a dalších, blíže nespecifikovaných, kdy daný záměr nicméně může být upravován nebo 
+dokonce zcela vypuštěn po společném a veřejném projednání v případě negativního stanoviska do-
+tčeného orgánu nebo na základě jiných důvodů během procesu pořízení (např. velké množství nega-
+tivních připomínek a vyhovění jim).  
+vyhovět částečně = primárně do návrhu územního plánu nupaky pro společné a pro veřejné pro-
+jednání dle ust. § 94 a § 96-97 stavebního zákona se ukládá zapracovat požadované řešení s pokyny 
+pro jeho úpravu, obvykle redukci požadovaného, pokud zodpovědný projektant na základě své zod-
+povědnosti za správnost, celistvost a úplnost jím zpracované územně plánovací dokumentace a své 
+zodpovědnosti za odbornou úroveň vybraných činností a dalších odborných činností, pro které jí byla 
+udělena autorizace (viz ust. § 12 odst. 1 autorizačního zákona) usoudí, že požadované řešení je 
+možné z hlediska aspektů urbanistických, dopravních, technických, obcetvorných, krajinářských a dal-
+ších, blíže nespecifikovaných, kdy daný záměr nicméně může být dále redukován nebo zcela vypuštěn 
+po společném a veřejném projednání v případě negativního stanoviska dotčeného orgánu nebo na 
+základě jiných důvodů během procesu pořízení (např. velké množství negativních připomínek a vyho-
+vění jim).  
+prověřit = při práci na návrhu pro společné a veřejné projednání návrhu územního plánu nupaky 
+zodpovědný projektant a s ním spolupracující oborový specialisté (dopravní inženýr, vodohospodář, 
+krajinář, úses, a další) prověří vhodnost požadovaného záměru nebo řešení na základě všech výše 
+uvedených aspektů a na základě své vlastní odborné úvahy, která musí být v případě vyhovění řádně 
+odůvodněna, záměr do návrhu územního plánu pro společné a veřejné jednání buď zahrnou, nebo do 
+kap. vyhodnocení splnění požadavků zadání v odůvodnění územního plánu ozřejmí své důvody, proč 
+s řešením nesouhlasí a do návrhu jej nepromítnou. i zde, samozřejmě, záměr nebo řešení může být 
+následně vypuštěno nebo korigováno během procesu projednání návrhu územního plánu nupaky po 
+společném projednání a veřejném projednání na základě vypořádání uplatněných stanovisek, připo-
+mínek, případně odborných vyjádření.  
+nevyhovět = jedná se o případy, kdy pořizovatel a následně zastupitelstvo obce jako orgán schvalu-
+jící toto zadání projevilo většinovou vůli ve své samostatné působnosti záměr nebo řešení do územ-
+ního plánu nupaky vůbec nevkládat. pouze ve zcela výjimečných případech a podle velmi důkladném 
+a erudovaném zdůvodnění se může projektant od tohoto pokynu odchýlit a záměr řešit, ale poté 
+musí být jeho důvody popsány v odůvodnění a řádně a srozumitelně vysvětleny. pořizovatel poté buď 
+návrh převezme a důvody uzná, nebo návrh vrátí projektantovi k opravě.  
+
+obecní úřad nupaky 
+nupacká 106, 251 01 nupaky 
+strana 9 z 9 
+ 
+příloha č. 1 – vypořádání požadavků dotčených orgánů: 
+číslo / dotčený orgán / č.j. / datum 
+požadavky na obsah územního plánu 
+způsob vypořádání 
+požadavky doplněné do zadání úp 
+bude doplněno. 
+ 
+ 
+příloha č. 2 – vypořádání požadavků občanů a oprávněných investorů: 
+číslo / podatel / č.j. / datum 
+požadavky na obsah územního plánu 
+způsob vypořádání 
+požadavky doplněné do zadání úp 
+bude doplněno. 
+ 
+ 
+ 
+
+" data-title="Obecní úřad Nupaky / Návrh zadání nového územního plánu Nupaky" data-keywords="navrh" data-attachment="ZADÁNÍ_ÚP_NUPAKY_návrh" data-text-row-id="text-1043-42860082"><td>2026-12-29 11:16:25 +0100</td><td>42860082</td><td>Obecní úřad Nupaky / Návrh zadání nového územního plánu Nupaky<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>true</td><td>cyklo</td><td>ZADÁNÍ_ÚP_NUPAKY_návrh</td><td><button onclick="toggle('text-1043-42860082')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/42860082">odkaz</a></td></tr>
+<tr id="text-1043-42860082" class="text-row" style="display:none"><td colspan="9"><pre>
+Obecní úřad Nupaky 
+Nupacká 106, 251 01 Nupaky 
+Strana 1 z 9 
+ 
+ 
+ 
+ 
+ZADÁNÍ ÚZEMNÍHO PLÁNU NUPAKY –  
+NÁVRH 
+21.12.2026 
+zpracoval: Obecní úřad Nupaky, Ing. arch. Radek Boček, zástupce pořizovatele 
+ 
+ 
+za pořizovatele Obecní úřad Nupaky: 
+ 
+ 
+ 
+• 
+BC. PAVLA KUČEROVÁ, starostka obce:  
+ 
+ 
+ 
+• 
+ING. ARCH. RADEK BOČEK, zástupce pořizovatele  
+ 
+Ing. 
+arch. 
+Radek 
+Boček
+Digitálně 
+podepsal 
+Ing. arch. 
+Radek Boček 
+Datum: 
+2026.12.21 
+09:25:26 
++01&amp;#39;00&amp;#39;
+Pavla 
+Kučerová
+Digitálně podepsal 
+Pavla Kučerová 
+Datum: 2026.12.21 
+09:29:10 +01&amp;#39;00&amp;#39;
+
+Obecní úřad Nupaky 
+Nupacká 106, 251 01 Nupaky 
+Strana 2 z 9 
+ 
+A. POŽADAVKY NA ZÁKLADNÍ KONCEPCI ROZVOJE ÚZEMÍ OBCE A OCHRANY JEHO HODNOT 
+1. Nový územní plán bude přiměřeně vycházet ze stávajícího územního plánu obce Nupaky (nabytí 
+účinnosti 1.12.2002) ve znění změny č. 1 (nabytí účinnosti 28.12.2006) a změny č. 2 (nabytí účin-
+nosti 3.1.2017) územního plánu obce Nupaky. 
+2. Dále bude návrh nového územního plánu vycházet ze zpracované Rozvojová studie NUPAKY, ATE-
+LIER KONTEXT, březen 2025, Analýza a návrhy možných variant rozvoje obce, a to zejména z její 
+analytické části. 
+3. Dále bude při tvorbě návrhu nového územního plánu přiměřeně vycházeno ze závěrů materiálu 
+Generel pro odolnější krajinu a intravilán obce Nupaky, které je nyní zpracováván.  
+4. Během projednání návrhu zadání budou uplatněny další požadavky dotčených orgánů, které bu-
+dou následně po jejich vyhodnocení zpracovány v příloze č. 1 tohoto zadání a bude na základě 
+jejich vyhodnocení postupováno při tvorbě návrhu nového územního plánu. 
+5. Během projednání návrhu zadání budou uplatněny požadavky občanů a oprávněných investorů, 
+které budou následně po jejich vyhodnocení zpracovány v příloze č. 2 tohoto zadání a bude na 
+základě jejich vyhodnocení postupováno při tvorbě návrhu nového územního plánu. 
+6. K roku 2025 má Obec Nupaky 2 121 obyvatel. Územní plán bude uvažovat s relativně konzervativ-
+ním nárůstem počtu obyvatel na 2 500 obyvatel k roku 2043 na základě zpracované demografické 
+studie pro obce Nupaky pro roky 2025-2050.  
+7. Bude aktualizována hranice zastavěného území k datu zpracování návrhu nového územního 
+plánu dle podkladní mapy KN, ve sporných případech dle skutečného stavu v území. 
+8. Bude použita aktuální podkladní mapa KN k datu zpracování návrhu nového územního plánu. 
+9. Budou prověřeny všechny v dnešním UPO Nupaky vymezené zastavitelné plochy, které doposud 
+nebyly konzumovány. V případě jejich nevhodného vymezení bude navrženo jejich navrácení do 
+nezastavěného území, v případě jejich urbanisticky vhodného vymezení bude jejich zastavitelnost 
+doplněna podmínkou pořízení územní studie a uzavření plánovací smlouvy mezi majiteli (pří-
+padně developery) a Obcí Nupaky.   
+10. Na základě dříve uzavřené smlouvy bude navržena adice již vymezené zastavitelné plochy ko-
+merční na jižním okraji řešeného území ÚPO Nupaky směrem východním od stávajícího areálu 
+společnosti CTP v prostoru mezi navrženou zastavitelnou plochou pro plochy komerční a ná-
+vrhem pokračování stavby Pražského okruhu na dálnici D0, nicméně jedná se o nejkvalitnější ze-
+mědělskou půdu na I. a II. třídě ochrany, jedná se nicméně o záměry umístěné do 500 m od 
+stavby nebo trasy dálnice D0. 
+11. Bude řešeno celé správní území obce Nupaky (stávající ÚPO ve znění obou změn řeší pouze pod-
+množinu správního území v rozsahu zastavěného území a vymezených zastavitelných ploch).  
+12. Plochy budou děleny dle jejich funkčního využití v souladu s ust. §§ 15-33 vyhlášky č. 157/2024 
+Sb. o územně analytických podkladech, územně plánovací dokumentaci a jednotném standardu. 
+13. Pozemky ve vlastnictví ČR parc. č. 231/5 (východně od Nupak), 177/14, 177/17 (jihovýchodně od 
+Nupak, za D0), a 173/2, 173/4 (zcela na jihovýchodní hranici správního území) budou prověřeny 
+
+Obecní úřad Nupaky 
+Nupacká 106, 251 01 Nupaky 
+Strana 3 z 9 
+ 
+s možností návrhu pro hřbitov (pozemek 231/5), resp. pro veřejnou zeleň a přírodně kompono-
+vané sportoviště, tak, aby zde byl prokazatelný veřejný zájem a možnost převodu do vlastnictví 
+obce Nupaky. V případě, že nebude možné navrhnout hřbitov na výše uvedených pozemcích, je 
+nutné navrhnout alternativní vhodné umístění hřbitova. 
+B. POŽADAVKY NA URBANISTICKOU KONCEPCI,  
+14. Bude přiměřeno vycházeno z dnes platného a účinného územního plánu obce Nupaky ve znění 
+změny č. 1 a změny č. 2 a zpracované rozvojové studie NUPAKY, ATELIER KONTEXT, březen 2025, 
+Analýza a návrhy možných variant rozvoje obce, a to zejména z její analytické části.  
+15. Návrh územního plánu navrhne vymezení prostoru pro občanskou vybavenost, veřejného i ko-
+merčního charakteru, např. obchod, lékařský dům, sociální služby, případně školské zařízení a 
+sportoviště.  
+C. POŽADAVKY NA KONCEPCI VEŘEJNÉ INFRASTRUKTURY, 
+16. Bude zachován současný systém odkanalizování obce Nupaky na ČOV v soukromých rukou. Část 
+veřejné kanalizace je v majetku obce, nicméně odkanalizováno je na ČOV ve vlastnictví společ-
+nosti HIA, a.s., sídlo: Za Hotelem 217, 251 01 Nupaky.   
+17. Bude zachován současný systém řešení zásobování pitnou vodou, obec je napojena na centrální 
+vodovod, který je v soukromém vlastnictví výše uvedené společnosti HIA, a.s. Kapacita pitné vody 
+je dostatečná, vodovodní systém byl posílen přivaděčem od Kolovrat.     
+18. Ve spolupráci ve spolupráci s ČEZ, a.s., coby dodavatelem elektrické energie, prověřit kapacity 
+trafostanic a případně navrhnout plochy pro nové trafostanice v návaznosti na množství navrho-
+vaných rozvojových ploch, není předpokládáno nové vedení vysokého nebo zvláště vysokého na-
+pětí ve správním území Obce Nupaky.   
+19. Zásobování teplem je v sídle Nupaky řešeno plynofikací, provozovatele je Pražská plynárenská, 
+a.s., se sídlem Praha 1 - Nové Město, Národní 37, pro nové zastavitelné plochy bude doporučena 
+preference napojení staveb na stávající systém zásobování zemním plynem, stejně tak ale bude 
+připuštěno individuální řešení prostřednictvím obnovitelných zdrojů energie (zejména využití te-
+pelných čerpadel).   
+20. Nově navržené zastavitelné plochy budou umožňovat napojení budoucích parcel na veřejně pří-
+stupné komunikace. Dopravní dostupnost pro navrhované zastavitelné plochy bude nutné prově-
+řit a řešit napojitelnost těchto lokalit na pozemní komunikace.  
+21. Návrh územního plánu zapoví umisťování FTE ve volné krajiny, FTE panely lze připustit pouze na 
+střechách stávajících i nově budovaných staveb.  
+22. Návrh územního plánu zapoví výstavbu větrných elektráren ve volné krajině, nebude připouštět 
+ani umístění stožárů malých soukromých větrných elektráren na soukromých pozemcích. 
+23. Na území obce Nupaky v zastavěném území a na a zastavitelných plochách bude omezena mož-
+nost umísťovat stavby stožárů telekomunikačních operátorů jen na k tomu přímo určených plo-
+chách technické infrastruktury – elektronické komunikace. Ve volné krajině budou tyto stavby 
+
+Obecní úřad Nupaky 
+Nupacká 106, 251 01 Nupaky 
+Strana 4 z 9 
+ 
+připuštěny pouze na k tomu speciálně určených plochách a za podmínky uzavření plánovací 
+smlouvy s obcí Nupaky.   
+24. Komunální odpady jsou nyní odváženy 
+mimo správní území obce, nyní je využíván 
+také sběrný dvůr v sousední obci Dobřejo-
+vice na základě smluvního vztahu mezi ob-
+cemi, návrh nového územního plánu vy-
+mezí plochu technické infrastruktury pro 
+sběrný dvůr pro velkoobjemový odpad, 
+který je dnes odvážen do skladu v Dobřejo-
+vicích, předpoklad umístění na plochách 
+pro zemědělskou výrobu na severovýchod-
+ním okraji intravilánu sídla Nupaky dle dnes 
+platného ÚPO Nupaky (plocha je součástí 
+Národní databáze brownfieldů).  
+25. Dopravní řešení bude vycházet ze stávající 
+podoby ÚPO ve znění obou změn a bude 
+plně respektovat podobu nadřazené 
+územně plánovací dokumentace, záměr 
+D003, Koridor dálnice D0, tzv. „Pražský ok-
+ruh“ silničního okruhu kolem Prahy, úsek 
+D1 – Nupaky – Říčany (- Běchovice), +1 x 
+MÚK.  
+26. Návrh územního plánu navrhne narovnání 
+stávající místní komunikaci na jihovýchodním okraji sídla Nupaky napojující se na silnici III/00312. 
+Dále návrh územního plánu vymezí plochu pro kruhovou křižovatku a to včetně vymezení této 
+plochy jako VPS dopravní infrastruktury s možností vyvlastnění v rozsahu přibližně dle obr. 
+vpravo. 
+27. Návrh územního plánu navrhne nové <mark>cyklo</mark>stezky propojující Nupaky a okolní obce. 
+D. POŽADAVKY NA KONCEPCI USPOŘÁDÁNÍ KRAJINY, 
+28. Budou vymezeny plochy v nezastavitelném území dle příslušných ust. § vyhlášky 157/2024 Sb. 
+s ohledem na členění dle aktuálního datového modelu MMR pro tvorbu územních plánů.  
+29. Podél Nupackého potoka (bezejmenná vodoteče tekoucí východním směrem od intravilánu sídla 
+Nupaky) bude navržena plocha přírodní nebo plocha smíšená krajinná – přírodní priority v šíři 
+min. 20-30 m, zároveň bude tato vodoteč vymezena jako přírodní hodnota v území, hranice této 
+plochy bude respektovat stávající soukromé zahrady a jejich oplocení.  
+30. ÚSES bude promítnut tzv. překryvnou vrstvou na lokální úrovni (nadregionální a regionální ÚSES 
+ve správním území obce Nupaky vymezen není), s dělením na biokoridory a biocentra, pouze ne-
+funkční prvky (např. oraná pole nebo intenzivně obhospodařované louky) budou nově vymezeny 
+
+Obecní úřad Nupaky 
+Nupacká 106, 251 01 Nupaky 
+Strana 5 z 9 
+ 
+jako plochy přírodní (biocentra) nebo plochy smíšené krajinné (biokoridory), bude vycházeno ze 
+stávajícího ÚPO a z podkladů Městského úřad Říčany, odboru životního prostředí. Nefunkční 
+prvky ÚSES mohou být vymezeny jako „VU“, tedy „veřejně prospěšná opatření pro vytváření 
+prvků územního systému ekologické stability“.     
+31. Budou vymezeny nové aleje a interakční prvky ve volné krajiny, jako podklad bude případně vyu-
+žití materiál „Generel pro odolnější krajinu a intravilán obce Nupaky“. 
+32. Bude navržena obnova cestní sítě v krajině dle historických stop cest v krajině.  
+33. Budou zapovězeny stavby ve volné krajině, které by mohly být negativními dominantami 
+(zejména objemné a vysoké zemědělské stavby, vysoké stožáry mobilních operátorů, větrné elek-
+trárny, fotovoltaické elektrárny). 
+34. V návrhu nového územního plánu Nupaky budou koordinovány požadavky na území z hlediska 
+širších územních vztahů, tj. budou prověřeny veškeré návaznosti liniových a plošných prvků na 
+územní plány sousedních obcí, zejména dopravní stavby, návaznosti lokálních biokoridorů ÚSES, 
+vedení VN, vedení dalších liniových sítí technické infrastruktury, apod. 
+E. POŽADAVKY NA PROVĚŘENÍ VYMEZENÍ VEŘEJNĚ PROSPĚŠNÝCH STAVEB, VEŘEJNĚ PROSPĚŠ-
+NÝCH OPATŘENÍ, ASANACÍ A STAVEB A OPATŘENÍ K ZAJIŠŤOVÁNÍ OBRANY A BEZPEČNOSTI 
+STÁTU, 
+35. Jako veřejně prospěné stavby s možností vyvlastnění budou vymezeny pouze nezbytné stavby 
+dopravní a technické infrastruktury a dále potřebné plochy pro vymezení staveb veřejně pro-
+spěšné občanské infrastruktury.  
+36. Jak je uvedeno výše, nefunkční prvky ÚSES mohou být vymezeny jako „VU“, tedy „veřejně pro-
+spěšná opatření pro vytváření prvků územního systému ekologické stability“. Dále může být pří-
+padně navrženo vyvlastnění pro veřejná prostranství v sídle potřebná pro vytvoření systému ze-
+lené infrastruktury v rámci intravilánu sídla.      
+F. POŽADAVKY NA PROVĚŘENÍ VYMEZENÍ PLOCH A KORIDORŮ, VE KTERÝCH BUDE ROZHODO-
+VÁNÍ O ZMĚNÁCH V ÚZEMÍ PODMÍNĚNO VYDÁNÍM REGULAČNÍHO PLÁNU, ZPRACOVÁNÍM 
+ÚZEMNÍ STUDIE, UZAVŘENÍM PLÁNOVACÍ SMLOUVY NEBO ARCHITEKTONICKOU NEBO URBA-
+NISTICKOU SOUTĚŽÍ, 
+37. Nebude apriori stanovena podmínka zpracování regulačního plánu, pokud se během společného 
+projednání návrhu neobjeví tento požadavek ze strany dotčených orgánů nebo během veřejného 
+ze strany oprávněných investorů, občanů nebo vedení obce. Lze řešit stanovením základní pro-
+storové regulace (min. velikost stavebního pozemku, počet objektů v dané lokalitě, koeficient za-
+stavitelnosti pozemku, koeficient zastavitelnosti budovami, koeficient zeleně, výška staveb (max. 
+výška stavby do hřebene nebo atiky), počet nadzemních podlaží, možnost využití podkroví, pří-
+padně možnost ustupujícího podlaží, základní tvar střechy) přímo v územním plánu, případně vy-
+žadovat pro určité lokality pořízení a zpracování územní studie nebo regulačního plánu.  
+38. Pro nově vymezované zastavitelné plochy bude stanovena podmínka uzavírání plánovacích 
+smluv, obvykle doprovázena podmínkou pořízení územní studie.  
+
+Obecní úřad Nupaky 
+Nupacká 106, 251 01 Nupaky 
+Strana 6 z 9 
+ 
+39. Územní studie bude navržena pouze tam, kde návrhem nového ÚP vznikne enkláva s 10 a více 
+potenciálními stavebními parcelami nebo kde si to významná složitost dané lokality vyžádá. 
+Stejně tak je možné v rámci návrhu pro společné a veřejné projednání vymezit podmínku ÚS tam, 
+kde to bude vyžadováno dotčenými orgány nebo orgány obce.  
+G. POŽADAVKY NA VYMEZENÍ PLOCH A KORIDORŮ ÚZEMNÍCH REZERV, 
+40. Návrh územního plánu nebude vymezovat územní rezervy.  
+H. POŽADAVKY NA ZPRACOVÁNÍ VARIANT ŘEŠENÍ, 
+41. Návrh územního plánu pro společné a veřejné projednání nebude primárně obsahovat variantní 
+řešení. 
+I. 
+POŽADAVKY NA ZPRACOVÁNÍ ÚZEMNÍHO PLÁNU S PRVKY REGULAČNÍHO PLÁNU, 
+42. Lze využít možnost zpracování územního plánu s prvky regulačního plánu jen pro určitou část 
+území, např. pro plochu, kde je řadová zástavba, prostor návesní nebo prostor v okolí důležitých 
+staveb.  
+J. POŽADAVKY NA VYHODNOCENÍ PŘEDPOKLÁDANÝCH VLIVŮ ÚZEMNÍHO PLÁNU NA UDRŽI-
+TELNÝ ROZVOJ ÚZEMÍ 
+43. Dne 21.12.2026 pořizovatel požádal o vydání stanoviska NATURA. Na základě stanovisko Kraj-
+ského úřadu Středočeského kraje, odboru životního prostředí a zemědělství, č.j. ………………. ze 
+dne ……………… JE/NENÍ požadováno hodnocení vlivů územního plánu Nupaky na EVL a ptačí ob-
+lasti soustavy NATURA 2000.  
+44. Rovněž dne 21.12.2026 pořizovatel požádal o vydání stanoviska SEA. Na základě stanovisko Kraj-
+ského úřadu Středočeského kraje, odboru životního prostředí a zemědělství, č.j. ………………. ze 
+dne ……………… JE/NENÍ požadováno hodnocení vlivů územního plánu Nupaky na životní pro-
+středí.  
+45. Na základě výše uvedeného BUDE/NEBUDE součástí návrhu ÚP příloha „vyhodnocení předpoklá-
+daných vlivů územního plánu na udržitelný rozvoj území“. Dojde-li nicméně v návrhu ÚP Nupaky 
+k neúměrnému nárůstu návrhových ploch či vymezení ploch pro umístění záměrů podléhající po-
+souzení, může krajský úřad po společném jednání ÚP Nupaky uplatnit požadavek na zpracování 
+vyhodnocení vlivů územního plánu Nupaky na životní prostředí. Stejně tak, dojde-li k podstatným 
+změnám podmínek, za kterých bylo vydáno toto stanovisko, a návrhem územního plánu dojde k 
+negativnímu ovlivnění soustavy NATURA 2000, může ve svém stanovisku k návrhu územního 
+plánu (§ 50 odst. 2 stavebního zákona) Krajský úřad Středočeského kraje požadovat posouzení 
+podle § 45i odst. 2 zákona č. 114/1992 Sb., o ochraně přírody a krajiny. 
+ 
+K. UPŘESNĚNÍ NEBO DOPLNĚNÍ USPOŘÁDÁNÍ OBSAHU NÁVRHU ÚZEMNÍHO PLÁNU A JEHO ODŮ-
+VODNĚNÍ 
+
+Obecní úřad Nupaky 
+Nupacká 106, 251 01 Nupaky 
+Strana 7 z 9 
+ 
+46. Textová část bude zpracovaná přesně a v rozsahu dle stavebního zákona včetně prováděcích vy-
+hlášek účinných po 1.1.2027, maximálně stručně, jasně a jednoznačně pro výrokovou část a do-
+statečně odůvodněnou v části odůvodnění. 
+47. Grafická část bude obsahovat tyto výkresy 
+• 
+č. 1 – výkres základního členění území 1: 5 000,  
+• 
+č. 2 – hlavní výkres 1: 5 000, v případě výřezu pro území s prvky RP 1: 1000  
+• 
+č. 3 – výkres veřejně prospěšných staveb, opatření a asanací 1: 5000, 
+• 
+č. 4 – výkres koncepce dopravy 1: 5000, 
+• 
+č. 5 – výkres koncepce technické infrastruktury 1: 5000, 
+------ 
+• 
+č. 6 – koordinační výkres 1: 5 000, 
+• 
+č. 7 – výkres širších vztahů 1: 50 000, 
+• 
+č. 8 – výkres předpokládaných záborů půdního fondu 1: 5 000.  
+48. Pro zpracování územního plánu bude použit jednotný datový model pro tvorbu územních plánů 
+v aktuální podobě.  
+49. Počet vyhotovení – 1x ve vytištěné podobě, 4x na USB nosiči, včetně elektronických autorizačních 
+razítek zodpovědného projektanta. 
+50. Každá etapa bude odevzdána ke kontrole pořizovateli, kterým je Obecní úřad Nupaky, v jednom 
+pracovním výtisku a v souborech ve formátech PDF pro grafickou část a DOCX (na vyžádání DOC) 
+pro texty. Po vydání souhlasného písemného zápisu o převzetí jednotlivé etapy a tím potvrzení 
+její správnosti bude obci znovu předána 1x vytištěná podoba dokumentace.  
+51. Dokumentace bude zpracována ve formátu PDF společnosti Adobe a DOCX programu Microsoft 
+Word pro textovou část, grafická část ve formátu umožňující nahrání dokumentace na národní 
+geoportál územního plánování (preferován systém ArcGIS PRO společnosti ESRI).  
+52. Tento návrh zadání nového územního plánu bude po projednání dle ust. § 88 stavebního zákona 
+doplněn o kladně vypořádané požadavky dotčených orgánů dle přílohy č. 1 tohoto zadání, tedy 
+tam, kde je uveden výrok „RESPEKTOVAT“ a navazující pokyny. 
+53.  Tento návrh zadání nového územního plánu bude po projednání dle ust. § 88 stavebního zákona 
+doplněn o kladně vypořádané požadavky občanů, sousedních obcí a oprávněných investorů dle 
+přílohy č. 2 tohoto zadání, tedy tam, kde je uveden výrok „VYHOVĚT“, „VYHOVĚT ČÁSTEČNĚ“ 
+nebo „PROVĚŘIT“ a navazující pokyny. 
+ 
+ 
+ 
+ 
+
+Obecní úřad Nupaky 
+Nupacká 106, 251 01 Nupaky 
+Strana 8 z 9 
+ 
+RESPEKTOVAT = obvykle na základě požadavku dotčeného orgánu se ukládá plně vyhovět všem poža-
+davkům daného stanoviska v jeho výrokové části a těmito pokyny se řídit během zpracování navazují-
+cích etap tvorby územního plánu  
+VYHOVĚT = primárně do návrhu územního plánu pro společné a pro veřejné projednání dle ust. § 94 
+a § 96-97 stavebního zákona se ukládá zapracovat požadované řešení, pokud zodpovědný projektant 
+na základě své zodpovědnosti za správnost, celistvost a úplnost jím zpracované územně plánovací do-
+kumentace a své zodpovědnosti za odbornou úroveň vybraných činností a dalších odborných čin-
+ností, pro které jí byla udělena autorizace (viz ust. § 12 odst. 1 autorizačního zákona) usoudí, že poža-
+dované řešení je možné z hlediska aspektů urbanistických, dopravních, technických, obcetvorných, 
+krajinářských a dalších, blíže nespecifikovaných, kdy daný záměr nicméně může být upravován nebo 
+dokonce zcela vypuštěn po společném a veřejném projednání v případě negativního stanoviska do-
+tčeného orgánu nebo na základě jiných důvodů během procesu pořízení (např. velké množství nega-
+tivních připomínek a vyhovění jim).  
+VYHOVĚT ČÁSTEČNĚ = primárně do návrhu územního plánu Nupaky pro společné a pro veřejné pro-
+jednání dle ust. § 94 a § 96-97 stavebního zákona se ukládá zapracovat požadované řešení s pokyny 
+pro jeho úpravu, obvykle redukci požadovaného, pokud zodpovědný projektant na základě své zod-
+povědnosti za správnost, celistvost a úplnost jím zpracované územně plánovací dokumentace a své 
+zodpovědnosti za odbornou úroveň vybraných činností a dalších odborných činností, pro které jí byla 
+udělena autorizace (viz ust. § 12 odst. 1 autorizačního zákona) usoudí, že požadované řešení je 
+možné z hlediska aspektů urbanistických, dopravních, technických, obcetvorných, krajinářských a dal-
+ších, blíže nespecifikovaných, kdy daný záměr nicméně může být dále redukován nebo zcela vypuštěn 
+po společném a veřejném projednání v případě negativního stanoviska dotčeného orgánu nebo na 
+základě jiných důvodů během procesu pořízení (např. velké množství negativních připomínek a vyho-
+vění jim).  
+PROVĚŘIT = při práci na návrhu pro společné a veřejné projednání návrhu územního plánu Nupaky 
+zodpovědný projektant a s ním spolupracující oborový specialisté (dopravní inženýr, vodohospodář, 
+krajinář, ÚSES, a další) prověří vhodnost požadovaného záměru nebo řešení na základě všech výše 
+uvedených aspektů a na základě své vlastní odborné úvahy, která musí být v případě vyhovění řádně 
+odůvodněna, záměr do návrhu územního plánu pro společné a veřejné jednání buď zahrnou, nebo do 
+kap. Vyhodnocení splnění požadavků zadání v Odůvodnění územního plánu ozřejmí své důvody, proč 
+s řešením nesouhlasí a do návrhu jej nepromítnou. I zde, samozřejmě, záměr nebo řešení může být 
+následně vypuštěno nebo korigováno během procesu projednání návrhu územního plánu Nupaky po 
+společném projednání a veřejném projednání na základě vypořádání uplatněných stanovisek, připo-
+mínek, případně odborných vyjádření.  
+NEVYHOVĚT = jedná se o případy, kdy pořizovatel a následně zastupitelstvo obce jako orgán schvalu-
+jící toto zadání projevilo většinovou vůli ve své samostatné působnosti záměr nebo řešení do územ-
+ního plánu Nupaky vůbec nevkládat. Pouze ve zcela výjimečných případech a podle velmi důkladném 
+a erudovaném zdůvodnění se může projektant od tohoto pokynu odchýlit a záměr řešit, ale poté 
+musí být jeho důvody popsány v odůvodnění a řádně a srozumitelně vysvětleny. Pořizovatel poté buď 
+návrh převezme a důvody uzná, nebo návrh vrátí projektantovi k opravě.  
+
+Obecní úřad Nupaky 
+Nupacká 106, 251 01 Nupaky 
+Strana 9 z 9 
+ 
+Příloha č. 1 – vypořádání požadavků dotčených orgánů: 
+ČÍSLO / DOTČENÝ ORGÁN / Č.J. / DATUM 
+Požadavky na obsah územního plánu 
+ZPŮSOB VYPOŘÁDÁNÍ 
+Požadavky doplněné do zadání ÚP 
+BUDE DOPLNĚNO. 
+ 
+ 
+Příloha č. 2 – vypořádání požadavků občanů a oprávněných investorů: 
+ČÍSLO / PODATEL / Č.J. / DATUM 
+Požadavky na obsah územního plánu 
+ZPŮSOB VYPOŘÁDÁNÍ 
+Požadavky doplněné do zadání ÚP 
+BUDE DOPLNĚNO. 
+ 
+ 
+ 
+
+</pre><br><button onclick="toggle('text-1043-42860082')">Zpět</button></td></tr>
 </table>
 <h2>Dashboard 1044 Okres Praha-západ</h2>
 <table id="table-1044" class="sortable" data-asc="false" border=1 cellpadding=6>
