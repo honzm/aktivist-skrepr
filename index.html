@@ -1,5 +1,5 @@
 <!doctype html>
-<html><head><meta charset='utf-8'><title>Edesky results (cyklo, navrh, oop)</title><script>function parseCreatedDate(value){if(!value){return null;}var d=new Date(value);if(Number.isNaN(d.getTime())){var iso = value.trim(); if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) { d = new Date(iso + 'T00:00:00Z'); } else if (/^\d{4}-\d{2}-\d{2}T/.test(iso)) { d = new Date(iso); } else { return null;}}return d;}function ageInDays(value, now){var created=parseCreatedDate(value); if(!created || Number.isNaN(created.getTime())) return null; var diff = now.getTime() - created.getTime(); return Math.max(0, Math.floor(diff / 86400000));}function toggle(id){var e=document.getElementById(id);if(e.style.display=='none'){e.style.display='table-row';}else{e.style.display='none';}}function sortTable(tableId,col){var table=document.getElementById(tableId);var tbody=table.tBodies[0];var rows=Array.from(tbody.rows).filter(r=>!r.classList.contains('hidden-text')&&!r.classList.contains('text-row'));var asc=table.dataset.asc==='true'?false:true;rows.sort((a,b)=>{var x=(a.dataset.valueForSort||a.cells[col]?.innerText||'').trim().toLowerCase();var y=(b.dataset.valueForSort||b.cells[col]?.innerText||'').trim().toLowerCase();var xn=parseFloat(x.replace(/[^0-9\.]/g,''));var yn=parseFloat(y.replace(/[^0-9\.]/g,''));if(!isNaN(xn)&&!isNaN(yn)){x=xn;y=yn;}if(x<y)return asc?-1:1; if(x>y)return asc?1:-1; return 0;});rows.forEach(r=>tbody.appendChild(r));table.dataset.asc=asc;};function refreshRecentBadges(){var now=new Date();document.querySelectorAll('tr[data-created-at]').forEach(function(row){var value=row.dataset.createdAt || row.getAttribute('data-created-at');var days=ageInDays(value, now);var badge=row.querySelector('.recent-badge');if(!badge) return;var recent = days !== null && days <= 30;var rel=(row.dataset.relevance||'').toLowerCase();badge.textContent = recent ? 'Nedávno (' + days + 'd)' : 'Starší (' + (days===null ? '—' : days + 'd') + ')';badge.classList.toggle('recent-badge', recent);badge.classList.toggle('stale-badge', !recent);row.classList.toggle('recent-row', recent && rel === 'true');});}function filterTables(){var q=document.getElementById('filter-q').value.toLowerCase();var rsel=document.getElementById('filter-relevance').value;var recentOnly=document.getElementById('filter-recent').checked;var tables=document.querySelectorAll('table.sortable');tables.forEach(table=>{Array.from(table.tBodies[0].rows).forEach(row=>{if(row.classList.contains('hidden-text')||row.classList.contains('text-row')) return;var text=(row.dataset.title||'')+' '+(row.dataset.text||'')+' '+(row.dataset.keywords||'')+' '+(row.dataset.attachment||'');var rel=(row.dataset.relevance||'').toLowerCase();var createdAt=row.dataset.createdAt || row.getAttribute('data-created-at');var days=ageInDays(createdAt, new Date());var recent = days !== null && days <= 30;var ok=true; if(q && text.toLowerCase().indexOf(q)===-1) ok=false; if(rsel==='true'&&rel!=='true') ok=false; if(rsel==='false'&&rel!=='false') ok=false; if(recentOnly && !recent) ok=false; row.style.display=ok?'':'none';var textRowId=row.dataset.textRowId;if(textRowId){var textRow=document.getElementById(textRowId);if(textRow){textRow.style.display='none';}}});});}document.addEventListener('DOMContentLoaded', function(){refreshRecentBadges(); filterTables();});</script><style>body{font-family:Segoe UI,Arial,sans-serif;background:#f4f6fa;color:#1f1f1f;margin:0;padding:20px;}h1,h2{font-family:Inter,Segoe UI,Arial,sans-serif;}table{width:100%;border-collapse:collapse;margin-bottom:20px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,0.08);}th,td{border:1px solid #d6dde6;padding:8px;text-align:left;}th{background:#1f497d;color:#fff;cursor:pointer;position:relative;}th:hover{background:#16406b;}tr:nth-child(even){background:#f9fbff;}tr.recent-row[data-relevance='true']{background:#ebfff5;border-left:4px solid #1fa76b;}button{background:#1f4e79;color:#fff;border:none;border-radius:4px;padding:5px 9px;cursor:pointer;}button:hover{background:#12325a;} .controls{margin:0 0 10px;display:flex;gap:8px;flex-wrap:wrap;} .controls input,.controls select{padding:6px 8px;border-radius:4px;border:1px solid #ccc;} .recent-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dff7ea;color:#0f6b42;margin-left:8px;} .stale-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#eef1f6;color:#53637d;margin-left:8px;}pre{background:#eef3ff;border:1px solid #cdd5e8;padding:10px;border-radius:5px;white-space:pre-wrap;word-break:break-word;}</style></head><body><h1>Edesky results (cyklo, navrh, oop) — generated 2026-12-29T14:53:08.702537+00:00Z</h1>
+<html><head><meta charset='utf-8'><title>Edesky results (cyklo, navrh, oop)</title><script>function parseCreatedDate(value){if(!value){return null;}var d=new Date(value);if(Number.isNaN(d.getTime())){var iso = value.trim(); if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) { d = new Date(iso + 'T00:00:00Z'); } else if (/^\d{4}-\d{2}-\d{2}T/.test(iso)) { d = new Date(iso); } else { return null;}}return d;}function ageInDays(value, now){var created=parseCreatedDate(value); if(!created || Number.isNaN(created.getTime())) return null; var diff = now.getTime() - created.getTime(); return Math.max(0, Math.floor(diff / 86400000));}function toggle(id){var e=document.getElementById(id);if(e.style.display=='none'){e.style.display='table-row';}else{e.style.display='none';}}function sortTable(tableId,col){var table=document.getElementById(tableId);var tbody=table.tBodies[0];var rows=Array.from(tbody.rows).filter(r=>!r.classList.contains('hidden-text')&&!r.classList.contains('text-row'));var asc=table.dataset.asc==='true'?false:true;rows.sort((a,b)=>{var x=(a.dataset.valueForSort||a.cells[col]?.innerText||'').trim().toLowerCase();var y=(b.dataset.valueForSort||b.cells[col]?.innerText||'').trim().toLowerCase();var xn=parseFloat(x.replace(/[^0-9\.]/g,''));var yn=parseFloat(y.replace(/[^0-9\.]/g,''));if(!isNaN(xn)&&!isNaN(yn)){x=xn;y=yn;}if(x<y)return asc?-1:1; if(x>y)return asc?1:-1; return 0;});rows.forEach(r=>tbody.appendChild(r));table.dataset.asc=asc;};function refreshRecentBadges(){var now=new Date();document.querySelectorAll('tr[data-created-at]').forEach(function(row){var value=row.dataset.createdAt || row.getAttribute('data-created-at');var days=ageInDays(value, now);var badge=row.querySelector('.recent-badge');if(!badge) return;var recent = days !== null && days <= 30;var rel=(row.dataset.relevance||'').toLowerCase();badge.textContent = recent ? 'Nedávno (' + days + 'd)' : 'Starší (' + (days===null ? '—' : days + 'd') + ')';badge.classList.toggle('recent-badge', recent);badge.classList.toggle('stale-badge', !recent);row.classList.toggle('recent-row', recent && rel === 'true');});}function filterTables(){var q=document.getElementById('filter-q').value.toLowerCase();var rsel=document.getElementById('filter-relevance').value;var recentOnly=document.getElementById('filter-recent').checked;var tables=document.querySelectorAll('table.sortable');tables.forEach(table=>{Array.from(table.tBodies[0].rows).forEach(row=>{if(row.classList.contains('hidden-text')||row.classList.contains('text-row')) return;var text=(row.dataset.title||'')+' '+(row.dataset.text||'')+' '+(row.dataset.keywords||'')+' '+(row.dataset.attachment||'');var rel=(row.dataset.relevance||'').toLowerCase();var createdAt=row.dataset.createdAt || row.getAttribute('data-created-at');var days=ageInDays(createdAt, new Date());var recent = days !== null && days <= 30;var ok=true; if(q && text.toLowerCase().indexOf(q)===-1) ok=false; if(rsel==='true'&&rel!=='true') ok=false; if(rsel==='false'&&rel!=='false') ok=false; if(recentOnly && !recent) ok=false; row.style.display=ok?'':'none';var textRowId=row.dataset.textRowId;if(textRowId){var textRow=document.getElementById(textRowId);if(textRow){textRow.style.display='none';}}});});}document.addEventListener('DOMContentLoaded', function(){refreshRecentBadges(); filterTables();});</script><style>body{font-family:Segoe UI,Arial,sans-serif;background:#f4f6fa;color:#1f1f1f;margin:0;padding:20px;}h1,h2{font-family:Inter,Segoe UI,Arial,sans-serif;}table{width:100%;border-collapse:collapse;margin-bottom:20px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,0.08);}th,td{border:1px solid #d6dde6;padding:8px;text-align:left;}th{background:#1f497d;color:#fff;cursor:pointer;position:relative;}th:hover{background:#16406b;}tr:nth-child(even){background:#f9fbff;}tr.recent-row[data-relevance='true']{background:#ebfff5;border-left:4px solid #1fa76b;}button{background:#1f4e79;color:#fff;border:none;border-radius:4px;padding:5px 9px;cursor:pointer;}button:hover{background:#12325a;} .controls{margin:0 0 10px;display:flex;gap:8px;flex-wrap:wrap;} .controls input,.controls select{padding:6px 8px;border-radius:4px;border:1px solid #ccc;} .recent-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dff7ea;color:#0f6b42;margin-left:8px;} .stale-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#eef1f6;color:#53637d;margin-left:8px;}pre{background:#eef3ff;border:1px solid #cdd5e8;padding:10px;border-radius:5px;white-space:pre-wrap;word-break:break-word;}</style></head><body><h1>Edesky results (cyklo, navrh, oop) — generated 2026-12-30T14:01:31.261039+00:00Z</h1>
 <div class="controls"><label>Filtr text: <input id="filter-q" type="text" oninput="filterTables()" placeholder="hledat..." /></label><label>Relevance: <select id="filter-relevance" onchange="filterTables()"><option value="all">vše</option><option value="true">jen true</option><option value="false">jen false</option></select></label><label><input id="filter-recent" type="checkbox" onchange="filterTables()" checked /> jen posledních 30 dní</label></div><h2>Dashboard 109 Praha 1</h2>
 <table id="table-109" class="sortable" data-asc="false" border=1 cellpadding=6>
 <tr><th onclick="sortTable('table-109',0)">Datum vytvoření 🔽</th><th onclick="sortTable('table-109',1)">Edesky ID</th><th onclick="sortTable('table-109',2)">Název zápisu</th><th onclick="sortTable('table-109',3)">Vyhledaná klíčová slova</th><th onclick="sortTable('table-109',4)">Relevantní pro cyklistiku</th><th onclick="sortTable('table-109',5)">Nalezené výrazy</th><th onclick="sortTable('table-109',6)">Příloha</th><th onclick="sortTable('table-109',7)">Text přílohy</th><th>Odkaz</th></tr>
@@ -1256443,6 +1256443,308 @@ Co:
  
 
 </pre><br><button onclick="toggle('text-174-42060904')">Zpět</button></td></tr>
+<tr style="font-weight:bold" data-created-at="2026-12-29 21:35:07 +0100" data-relevance="false" data-text="oop - přechodná úprava provozu: zuk - ul. božanovská (jeřáb) 
+ 
+bank. spojení: kb a.s. 
+č. ú.: 107-          /0100 
+web: www.pocernice.cz  
+ 
+ičo:   00240192 
+dič: cz00240192 
+email: urad@pocernice.cz 
+ 
+datová schránka: seibq29 
+telefon: 271 071 611 
+fax: 281 920 093 
+městská část praha 20 
+úřad městské části praha 20 
+odbor dopravy  
+jívanská 635, 193 00 praha-horní počernice, tel. 271 071 611, fax 271 071 632 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+veřejná vyhláška 
+ 
+opatření obecné povahy  
+ 
+úřad městské části praha 20, odbor dopravy, jako příslušný správní úřad podle ustanovení § 124 odst. 6 
+zákona č. 361/2000 sb., o provozu na pozemních komunikacích a o změně některých zákonů, ve znění 
+pozdějších  předpisů,  (dále  také  „zákon  o  provozu  na  pozemních  komunikacích“)  a  obecně  závazné 
+vyhlášky  hl.  města  prahy  č.  55/2000  sb.,  kterou  se  vydává  status  hl.  m.  prahy,  ve  znění  pozdějších 
+předpisů,  na  základě  posouzení  žádosti  společnosti  hanyš  –  jeřábnické  práce,  s.  r.  o.,  ič:  27243460, 
+zastoupené společností centrum spz s.r.o., ič: 03791246, sídlem vršovická 466/62, 101 00  praha 10 
+– vršovice (dále také „žadatel“), o povolení zvláštního užívání pozemní komunikace ulice božanovská, 
+které je spojeno s přechodnou úpravou provozu na pozemních komunikacích, podle ustanovení § 171 a 
+ustanovení § 173 odst. 1 zákona č. 500/2004 sb., správní řád  
+ 
+vydává 
+ 
+dle ustanovení § 77 odst. 1 písm. c) a § 78 zákona o provozu na pozemních komunikacích, v souladu s 
+vyhláškou č. 294/2015 sb., kterou se provádějí pravidla provozu na pozemních komunikacích, a dále se 
+souhlasem správců dotčených pozemních komunikací a příslušného orgánu policie čr 
+ 
+opatření obecné povahy – stanovení přechodné úpravy provozu v praze 20,  
+na pozemních komunikacích dle situačního plánu, který je nedílnou součástí tohoto stanovení, 
+ 
+spočívající  v umístění  přechodného  svislého  dopravního  značení  a  dopravního  zařízení,  a  to  z důvodu 
+záboru části pozemní komunikace ul. božanovská při umístění jeřábu v rámci montáže mobilního domu, 
+za níže uvedených podmínek pro realizaci: 
+ 
+1. osazení  dopravního  značení  a  zařízení  bude  provedeno  v souladu  s odsouhlasenou  situací  od 
+policie  české  republiky,  krajského  ředitelství  policie  hlavního  města  prahy,  odboru  služby 
+dopravní policie (č.j.: krpa-400138-1/čj-2026-0000dž) a dle zásad tp 65, tp 66 a vyhláškou 
+č.  294/2015  sb.,  kterou  se  provádějí  pravidla  provozu  na  pozemních  komunikacích,  zejména 
+v detailech, které neobsahuje předložená dokumentace. 
+2. dopravní značení a zařízení musí být v základní velikosti, v reflexním provedení dle čsn-en a 
+bude  osazeno  na  odpovídajících  nosičích.  umístěním  dopravního  značení  nesmí  být  narušeno 
+vnímání dopravní situace.  
+3. trvalé dopravní značení, které je v rozporu s přechodným dopravním značením bude překryto a 
+po ukončení záboru uvedeno do původního stavu. 
+4. kvůli  umístění  jeřábu  bude  pro  vozidla  omezeno  obecné  užívání  pozemní  komunikace  ulice 
+božanovská, objízdná trasa povede ulicemi vysokovská – spojenců a v opačném směru spojenců 
+– březovická. průchod pro pěší zůstane zachován.  
+5. objízdná  trasa  pro  autobusové  linky  povede  ulicemi  vysokovská  –  jeřická  –  domkovská  a 
+v opačném směru domkovská – jeřická – khodlova, přičemž zastávky mhd na ul. božanovská 
+(krahulčí, svépravice) budou zrušeny bez náhrady, namísto toho budou linky na objízdné trase 
+využívat stávající zastávky jiných linek. 
+6. žadatel  je  povinen  po  dobu  trvání  přechodné  úpravy  provozu  zajišťovat  průběžnou  kontrolu  a 
+údržbu dopravního značení a zařízení tak, aby bylo v řádném stavu a neohrožovalo bezpečnost 
+silničního provozu. 
+spis. zn.: 
+č.j.: 
+vyřizuje: 
+v praze dne 
+sz mcp20             
+mcp20            /od/vrb 
+bc. eva vrbová 
+          
+28.12.2026 
+
+č.j. mcp20            /od/vrb 
+str. 2 
+ 
+7. termín instalace dopravního značení a zařízení: 17.1.2027 (1 den) 
+8. úřad městské části praha 20, odbor dopravy může toto stanovení úpravy provozu na pozemních 
+komunikacích  změnit,  upravit,  doplnit,  popřípadě zrušit,  bude-li  si  to  vyžadovat  veřejný  zájem 
+nebo v případě, že dopravní značení bude umístěno v rozporu se stanovenými podmínkami. 
+ 
+ 
+stanovení  dopravního  značení  a  zařízení  nenahrazuje  povolení,  stanovisko,  posouzení,  případně  jiné 
+opatření dotčeného správního úřadu vyžadované zvláštními předpisy. 
+ 
+ 
+odůvodnění: 
+ 
+dne 9.12.2026 byla na úřad městské části praha 20, odbor dopravy doručena žádost o zvláštní užívání 
+pozemní  komunikace  ulice  božanovská  v praze  9  –  horních  počernicích  v rámci  umístění  jeřábu  pro 
+montáž mobilního domu. záborem dojde k uzavírce pozemní komunikace ulice božanovská (vozovky a 
+části chodníku) v úseku od křižovatky s ul. krahulčí po křižovatku s ul. na chvalce, a to dle situačního 
+plánu,  který  je  nedílnou  přílohou  tohoto  opatření  obecné  povahy.  úsek  ulice  bude  pro  vozidla  včetně 
+linek mhd uzavřen, pro pěší zůstane průchod zachován,  
+ 
+z důvodu  zajištění  bezpečnosti  provozu  na  pozemních  komunikacích  během  stavebních  prací  je  nutná 
+přechodná úprava provozu na pozemních komunikacích dle situačního plánu, který je nedílnou přílohou 
+tohoto opatření obecné povahy. tato úprava byla odsouhlasena správcem dotčených pozemních 
+komunikací a příslušným orgánem policie čr.  
+ 
+ 
+poučení: 
+ 
+opatření obecné povahy nabývá, v souladu s ustanovením § 77 odst. 5 zákona o provozu na pozemních 
+komunikacích,  účinnosti  pátým  dnem  po  dni  vyvěšení.  ve  smyslu  ustanovení  §  173  odst.  2  zákona  č. 
+500/2004  sb.,  správní  řád,  proti  opatření  obecné  povahy  nelze  podat  řádný  opravný  prostředek.  ve 
+smyslu ustanovení §101 a násl. soudního řádu správního je možný přezkum u soudu. 
+ 
+ 
+ 
+          
+mgr. milan hamouz 
+vedoucí odboru dopravy 
+ 
+elektronicky podepsáno 
+ 
+ 
+ 
+přílohy: situační plán s dopravním opatřením 
+ 
+ 
+obdrží: 
+- 
+žadatel – společnost hanyš – jeřábnické práce, s. r. o., ič: 27243460, zastoupená společností 
+centrum spz s.r.o., ič: 03791246, sídlem vršovická 466/62, 101 00  praha 10 – vršovice 
+- 
+správce dotčených komunikací: 
+o technická správa komunikací hl. m. prahy, a. s., ič: 03447286 
+o mč praha 20, odbor místního hospodářství 
+- 
+policie čr, křp hl. m. prahy, odbor služby dopravní policie, oddělení dopravního inženýrství 
+kongresová č. 1666/2, 140 00  praha 4 – nusle  
+ 
+spis: 
+- 
+úmč praha 20, odbor dopravy 
+ 
+ 
+oznámení bude vyvěšeno po dobu 15 dnů na úřední desce úřadu městské části praha 20 a též zveřejněno 
+způsobem umožňující dálkový přístup, a to na webových stránkách: http://www.pocernice.cz/. 
+
+" data-title="OOP - přechodná úprava provozu: ZUK - ul. Božanovská (jeřáb)" data-keywords="oop" data-attachment="2026-054723.pdf" data-text-row-id="text-174-42885471"><td>2026-12-29 21:35:07 +0100</td><td>42885471</td><td>OOP - přechodná úprava provozu: ZUK - ul. Božanovská (jeřáb)<span class='recent-badge'>Nedávno</span></td><td>oop</td><td>false</td><td></td><td>2026-054723.pdf</td><td><button onclick="toggle('text-174-42885471')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/42885471">odkaz</a></td></tr>
+<tr id="text-174-42885471" class="text-row" style="display:none"><td colspan="9"><pre>
+ 
+Bank. spojení: KB a.s. 
+č. ú.: 107-          /0100 
+Web: www.pocernice.cz  
+ 
+IČO:   00240192 
+DIČ: CZ00240192 
+Email: urad@pocernice.cz 
+ 
+Datová schránka: seibq29 
+Telefon: 271 071 611 
+Fax: 281 920 093 
+Městská část Praha 20 
+Úřad městské části Praha 20 
+Odbor dopravy  
+Jívanská 635, 193 00 Praha-Horní Počernice, tel. 271 071 611, fax 271 071 632 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+VEŘEJNÁ VYHLÁŠKA 
+ 
+Opatření obecné povahy  
+ 
+Úřad městské části Praha 20, Odbor dopravy, jako příslušný správní úřad podle ustanovení § 124 odst. 6 
+zákona č. 361/2000 Sb., o provozu na pozemních komunikacích a o změně některých zákonů, ve znění 
+pozdějších  předpisů,  (dále  také  „zákon  o  provozu  na  pozemních  komunikacích“)  a  obecně  závazné 
+vyhlášky  hl.  města  Prahy  č.  55/2000  Sb.,  kterou  se  vydává  Status  hl.  m.  Prahy,  ve  znění  pozdějších 
+předpisů,  na  základě  posouzení  žádosti  společnosti  Hanyš  –  Jeřábnické  práce,  s.  r.  o.,  IČ:  27243460, 
+zastoupené společností CENTRUM SPZ s.r.o., IČ: 03791246, sídlem Vršovická 466/62, 101 00  Praha 10 
+– Vršovice (dále také „žadatel“), o povolení zvláštního užívání pozemní komunikace ulice Božanovská, 
+které je spojeno s přechodnou úpravou provozu na pozemních komunikacích, podle ustanovení § 171 a 
+ustanovení § 173 odst. 1 zákona č. 500/2004 Sb., správní řád  
+ 
+vydává 
+ 
+dle ustanovení § 77 odst. 1 písm. c) a § 78 zákona o provozu na pozemních komunikacích, v souladu s 
+vyhláškou č. 294/2015 Sb., kterou se provádějí pravidla provozu na pozemních komunikacích, a dále se 
+souhlasem správců dotčených pozemních komunikací a příslušného orgánu Policie ČR 
+ 
+OPATŘENÍ OBECNÉ POVAHY – stanovení přechodné úpravy provozu v Praze 20,  
+na pozemních komunikacích dle situačního plánu, který je nedílnou součástí tohoto stanovení, 
+ 
+spočívající  v umístění  přechodného  svislého  dopravního  značení  a  dopravního  zařízení,  a  to  z důvodu 
+záboru části pozemní komunikace ul. Božanovská při umístění jeřábu v rámci montáže mobilního domu, 
+za níže uvedených podmínek pro realizaci: 
+ 
+1. Osazení  dopravního  značení  a  zařízení  bude  provedeno  v souladu  s odsouhlasenou  situací  od 
+Policie  České  republiky,  Krajského  ředitelství  Policie  hlavního  města  Prahy,  Odboru  služby 
+dopravní policie (č.j.: KRPA-400138-1/ČJ-2026-0000DŽ) a dle zásad TP 65, TP 66 a vyhláškou 
+č.  294/2015  Sb.,  kterou  se  provádějí  pravidla  provozu  na  pozemních  komunikacích,  zejména 
+v detailech, které neobsahuje předložená dokumentace. 
+2. Dopravní značení a zařízení musí být v základní velikosti, v reflexním provedení dle ČSN-EN a 
+bude  osazeno  na  odpovídajících  nosičích.  Umístěním  dopravního  značení  nesmí  být  narušeno 
+vnímání dopravní situace.  
+3. Trvalé dopravní značení, které je v rozporu s přechodným dopravním značením bude překryto a 
+po ukončení záboru uvedeno do původního stavu. 
+4. Kvůli  umístění  jeřábu  bude  pro  vozidla  omezeno  obecné  užívání  pozemní  komunikace  ulice 
+Božanovská, objízdná trasa povede ulicemi Vysokovská – Spojenců a v opačném směru Spojenců 
+– Březovická. Průchod pro pěší zůstane zachován.  
+5. Objízdná  trasa  pro  autobusové  linky  povede  ulicemi  Vysokovská  –  Jeřická  –  Domkovská  a 
+v opačném směru Domkovská – Jeřická – Khodlova, přičemž zastávky MHD na ul. Božanovská 
+(Krahulčí, Svépravice) budou zrušeny bez náhrady, namísto toho budou linky na objízdné trase 
+využívat stávající zastávky jiných linek. 
+6. Žadatel  je  povinen  po  dobu  trvání  přechodné  úpravy  provozu  zajišťovat  průběžnou  kontrolu  a 
+údržbu dopravního značení a zařízení tak, aby bylo v řádném stavu a neohrožovalo bezpečnost 
+silničního provozu. 
+Spis. zn.: 
+Č.j.: 
+Vyřizuje: 
+V Praze dne 
+SZ MCP20             
+MCP20            /OD/Vrb 
+Bc. Eva Vrbová 
+          
+28.12.2026 
+
+Č.j. MCP20            /OD/Vrb 
+str. 2 
+ 
+7. Termín instalace dopravního značení a zařízení: 17.1.2027 (1 den) 
+8. Úřad městské části Praha 20, Odbor dopravy může toto stanovení úpravy provozu na pozemních 
+komunikacích  změnit,  upravit,  doplnit,  popřípadě zrušit,  bude-li  si  to  vyžadovat  veřejný  zájem 
+nebo v případě, že dopravní značení bude umístěno v rozporu se stanovenými podmínkami. 
+ 
+ 
+Stanovení  dopravního  značení  a  zařízení  nenahrazuje  povolení,  stanovisko,  posouzení,  případně  jiné 
+opatření dotčeného správního úřadu vyžadované zvláštními předpisy. 
+ 
+ 
+Odůvodnění: 
+ 
+Dne 9.12.2026 byla na Úřad městské části Praha 20, Odbor dopravy doručena žádost o zvláštní užívání 
+pozemní  komunikace  ulice  Božanovská  v Praze  9  –  Horních  Počernicích  v rámci  umístění  jeřábu  pro 
+montáž mobilního domu. Záborem dojde k uzavírce pozemní komunikace ulice Božanovská (vozovky a 
+části chodníku) v úseku od křižovatky s ul. Krahulčí po křižovatku s ul. Na Chvalce, a to dle situačního 
+plánu,  který  je  nedílnou  přílohou  tohoto  opatření  obecné  povahy.  Úsek  ulice  bude  pro  vozidla  včetně 
+linek MHD uzavřen, pro pěší zůstane průchod zachován,  
+ 
+Z důvodu  zajištění  bezpečnosti  provozu  na  pozemních  komunikacích  během  stavebních  prací  je  nutná 
+přechodná úprava provozu na pozemních komunikacích dle situačního plánu, který je nedílnou přílohou 
+tohoto opatření obecné povahy. Tato úprava byla odsouhlasena správcem dotčených pozemních 
+komunikací a příslušným orgánem Policie ČR.  
+ 
+ 
+Poučení: 
+ 
+Opatření obecné povahy nabývá, v souladu s ustanovením § 77 odst. 5 zákona o provozu na pozemních 
+komunikacích,  účinnosti  pátým  dnem  po  dni  vyvěšení.  Ve  smyslu  ustanovení  §  173  odst.  2  zákona  č. 
+500/2004  Sb.,  správní  řád,  proti  opatření  obecné  povahy  nelze  podat  řádný  opravný  prostředek.  Ve 
+smyslu ustanovení §101 a násl. soudního řádu správního je možný přezkum u soudu. 
+ 
+ 
+ 
+          
+Mgr. Milan Hamouz 
+vedoucí odboru dopravy 
+ 
+elektronicky podepsáno 
+ 
+ 
+ 
+Přílohy: Situační plán s dopravním opatřením 
+ 
+ 
+Obdrží: 
+- 
+Žadatel – společnost Hanyš – Jeřábnické práce, s. r. o., IČ: 27243460, zastoupená společností 
+CENTRUM SPZ s.r.o., IČ: 03791246, sídlem Vršovická 466/62, 101 00  Praha 10 – Vršovice 
+- 
+Správce dotčených komunikací: 
+o Technická správa komunikací hl. m. Prahy, a. s., IČ: 03447286 
+o MČ Praha 20, Odbor místního hospodářství 
+- 
+Policie ČR, KŘP hl. m. Prahy, Odbor služby dopravní policie, oddělení dopravního inženýrství 
+Kongresová č. 1666/2, 140 00  Praha 4 – Nusle  
+ 
+Spis: 
+- 
+ÚMČ Praha 20, Odbor dopravy 
+ 
+ 
+Oznámení bude vyvěšeno po dobu 15 dnů na úřední desce Úřadu městské části Praha 20 a též zveřejněno 
+způsobem umožňující dálkový přístup, a to na webových stránkách: http://www.pocernice.cz/. 
+
+</pre><br><button onclick="toggle('text-174-42885471')">Zpět</button></td></tr>
 </table>
 <h2>Dashboard 175 Praha 21</h2>
 <table id="table-175" class="sortable" data-asc="false" border=1 cellpadding=6>
@@ -1615327,82 +1615629,6 @@ Obdrží :
  
 
 </pre><br><button onclick="toggle('text-1043-23553586')">Zpět</button></td></tr>
-<tr style="font-weight:bold" data-created-at="2026-05-18 16:16:52 +0200" data-relevance="false" data-text="veřejná vyhláška – oop, stanovení místní úpravy provozu na pozemních komunikacích ulice baštěcká v k. ú. předboj a k . ú. bašť 
-u
-redboj
-u kůlen
-a umí
-v4 -vodicí čára
-navazující na stávající í„m
-s)
-ra
-kant- 161 by -0006
-policie čes e redushky
-krajské ředitelství policie
-středočeského kraje
-dopravní inspektorát praha venkov-východ
-“17 praha 9 - vinoř, mladobolesvavská 38
-p
-p ředi m 2m
-|
-(přeo0g7] e
-v4 -vodicí čára
-5-
-bh
-n4
-k
-| s
-(on 15 san
-v v2b- podélná čára
-ec přerušovaná
-legenda
-stávající svislé dopravní značení
-navrhované svislé dopravní značení
-název: návrh dopravního značení na účelové datum:
-komunikaci baštecké v katastru obce předboj 25. 03. 2026
-zpracovatelé: obec předboj, formát:
-„ doc. ing. josef kocourek, ph.d. a4 mor dagmar horeválové mr, degrmar horevaová
-13;:02029 seč
-
-" data-title="Veřejná vyhláška – OOP, stanovení místní úpravy provozu na pozemních komunikacích ulice Baštěcká v k. ú. Předboj a k . ú. Bašť" data-keywords="oop" data-attachment="DIO mapa" data-text-row-id="text-1043-25504235"><td>2026-05-18 16:16:52 +0200</td><td>25504235</td><td>Veřejná vyhláška – OOP, stanovení místní úpravy provozu na pozemních komunikacích ulice Baštěcká v k. ú. Předboj a k . ú. Bašť<span class='recent-badge'>Nedávno</span></td><td>oop</td><td>false</td><td></td><td>DIO mapa</td><td><button onclick="toggle('text-1043-25504235')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/25504235">odkaz</a></td></tr>
-<tr id="text-1043-25504235" class="text-row" style="display:none"><td colspan="9"><pre>
-U
-redboj
-U Kůlen
-A umí
-V4 -Vodicí čára
-navazující na stávající Í„M
-s)
-ra
-kant- 161 by -0006
-POLICIE ČES E REDUSHKY
-KRAJSKÉ ŘEDITELSTVÍ POLICIE
-STŘEDOČESKÉHO KRAJE
-DOPRAVNÍ INSPEKTORÁT PRAHA VENKOV-VÝCHOD
-“17 PRAHA 9 - VINOŘ, MLADOBOLESVAVSKÁ 38
-P
-p ředi M 2m
-|
-(Přeo0g7] E
-V4 -Vodicí čára
-5-
-bh
-n4
-k
-| s
-(ON 15 SAN
-V V2b- Podélná čára
-EC přerušovaná
-Legenda
-Stávající svislé dopravní značení
-Navrhované svislé dopravní značení
-Název: Návrh dopravního značení na účelové Datum:
-komunikaci Baštecké v katastru obce Předboj 25. 03. 2026
-Zpracovatelé: Obec Předboj, Formát:
-„ doc. Ing. Josef Kocourek, Ph.D. A4 Mor Dagmar Horeválové Mr, Degrmar Horevaová
-13;:02029 SEČ
-
-</pre><br><button onclick="toggle('text-1043-25504235')">Zpět</button></td></tr>
 <tr style="font-weight:bold" data-created-at="2026-05-18 21:00:25 +0200" data-relevance="false" data-text="vv_ omezení užívání pitné vody oop 
 městský úřad brandýs nad labem-stará boleslav    
 masarykovo náměstí 1/6 
@@ -1877005,6 +1877231,436 @@ BUDE DOPLNĚNO.
  
 
 </pre><br><button onclick="toggle('text-1043-42860082')">Zpět</button></td></tr>
+<tr style="font-weight:bold" data-created-at="2026-12-30 04:17:33 +0100" data-relevance="false" data-text="oop - oop - stanovení přechodné úpravy provozu obecnými a vybranými schématy na silnicích ii. a iii. třídy pro rok 2027 
+městský úřad v říčanech
+masarykovo náměstí 53/40 | 251 01 říčany
+tel.: +420 323 618 111 | fax: +420 323 603 734 | e-mail: podatelna©ricany.cz | www.ricany.cz
+vaše značka/ze dne:
+spis. znak.:            -murl“
+č.e.:            ,“
+čji            -muri/osad/2003
+útvar měú: odbor správních agend a dopravy dle rozdělovníku
+vyřizuje: lukáš kopecký
+telefon (linka): 274
+e-mail: lukas.kopeckyaricany.cz
+v říčanech dne: 22.12.2026
+veřejná vyhláška
+opatření obecné povahy
+stanovení přechodné úpravy provozu obecnými a vybranými schématy na
+silnicích ii. a 111. třídy pro rok 2027
+městský úřad říčany, odbor správních agend a dopravy, jako místně příslušný obecní úřad obce s
+rozšířenou působností podle ustanovení $ 124 odst. 6 zákona č. 361/2000 sb., o provozu na pozemních
+komunikacích a o změnách některých zákonů (zákon o silničním provozu), ve znění pozdějších předpisů
+(dále jen „zákon o silničním provozu“), na základě podnětu, kterou podala společnost zkp kladno,
+s.r.o., vinařice 669, 273 07 vinařice, ičo: 47545445, dne 22. 10. 2026, a po souhlasu dotčeného orgánu
+policie české republiky, krajského ředitelství policie středočeského kraje, územního odboru praha
+venkov — jih, dopravního inspektorátu, ze dne 17.12.2026 , v souladu s 8 77 odst. 1 písm. c) a odst. 4
+zákona o silničním provozu a podle $ 171 a násl. zákona č. 500/2004 sb., správní řád, ve znění
+pozdějších předpisů,
+stanovuje
+přechodnou úpravu provozu pro vybrané nebo opakované činnosti spojené se správou, údržbou a
+opravami pozemních komunikací na silnicích ii. a iii. třídy ve správním obvodu obce s rozšířenou
+působností říčany, ksús, csm oblast velké popovice a říčany
+dle obecných schémat z tp 66:
+« © obecnými schématy č. b/1, b/2, b/3, b/4, b/5.1, b/5.2, b/6, b/7, b/8, b/14.2, b/14.3,
+© strana1z5
+
+b/24, b/25.1 dle části b technických podmínek
+tp 66 — označení pracovních míst v obci
+obecnými schématy č. c/1, c/2, c/3, c/4, c/5, c/6, c/7, c/11, c/12, c/13, c/14 dle
+části c technických podmínek tp 66— označení pracovních míst mimo obec
+pracovní místo může být doplněno o dza 8,a17,e4
+důvod: zajištění bezpečnosti a plynulosti provozu pro vybrané nebo opakované činností, spojené se
+správou, údržbou a opravami pozemních komunikací
+platnost stanovení: 1. 1. 2027 — 31. 12. 2027
+odpovědná osoba: zdeněk šnajdr, telefonní spojení: 606 770 877, cestmistr, zkp kladno, s.r.o.,
+vinařiice 669, 273 07 vinařice
+podmínky stanovení přechodné úpravy provozu:
+=
+6.
+. trvání přechodné úpravy provozu: 1. 1. 2027 — 31. 12. 2027.
+dopravní značení a dopravní zařízení musí být provedeny a umístěny v souladu s vyhláškou č.
+294/2015 sb., ve znění pozdějších předpisů, normou čsn en 12899-1 a zásadami pro
+označování pracovních míst na pozemních komunikacích (tp 66).
+při označování pracovních míst smí být použita obecná schémata z tp 66 a uvedená v tomto
+opatření obecné povahy. jakékoliv odchylky od těchto schémat nebo jiný rozsah dopravního
+značení podléhají samostatnému stanovení přechodné úpravy provozu. použitá schémata
+mohou být doplněna o dza 8,a17ae4
+žadatel, resp. prováděcí firma, musí ohlásit odboru dopravy — silničnímu správnímu úřadu
+městského úřadu říčany s minimálním předstihem 3 pracovních dní zahájení opakované
+činnosti vykonávané podle tohoto ustanovení. v oznámení bude minimálně uvedeno:
+© © specifikace činnosti, která bude na silnici ii. a iii. třídy prováděna,
+e | termín provádění opakované činnosti,
+© © místo použití schématu (tj. označení silnice, kilometráž a katastrální území obce),
+e © označení použitého schématu
+© identifikační údaje osoby, která bude činnost provádět (název, sídlo, ičo, jméno,
+příjmení a telefon osoby zodpovědné za provádění konkrétní činnosti),
+e identifikační údaje osoby včetně telefonnímu kontaktu zodpovědné za instalaci a
+údržbu dopravního značení
+žadatel, resp. prováděcí firma, musí zadat do aplikace http://ijsu.jsdi.cz národního dopravního
+informačního centra, se sídlem slovenská 1142/7, 702 00 ostrava — přívoz, omezení provozu a
+jeho skutečnou dobu. správce, resp. prováděcí firma musí být před osazením přechodné úpravy
+provozu schopna prokázat, že prostřednictvím aplikace zveřejnil omezení provozu.
+toto stanovení přechodné úpravy provozu lze využít, pokud bude odboru dopravy—
+silničnímu správnímu úřadu městského úřadu říčany řádně tj. zejména včas, nahlášeno
+použití schématu, omezení provozu bude zadáno do shora uvedené aplikace, a ze strany
+strana2z5
+
+měú říčany odboru správních agend a dopravy nebude vysloven nesouhlas s využitím tohoto
+stanovení a dále při splnění podmínek uvedených níže.
+ohlášená činnost musí být započata a ukončena v průběhu jednoho kalendářního dne.
+8. schéma lze použít, budou-li zároveň splněny následující podmínky:
+10.
+11.
+12.
+13.
+14.
+15;
+16.
+© | ohlášená činnost bude ve stejném úseku prováděna max. 2 po sobě jdoucí dny,
+dopravní značení a zařízení musí být umístěno v souladu s podmínkou iv. tohoto
+stanovení,
+© | délka uzavřeného úseku nepřesáhne 100 m,
+© | vuzavřeném úseku se nesmí nacházet autobusová zastávka,
+e © nesmí být omezeno právo využívání sjezdu na sousední nemovitosti či nesmí být
+uzavřena křižovatka.
+organizování, zabezpečení dopravních omezení a umístění přechodného dopravního značení
+je povinen zajistit žadatel nebo jím pověřená osoba a na vyzvání příslušného silničního
+správního úřadu nebo policie čr neprodleně poskytnout informace o důvodech a rozsahu
+dopravního omezení.
+dopravní značení a zařízení musí být po celou dobu prací viditelné z dostatečné vzdálenosti,
+udržováno ve funkčním stavu (čistotě), správně umístěno, nesmí být překryto zelení, sloupy,
+reklamním zařízením apod. a musí být zabezpečeno tak, aby vlivem povětrnostních podmínek
+nebo provozu nedocházelo k jeho deformaci, posunutí, pootočení apod. musí být umístěno
+tak, aby netvořilo překážku rozhledových poměrů, a nesmí zasahovat do průjezdního profilu
+komunikace. bezprostředně po dokončení prací bude přechodné dopravní značení ihned
+odstraněno a případně zakryté stávající značení uvedeno do původního stavu.
+zastavovat vozidla nebo řídit provoz při pracích na pozemní komunikaci smí pouze osoby k
+tomu oprávněné podle $ 79 odst. 1 písm. f) a j) zákona o silničním provozu, (osoby pověřené
+správcem pozemní komunikace a proškolené osoby). tyto osoby jsou povinny dodržovat
+ustanovení $ 79 uvedeného zákona (zejména být náležitě ustrojeny a vybaveny předepsaným
+oděvem a zastavovacím terčem). po celou dobu provádění prací musí být zajištěn bezpečný a
+plynulý průjezd vozidlům integrovaného záchranného systému.
+omezení silničního provozu v místech prací smí být pouze částečné, bez odklonu dopravy na
+jinou komunikaci (bez objížďky), kdy musí vždy zůstat alespoň jeden jízdní pruh plně průjezdný.
+vedení provozu v oblasti pracovního místa musí být pro účastníky silničního provozu včas
+rozeznatelné, jednoznačně pochopitelné a bezpečné.
+s pracemi, pro něž je pracovní místo zřizováno, smí být započato teprve poté, co je již
+instalováno veškeré stanovené dopravní značení, světelné signály a dopravní zařízení.
+pokud je to možné, provádí se práce spojené s označením pracovního místa v době nízkých
+intenzit provozu, tj. mimo dopravní špičky.
+při pracích spojených s označením pracovního místa musí být zajištěna bezpečnost osob
+vykonávajících tyto práce i bezpečnost silničního provozu.
+strana3z5
+
+17. v případě nesouladu stávajícího dopravního značení s přechodným dopravním značením musí
+být dočasná neplatnost stávající značky vyznačena jejím přeškrtnutím páskou s oranžovo-
+červeným pruhem o šířce min. 50 mm z retro reflexního materiálu (třídy min. r1 dle čsn en
+12899-1) tak, aby při jejím odstranění nedošlo k poškození činné plochy značky nebo zakrytím.
+tímto způsobem nelze zrušit platnost dopravní značky upravující přednost, kterou je v případě
+nesouladu nutné zcela zakrýt.
+18. nedodržení podmínek tohoto stanovení může být důvodem pro neudělení souhlasu
+s využitím tohoto stanovení pro další nahlašované činnosti a následný postih, jakožto
+přestupku dle ust, $ 42b zákona o pozemních komunikacích
+odůvodnění:
+žadatel podal dne 22. 10. 2026 podnět o stanovení přechodné úpravy provozu pro vybrané a
+opakované činnosti spojené se správou a údržbou pozemních komunikací na silnicích ii. a iii. třídy ve
+správním obvodu obce s rozšířenou působností říčany. návrh obecných schémat dopravního značení
+byl projednán s dotčeným orgánem policie české republiky, krajským ředitelstvím policie
+středočeského kraje, územním odborem praha venkov — jih, dopravním inspektorátem, který k němu
+dal souhlas dne 17.12.2026. správní úřad podnět posoudil z hlediska bezpečnosti a plynulosti silničního
+provozu a shledal, že stanovení přechodné úpravy provozu je vhodné pro bezpečné provádění
+vybraných a opakovaných činností, spojených se správou, údržbou a opravami pozemních komunikací.
+podle 8 77 odst. 4 a 5 zákona o silničním provozu se při stanovení přechodné úpravy provozu
+nedoručuje návrh opatření obecné povahy a nevyzývají se dotčené osoby k podání připomínek nebo
+námitek.
+poučení:
+proti opatření obecné povahy nelze dle ust. $ 173 odst. 2 správního řádu podat opravný prostředek.
+opatření obecné povahy nabývá dle 8 77 odst. 5 zákona o silničním provozu účinnosti pátým dnem po
+dni vyvěšení veřejné vyhlášky. městský úřad říčany, odbor správních agend a dopravy, si vyhrazuje
+právo toto stanovení změnit nebo doplnit, jestliže to bude vyžadovat změna silničního provozu nebo
+veřejný zájem.
+lukáš kopecký
+oprávněná úřední osoba
+„otisk úředního razítka“
+rozdělovník — obdrží:
+zkp kladno, s.r.o., vinařice 669, 273 07 vinařice
+policie čr křpsk di praha venkov — jih
+ksús středočeského kraje
+strana4z5
+
+s žádostí o zveřejnění na úřední desce:
+město říčany,
+obec babice
+obec březí
+obec černé voděrady
+obec čestlice
+obec dobřejovice
+obec doubek
+obec herink
+obec hrusice
+obec jevany
+obec kaliště
+obec kamenice
+obec klokočná
+obec konojedy
+obec kostelec nad černými lesy
+obec kostelec u křížků
+obec kozojedy
+obec křenice
+obec křížkový újezdec
+obec kunice
+obec louňovice
+obec mirošovice
+obec mnichovice
+obec modletice
+obec mukařov
+obec nučice
+obec nupaky
+obec oleška
+obec ondřejov
+obec oplany
+obec pětihosty
+obec petříkov
+obec popovičky
+obec prusice
+obec radějovice
+obec říčany
+obec senohraby
+obec sluštice
+obec stránčice
+obec struhařov
+obec stříbrná skalice
+obec sulice
+obec světice
+obec svojetice
+obec štíhlice
+obec tehov
+obec tehovec
+obec velké popovice
+obec vlkančice
+obec všestary
+obec výžerky
+obec vyžlovka
+obec zvánovice
+strana5z5
+
+" data-title="OOP - OOP - stanovení přechodné úpravy provozu obecnými a vybranými schématy na silnicích II. a III. třídy pro rok 2027" data-keywords="oop" data-attachment="OOP - stanovení přechodné úpravy provozu obecnými a vybranými schématy na silnicích II. a III. třídy pro rok 2027" data-text-row-id="text-1043-42905497"><td>2026-12-30 04:17:33 +0100</td><td>42905497</td><td>OOP - OOP - stanovení přechodné úpravy provozu obecnými a vybranými schématy na silnicích II. a III. třídy pro rok 2027<span class='recent-badge'>Nedávno</span></td><td>oop</td><td>false</td><td></td><td>OOP - stanovení přechodné úpravy provozu obecnými a vybranými schématy na silnicích II. a III. třídy pro rok 2027</td><td><button onclick="toggle('text-1043-42905497')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/42905497">odkaz</a></td></tr>
+<tr id="text-1043-42905497" class="text-row" style="display:none"><td colspan="9"><pre>
+MĚSTSKÝ ÚŘAD V ŘÍČANECH
+Masarykovo náměstí 53/40 | 251 01 Říčany
+tel.: +420 323 618 111 | fax: +420 323 603 734 | e-mail: podatelna©ricany.cz | www.ricany.cz
+Vaše značka/ze dne:
+Spis. znak.:            -MURL“
+Č.e.:            ,“
+čji            -MURI/OSAD/2003
+Útvar MěÚ: Odbor správních agend a dopravy Dle rozdělovníku
+Vyřizuje: Lukáš Kopecký
+Telefon (linka): 274
+E-mail: lukas.kopeckyAricany.cz
+V Říčanech dne: 22.12.2026
+VEŘEJNÁ VYHLÁŠKA
+OPATŘENÍ OBECNÉ POVAHY
+STANOVENÍ PŘECHODNÉ ÚPRAVY PROVOZU OBECNÝMI A VYBRANÝMI SCHÉMATY NA
+SILNICÍCH II. A 111. TŘÍDY PRO ROK 2027
+Městský úřad Říčany, odbor správních agend a dopravy, jako místně příslušný obecní úřad obce s
+rozšířenou působností podle ustanovení $ 124 odst. 6 zákona č. 361/2000 Sb., o provozu na pozemních
+komunikacích a o změnách některých zákonů (zákon o silničním provozu), ve znění pozdějších předpisů
+(dále jen „zákon o silničním provozu“), na základě podnětu, kterou podala společnost ZKP Kladno,
+s.r.o., Vinařice 669, 273 07 Vinařice, IČO: 47545445, dne 22. 10. 2026, a po souhlasu dotčeného orgánu
+Policie České republiky, Krajského ředitelství policie Středočeského kraje, územního odboru Praha
+venkov — JIH, dopravního inspektorátu, ze dne 17.12.2026 , v souladu s 8 77 odst. 1 písm. c) a odst. 4
+zákona o silničním provozu a podle $ 171 a násl. zákona č. 500/2004 Sb., správní řád, ve znění
+pozdějších předpisů,
+stanovuje
+přechodnou úpravu provozu pro vybrané nebo opakované činnosti spojené se správou, údržbou a
+opravami pozemních komunikací na silnicích II. a III. třídy ve správním obvodu obce s rozšířenou
+působností Říčany, KSÚS, CSM oblast Velké Popovice a Říčany
+dle obecných schémat z TP 66:
+« © Obecnými schématy č. B/1, B/2, B/3, B/4, B/5.1, B/5.2, B/6, B/7, B/8, B/14.2, B/14.3,
+© Strana1z5
+
+B/24, B/25.1 dle části B Technických podmínek
+TP 66 — označení pracovních míst v obci
+Obecnými schématy č. C/1, C/2, C/3, C/4, C/5, C/6, C/7, C/11, C/12, C/13, C/14 dle
+části C Technických podmínek TP 66— označení pracovních míst mimo obec
+Pracovní místo může být doplněno o DZA 8,A17,E4
+Důvod: Zajištění bezpečnosti a plynulosti provozu pro vybrané nebo opakované činností, spojené se
+správou, údržbou a opravami pozemních komunikací
+Platnost stanovení: 1. 1. 2027 — 31. 12. 2027
+Odpovědná osoba: Zdeněk Šnajdr, telefonní spojení: 606 770 877, cestmistr, ZKP Kladno, s.r.o.,
+Vinařiice 669, 273 07 Vinařice
+Podmínky stanovení přechodné úpravy provozu:
+=
+6.
+. Trvání přechodné úpravy provozu: 1. 1. 2027 — 31. 12. 2027.
+Dopravní značení a dopravní zařízení musí být provedeny a umístěny v souladu s vyhláškou č.
+294/2015 Sb., ve znění pozdějších předpisů, normou ČSN EN 12899-1 a Zásadami pro
+označování pracovních míst na pozemních komunikacích (TP 66).
+Při označování pracovních míst smí být použita obecná schémata z TP 66 a uvedená v tomto
+opatření obecné povahy. Jakékoliv odchylky od těchto schémat nebo jiný rozsah dopravního
+značení podléhají samostatnému stanovení přechodné úpravy provozu. Použitá schémata
+mohou být doplněna o DZA 8,A17aE4
+Žadatel, resp. prováděcí firma, musí ohlásit odboru dopravy — silničnímu správnímu úřadu
+Městského úřadu Říčany s minimálním předstihem 3 pracovních dní zahájení opakované
+činnosti vykonávané podle tohoto ustanovení. V oznámení bude minimálně uvedeno:
+© © specifikace činnosti, která bude na silnici II. a III. třídy prováděna,
+e | termín provádění opakované činnosti,
+© © místo použití schématu (tj. označení silnice, kilometráž a katastrální území obce),
+e © označení použitého schématu
+© identifikační údaje osoby, která bude činnost provádět (název, sídlo, IČO, jméno,
+příjmení a telefon osoby zodpovědné za provádění konkrétní činnosti),
+e identifikační údaje osoby včetně telefonnímu kontaktu zodpovědné za instalaci a
+údržbu dopravního značení
+Žadatel, resp. prováděcí firma, musí zadat do aplikace http://ijsu.jsdi.cz národního dopravního
+informačního centra, se sídlem Slovenská 1142/7, 702 00 Ostrava — Přívoz, omezení provozu a
+jeho skutečnou dobu. Správce, resp. prováděcí firma musí být před osazením přechodné úpravy
+provozu schopna prokázat, že prostřednictvím aplikace zveřejnil omezení provozu.
+Toto stanovení přechodné úpravy provozu lze využít, pokud bude odboru dopravy—
+silničnímu správnímu úřadu Městského úřadu Říčany řádně tj. zejména včas, nahlášeno
+použití schématu, omezení provozu bude zadáno do shora uvedené aplikace, a ze strany
+Strana2z5
+
+MěÚ Říčany odboru správních agend a dopravy nebude vysloven nesouhlas s využitím tohoto
+stanovení a dále při splnění podmínek uvedených níže.
+Ohlášená činnost musí být započata a ukončena v průběhu jednoho kalendářního dne.
+8. Schéma lze použít, budou-li zároveň splněny následující podmínky:
+10.
+11.
+12.
+13.
+14.
+15;
+16.
+© | ohlášená činnost bude ve stejném úseku prováděna max. 2 po sobě jdoucí dny,
+dopravní značení a zařízení musí být umístěno v souladu s podmínkou IV. tohoto
+stanovení,
+© | délka uzavřeného úseku nepřesáhne 100 m,
+© | vuzavřeném úseku se nesmí nacházet autobusová zastávka,
+e © nesmí být omezeno právo využívání sjezdu na sousední nemovitosti či nesmí být
+uzavřena křižovatka.
+Organizování, zabezpečení dopravních omezení a umístění přechodného dopravního značení
+je povinen zajistit žadatel nebo jím pověřená osoba a na vyzvání příslušného silničního
+správního úřadu nebo Policie ČR neprodleně poskytnout informace o důvodech a rozsahu
+dopravního omezení.
+Dopravní značení a zařízení musí být po celou dobu prací viditelné z dostatečné vzdálenosti,
+udržováno ve funkčním stavu (čistotě), správně umístěno, nesmí být překryto zelení, sloupy,
+reklamním zařízením apod. a musí být zabezpečeno tak, aby vlivem povětrnostních podmínek
+nebo provozu nedocházelo k jeho deformaci, posunutí, pootočení apod. Musí být umístěno
+tak, aby netvořilo překážku rozhledových poměrů, a nesmí zasahovat do průjezdního profilu
+komunikace. Bezprostředně po dokončení prací bude přechodné dopravní značení ihned
+odstraněno a případně zakryté stávající značení uvedeno do původního stavu.
+Zastavovat vozidla nebo řídit provoz při pracích na pozemní komunikaci smí pouze osoby k
+tomu oprávněné podle $ 79 odst. 1 písm. f) a j) zákona o silničním provozu, (osoby pověřené
+správcem pozemní komunikace a proškolené osoby). Tyto osoby jsou povinny dodržovat
+ustanovení $ 79 uvedeného zákona (zejména být náležitě ustrojeny a vybaveny předepsaným
+oděvem a zastavovacím terčem). Po celou dobu provádění prací musí být zajištěn bezpečný a
+plynulý průjezd vozidlům integrovaného záchranného systému.
+Omezení silničního provozu v místech prací smí být pouze částečné, bez odklonu dopravy na
+jinou komunikaci (bez objížďky), kdy musí vždy zůstat alespoň jeden jízdní pruh plně průjezdný.
+Vedení provozu v oblasti pracovního místa musí být pro účastníky silničního provozu včas
+rozeznatelné, jednoznačně pochopitelné a bezpečné.
+S pracemi, pro něž je pracovní místo zřizováno, smí být započato teprve poté, co je již
+instalováno veškeré stanovené dopravní značení, světelné signály a dopravní zařízení.
+Pokud je to možné, provádí se práce spojené s označením pracovního místa v době nízkých
+intenzit provozu, tj. mimo dopravní špičky.
+Při pracích spojených s označením pracovního místa musí být zajištěna bezpečnost osob
+vykonávajících tyto práce i bezpečnost silničního provozu.
+Strana3z5
+
+17. V případě nesouladu stávajícího dopravního značení s přechodným dopravním značením musí
+být dočasná neplatnost stávající značky vyznačena jejím přeškrtnutím páskou s oranžovo-
+červeným pruhem o šířce min. 50 mm z retro reflexního materiálu (třídy min. R1 dle ČSN EN
+12899-1) tak, aby při jejím odstranění nedošlo k poškození činné plochy značky nebo zakrytím.
+Tímto způsobem nelze zrušit platnost dopravní značky upravující přednost, kterou je v případě
+nesouladu nutné zcela zakrýt.
+18. Nedodržení podmínek tohoto stanovení může být důvodem pro neudělení souhlasu
+s využitím tohoto stanovení pro další nahlašované činnosti a následný postih, jakožto
+přestupku dle ust, $ 42b zákona o pozemních komunikacích
+Odůvodnění:
+Žadatel podal dne 22. 10. 2026 podnět o stanovení přechodné úpravy provozu pro vybrané a
+opakované činnosti spojené se správou a údržbou pozemních komunikací na silnicích II. a III. třídy ve
+správním obvodu obce s rozšířenou působností Říčany. Návrh obecných schémat dopravního značení
+byl projednán s dotčeným orgánem Policie České republiky, Krajským ředitelstvím policie
+Středočeského kraje, územním odborem Praha venkov — JIH, dopravním inspektorátem, který k němu
+dal souhlas dne 17.12.2026. Správní úřad podnět posoudil z hlediska bezpečnosti a plynulosti silničního
+provozu a shledal, že stanovení přechodné úpravy provozu je vhodné pro bezpečné provádění
+vybraných a opakovaných činností, spojených se správou, údržbou a opravami pozemních komunikací.
+Podle 8 77 odst. 4 a 5 zákona o silničním provozu se při stanovení přechodné úpravy provozu
+nedoručuje návrh opatření obecné povahy a nevyzývají se dotčené osoby k podání připomínek nebo
+námitek.
+Poučení:
+Proti opatření obecné povahy nelze dle ust. $ 173 odst. 2 správního řádu podat opravný prostředek.
+Opatření obecné povahy nabývá dle 8 77 odst. 5 zákona o silničním provozu účinnosti pátým dnem po
+dni vyvěšení veřejné vyhlášky. Městský úřad Říčany, odbor správních agend a dopravy, si vyhrazuje
+právo toto stanovení změnit nebo doplnit, jestliže to bude vyžadovat změna silničního provozu nebo
+veřejný zájem.
+Lukáš Kopecký
+oprávněná úřední osoba
+„otisk úředního razítka“
+Rozdělovník — obdrží:
+ZKP Kladno, s.r.o., Vinařice 669, 273 07 Vinařice
+Policie ČR KŘPSK DI Praha venkov — JIH
+KSÚS Středočeského kraje
+Strana4z5
+
+S žádostí o zveřejnění na úřední desce:
+Město Říčany,
+Obec Babice
+Obec Březí
+Obec Černé Voděrady
+Obec Čestlice
+Obec Dobřejovice
+Obec Doubek
+Obec Herink
+Obec Hrusice
+Obec Jevany
+Obec Kaliště
+Obec Kamenice
+Obec Klokočná
+Obec Konojedy
+Obec Kostelec nad Černými lesy
+Obec Kostelec u Křížků
+Obec Kozojedy
+Obec Křenice
+Obec Křížkový Újezdec
+Obec Kunice
+Obec Louňovice
+Obec Mirošovice
+Obec Mnichovice
+Obec Modletice
+Obec Mukařov
+Obec Nučice
+Obec Nupaky
+Obec Oleška
+Obec Ondřejov
+Obec Oplany
+Obec Pětihosty
+Obec Petříkov
+Obec Popovičky
+Obec Prusice
+Obec Radějovice
+Obec Říčany
+Obec Senohraby
+Obec Sluštice
+Obec Stránčice
+Obec Struhařov
+Obec Stříbrná Skalice
+Obec Sulice
+Obec Světice
+Obec Svojetice
+Obec Štíhlice
+Obec Tehov
+Obec Tehovec
+Obec Velké Popovice
+Obec Vlkančice
+Obec Všestary
+Obec Výžerky
+Obec Vyžlovka
+Obec Zvánovice
+Strana5z5
+
+</pre><br><button onclick="toggle('text-1043-42905497')">Zpět</button></td></tr>
 </table>
 <h2>Dashboard 1044 Okres Praha-západ</h2>
 <table id="table-1044" class="sortable" data-asc="false" border=1 cellpadding=6>
@@ -2024076,284 +2024732,6 @@ sídlo: Zborovská č. p. 13, 150 00 Praha 5
 
 </pre><br><button onclick="toggle('text-1044-39221658')">Zpět</button></td></tr>
 <tr style="font-weight:bold" data-created-at="2026-11-15 00:05:34 +0100" data-relevance="false" data-text="úřad pro civilní letectví - návrh oop - ochranné pásmo leteckého radiového zaměřovače vdf pa100 letiště praha (lkpr) " data-title="Úřad pro civilní letectví - Návrh OOP - Ochranné pásmo Leteckého radiového zaměřovače VDF PA100 Letiště Praha (LKPR)" data-keywords="oop" data-attachment="" data-text-row-id=""><td>2026-11-15 00:05:34 +0100</td><td>39391750</td><td>Úřad pro civilní letectví - Návrh OOP - Ochranné pásmo Leteckého radiového zaměřovače VDF PA100 Letiště Praha (LKPR)<span class='recent-badge'>Nedávno</span></td><td>oop</td><td>false</td><td></td><td></td><td></td><td><a href="https://edesky.cz/dokument/39391750">odkaz</a></td></tr>
-<tr style="font-weight:bold" data-created-at="2026-11-16 16:38:59 +0100" data-relevance="false" data-text="rozpočtový výhled dso údolí vltavy na 2027 - 2029 návrh 
-:ojnufas 9c0tt&amp;#39;et
-1oudsmáa
-00obr00ob+or0804
-wami39
-javga
-jaoldodzou
-04|
-ops|ops|
-1de19do
-yujiujurujzofepáaeáuflid9390
-ole9
-09180+
-09+80+
-0990p
-9uozejezou
-opulí[oazoj
-iuwiazn
-" data-title="Rozpočtový výhled DSO Údolí Vltavy na 2027 - 2029 NÁVRH" data-keywords="navrh" data-attachment="Rozpočtový výhled na 2027-2029 Návrh DSO Údolí Vltavy.pdf" data-text-row-id="text-1044-39548531"><td>2026-11-16 16:38:59 +0100</td><td>39548531</td><td>Rozpočtový výhled DSO Údolí Vltavy na 2027 - 2029 NÁVRH<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td>Rozpočtový výhled na 2027-2029 Návrh DSO Údolí Vltavy.pdf</td><td><button onclick="toggle('text-1044-39548531')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/39548531">odkaz</a></td></tr>
-<tr id="text-1044-39548531" class="text-row" style="display:none"><td colspan="9"><pre>
-:ojnufas 9C0TT&amp;#39;ET
-1OUDSMÁA
-00Obr00Ob+Or0804
-WAMI39
-JAVGA
-JAOLDOdZOU
-04|
-OpS|OpS|
-1de19do
-yuJIUJURUJZOfEPÁAEÁuflid9390
-OLE9
-09180+
-09+80+
-0990p
-9uozejezou
-opulí[oAZOJ
-IUwIaZN
-</pre><br><button onclick="toggle('text-1044-39548531')">Zpět</button></td></tr>
-<tr style="font-weight:bold" data-created-at="2026-11-16 16:38:59 +0100" data-relevance="false" data-text="návrh rozpočtu dso údolí vltavy na rok 2027 
-návrh rozpočtu na rok 2027
-ičo: 75119951
-název: dobrovolný svazek obcí údolí vltavy
-odpa |pol © |popis rozvrhu knih upravený
-schválený 5 :
-foo očst ně rok rozpočet na rok | návrh rozpočtu
-[ jse: 2026 na rok 2027
-(za 10 mesiců)
-rozpočtové příjmy
-bez odpa 405 000 408 040 408 040
-rozpočtové příjmy celkem 405 000 408 040 408 040
-rozpočtové výdaje
-3639 | [komunální služby a územní rozvoj jinde nezařazené 403 500 403 500 406 500
-6310 |obecné příjmy a výdaje z finančních operací 1500 1500 1540
-rozpočtové výdaje celkem 405 000 405 000 408 040
-bilance (+ přebytek, - schodek) - | 3040 | :
-vyvěšeno: 13.11.2026
-sejmuto:
-
-" data-title="Návrh rozpočtu DSO Údolí Vltavy na rok 2027" data-keywords="navrh" data-attachment="Návrh rozpočtu na rok 2027 DSO Údolí Vltavy.pdf" data-text-row-id="text-1044-39548530"><td>2026-11-16 16:38:59 +0100</td><td>39548530</td><td>Návrh rozpočtu DSO Údolí Vltavy na rok 2027<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td>Návrh rozpočtu na rok 2027 DSO Údolí Vltavy.pdf</td><td><button onclick="toggle('text-1044-39548530')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/39548530">odkaz</a></td></tr>
-<tr id="text-1044-39548530" class="text-row" style="display:none"><td colspan="9"><pre>
-Návrh rozpočtu na rok 2027
-IČO: 75119951
-Název: Dobrovolný svazek obcí Údolí Vltavy
-OdPa |Pol © |Popis rozvrhu Knih Upravený
-Schválený 5 :
-Foo očst ně rok rozpočet na rok | Návrh rozpočtu
-[ jse: 2026 na rok 2027
-(za 10 mesiců)
-Rozpočtové příjmy
-Bez ODPA 405 000 408 040 408 040
-Rozpočtové příjmy celkem 405 000 408 040 408 040
-Rozpočtové výdaje
-3639 | [Komunální služby a územní rozvoj jinde nezařazené 403 500 403 500 406 500
-6310 |Obecné příjmy a výdaje z finančních operací 1500 1500 1540
-Rozpočtové výdaje celkem 405 000 405 000 408 040
-Bilance (+ přebytek, - schodek) - | 3040 | :
-Vyvěšeno: 13.11.2026
-Sejmuto:
-
-</pre><br><button onclick="toggle('text-1044-39548530')">Zpět</button></td></tr>
-<tr style="font-weight:bold" data-created-at="2026-11-16 23:30:58 +0100" data-relevance="false" data-text="jinočany - návrh stanovení místní úpravy provozu na pozemní komunikaci na silnici č. iii/0057 
-sklon 8,00%
-chodník
-1:2(3)
-1:2
-2,0%
-chrášťany
-rudná
-2
-2
-zbuzany
-ořech
-2
-3
-is
-ip6
-ip6
-p6
-iz5a
-p2
-ip6
-ip6
-legenda:
-sklon 8,00%
-chodník
-1:2(3)
-1:2
-2,0%
-křoví
-p2
-výkres je duševním majetkem fy eltodo, a.s., novodvorská 1010/14, 142 01 praha 4; kopírování výkresu a jeho poskytování třetí osobě bez souhlasu fy eltodo, a.s. je zakázáno
-ssz jinočany - přechod v ul. karlštejnská
-so 101 komunikace a zpevněné plochy
-situace dopravního značení
-d.1.3
-n
-umístění sdz a10 50 m od stopčáry
-m 1:250
-digitally signed 
-by ing. petr 
-ivasienko 
-date: 2026.11.03 
-15:12:59 +01&amp;#39;00&amp;#39;
-jan plešák, dis.
-policie české republiky
-důvod podepsání: za správnost vyhotovení
-čas podepsání: 04.11.2026 10:06:38
-miluše čančíková
-11.11.2026 13:47:20
-signer:
-cn=miluše čančíková
-c=cz
-o=obec jinočany
-2.5.4.97=ntrcz-00241342
-public key:
-rsa/4096 bits
-jana 
-balejová
-digitálně 
-podepsal jana 
-balejová 
-datum: 2026.11.12 
-10:47:34 +01&amp;#39;00&amp;#39;
-
-" data-title="Jinočany - návrh stanovení místní úpravy provozu na pozemní komunikaci na silnici č. III/0057" data-keywords="navrh" data-attachment="2026-Jinocany,III005.pdf" data-text-row-id="text-1044-39580470"><td>2026-11-16 23:30:58 +0100</td><td>39580470</td><td>Jinočany - návrh stanovení místní úpravy provozu na pozemní komunikaci na silnici č. III/0057<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td>2026-Jinocany,III005.pdf</td><td><button onclick="toggle('text-1044-39580470')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/39580470">odkaz</a></td></tr>
-<tr id="text-1044-39580470" class="text-row" style="display:none"><td colspan="9"><pre>
-sklon 8,00%
-chodník
-1:2(3)
-1:2
-2,0%
-CHRÁŠŤANY
-RUDNÁ
-2
-2
-ZBUZANY
-OŘECH
-2
-3
-IS
-IP6
-IP6
-P6
-IZ5a
-P2
-IP6
-IP6
-Legenda:
-sklon 8,00%
-chodník
-1:2(3)
-1:2
-2,0%
-křoví
-P2
-VÝKRES JE DUŠEVNÍM MAJETKEM fy ELTODO, a.s., NOVODVORSKÁ 1010/14, 142 01 PRAHA 4; KOPÍROVÁNÍ VÝKRESU A JEHO POSKYTOVÁNÍ TŘETÍ OSOBĚ BEZ SOUHLASU fy ELTODO, a.s. JE ZAKÁZÁNO
-SSZ Jinočany - přechod v ul. Karlštejnská
-SO 101 Komunikace a zpevněné plochy
-Situace dopravního značení
-D.1.3
-N
-Umístění SDZ A10 50 m od stopčáry
-M 1:250
-Digitally signed 
-by Ing. Petr 
-Ivasienko 
-Date: 2026.11.03 
-15:12:59 +01&amp;#39;00&amp;#39;
-Jan Plešák, DiS.
-POLICIE ČESKÉ REPUBLIKY
-Důvod podepsání: Za správnost vyhotovení
-Čas podepsání: 04.11.2026 10:06:38
-Miluše Čančíková
-11.11.2026 13:47:20
-Signer:
-CN=Miluše Čančíková
-C=CZ
-O=OBEC JINOČANY
-2.5.4.97=NTRCZ-00241342
-Public key:
-RSA/4096 bits
-Jana 
-Balejová
-Digitálně 
-podepsal Jana 
-Balejová 
-Datum: 2026.11.12 
-10:47:34 +01&amp;#39;00&amp;#39;
-
-</pre><br><button onclick="toggle('text-1044-39580470')">Zpět</button></td></tr>
-<tr style="font-weight:bold" data-created-at="2026-11-17 01:38:31 +0100" data-relevance="false" data-text="návrh programu sněmu delegátů 7.12.2026 
-dobrovolný svazek obcí modrý vrch                                                   
-se sídlem na návsi 25, 252 19 drahelčice  
-  
-pozvánka  
-  
-dne 7.12.2026 od 11:00 hodin se v zasedací místnosti obecního úřadu 
-drahelčice, na návsi 25, drahelčice se koná 
-  
-                       „sněm delegátů“  
-  
-svazku s tímto programem:  
-1. volba předsedy, zapisovatele, ověřovatele zápisu a osoby pověřené 
-sčítáním hlasů  
-2. schválení programu  
-3. informace k výstavbě svazkové základní školy modrý vrch 
-4. volba orgánů dso modrý vrch 
-5. rozpočet dso modrý vrch pro rok 2027 
-6. střednědobý výhled dso modrý vrch 2028 – 2029 
-7. rozpočtové provizorium pro rok 2027 
-8. termínovaný vklad 
-9. schválení plánu inventur  
-10. směrnice k zabezpečení zákona o finanční kontrole 
-11. diskuse 
-  
-  
-                                                                                         
-                                                                                  ing. petra ďuranová , v. r.  
-                                                              předsedkyně svazku dso modrý vrch   
-  
- 
-vyvěšeno: 16.11.2026 
-
-" data-title="Návrh programu Sněmu delegátů 7.12.2026" data-keywords="navrh" data-attachment="Návrh programu Sněmu delegátů 7.12.2026" data-text-row-id="text-1044-39588329"><td>2026-11-17 01:38:31 +0100</td><td>39588329</td><td>Návrh programu Sněmu delegátů 7.12.2026<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td>Návrh programu Sněmu delegátů 7.12.2026</td><td><button onclick="toggle('text-1044-39588329')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/39588329">odkaz</a></td></tr>
-<tr id="text-1044-39588329" class="text-row" style="display:none"><td colspan="9"><pre>
-DOBROVOLNÝ SVAZEK OBCÍ MODRÝ VRCH                                                   
-se sídlem Na Návsi 25, 252 19 Drahelčice  
-  
-POZVÁNKA  
-  
-Dne 7.12.2026 od 11:00 hodin se v zasedací místnosti Obecního úřadu 
-Drahelčice, Na Návsi 25, Drahelčice se koná 
-  
-                       „SNĚM DELEGÁTŮ“  
-  
-svazku s tímto programem:  
-1. Volba předsedy, zapisovatele, ověřovatele zápisu a osoby pověřené 
-sčítáním hlasů  
-2. Schválení programu  
-3. Informace k výstavbě svazkové základní školy Modrý vrch 
-4. Volba orgánů DSO Modrý vrch 
-5. Rozpočet DSO Modrý vrch pro rok 2027 
-6. Střednědobý výhled DSO Modrý vrch 2028 – 2029 
-7. Rozpočtové provizorium pro rok 2027 
-8. Termínovaný vklad 
-9. Schválení plánu inventur  
-10. Směrnice k zabezpečení zákona o finanční kontrole 
-11. Diskuse 
-  
-  
-                                                                                         
-                                                                                  Ing. Petra Ďuranová , v. r.  
-                                                              předsedkyně Svazku DSO Modrý vrch   
-  
- 
-Vyvěšeno: 16.11.2026 
-
-</pre><br><button onclick="toggle('text-1044-39588329')">Zpět</button></td></tr>
 <tr style="font-weight:bold" data-created-at="2026-11-17 02:43:13 +0100" data-relevance="false" data-text="veřejná vyhláška oznámení o návrhu opatření obecné povahy pro stanovení místní úpravy provozu a výzva 
  
  
@@ -2098252,6 +2098630,4588 @@ Razítko, podpis orgánu, který potvrzuje vyvěšení a sejmutí oznámení.
  
 
 </pre><br><button onclick="toggle('text-1044-42486740')">Zpět</button></td></tr>
+<tr style="font-weight:bold" data-created-at="2026-12-30 07:00:59 +0100" data-relevance="false" data-text="závěrečný účet města mníšek pod brdy za rok 2025 - návrh 
+město mníšek pod brdy, ič 00242748, dobříšská 56, 25210 mníšek pod brdy 
+ 
+ 
+závěrečný účet 
+za rok 2025  
+ 
+návrh 
+ 
+ 
+dle § 17 zákona č. 250/2000 sb. o rozpočtových pravidlech územních rozpočtů,                        
+ve znění platných předpisů,                                                                      
+sestavený ke dni 31.12.2025 
+
+1 
+ 
+ 
+ 
+závěrečný účet roku 2025 - návrh 
+ 
+i. rozbor hospodaření města 
+hospodaření města mníšek pod brdy v roce 2025 lze celkově hodnotit jako stabilní a odpovědné, a to 
+i  přes  skutečnost,  že  rozpočet  byl  schválen  jako  schodkový.  v  průběhu  roku  město  zajišťovalo 
+financování běžného provozu, pokračovalo v realizaci investičních akcí a současně plnilo své 
+dlouhodobé finanční závazky. významným faktorem hospodaření bylo rovněž využití vlastních 
+finančních  rezerv,  které  sloužily  jak  ke  krytí  schodkového  rozpočtu,  tak  ke  splácení  dlouhodobého 
+investičního úvěru. zůstatek úvěru souvisejícího s výstavbou pavilonu základní školy komenského 420 
+k 31.12.2025 činil 15 238 145 kč. 
+ 
+souhrnné výsledky hospodaření města 2024–2025 jsou uvedeny v následujícím přehledu: 
+ 
+ 
+finanční transakce města byly v roce 2025 zachyceny na těchto účtech: 
+  
+ 
+město má dále zřízeny účty cizích prostředků, tzv. depozitní účet pro vratné kauce, účet opatrovance 
+a účet sociálního fondu zaměstnanců. 
+schválený 
+rozpočet
+upravený 
+rozpočet
+skutečnost k 
+31.12.
+schválený 
+rozpočet
+upravený 
+rozpočet
+skutečnost k 
+31.12.
+daňové příjmy
+150 710 000 
+  
+155 100 000 
+  
+156 737 669 
+  
+160 320 000 
+  
+165 197 880 
+  
+159 805 330 
+    
+nedaňové příjmy
+21 075 000 
+     
+20 702 314 
+     
+24 865 787 
+     
+22 672 000 
+     
+23 654 500 
+     
+25 318 349 
+      
+kapitálové příjmy
+1 000 000 
+       
+1 000 000 
+       
+1 993 719 
+       
+8 216 800 
+       
+8 716 800 
+       
+4 775 743 
+        
+přijaté transfery
+13 061 832 
+     
+30 998 517 
+     
+25 446 335 
+     
+37 226 283 
+     
+53 771 679 
+     
+37 159 525 
+      
+příjmy celkem
+185 846 832 
+   
+207 800 832 
+   
+209 043 510 
+   
+228 435 083 
+   
+251 340 859 
+   
+227 058 946 
+    
+běžné výdaje
+170 773 050 
+  
+201 441 961 
+  
+177 740 993 
+  
+202 118 064 
+  
+218 953 877 
+  
+200 479 520 
+    
+kapitálové výdaje
+61 732 000 
+     
+64 829 120 
+     
+51 053 049 
+     
+84 669 594 
+     
+90 439 217 
+     
+77 846 732 
+      
+výdaje celkem
+232 505 050 
+   
+266 271 081 
+   
+228 794 042 
+   
+286 787 658 
+   
+309 393 095 
+   
+278 326 252 
+    
+saldo (příjmy - výdaje)
+46 658 218 
+-     
+58 470 249 
+-     
+19 750 532 
+-     
+58 352 575 
+-     
+58 052 236 
+-     
+51 267 306 
+-      
+splátky úvěrů
+3 658 000 
+-       
+3 658 000 
+-       
+3 657 132 
+-       
+3 658 000 
+-       
+3 658 000 
+-       
+3 657 132 
+-        
+změna stavu na bú
+50 316 218 
+-     
+62 128 249 
+-     
+23 407 664 
+-     
+62 010 575 
+-     
+61 710 236 
+-     
+54 924 438 
+-      
+zůstatek bú k 31.12.
+2025
+ukazatel
+14 445 228
+69 557 773
+2024
+účet
+popis
+zůstatek v kč
+94-1519111/0710
+čnb - dotační účet
+857 853,39
+            
+         /0800
+čs  - hlavní účet
+1 405 569,33
+         
+182-         /0800
+čs  - příjmový účet - nájmy
+329 517,41
+            
+27-         /0800
+čs  - výdajový účet
+3 170 768,27
+         
+50032-         /0800
+čs  - transparentní účet - zastupitelé
+71 334,00
+               
+         /0300
+čsob - municipiální účet
+529 423,27
+            
+         /0300
+čsob - spořící účet
+8 080 762,20
+         
+14 445 227,87
+       
+celkem na běžných účtech
+
+2 
+ 
+ 
+ii. údaje o plnění rozpočtu 
+rozpočet města na rok 2025 byl schválen zastupitelstvem města dne 11.12.2024 jako schodkový.      
+v  průběhu  roku  2025  byl  schválený  rozpočet  města  upravován  prostřednictvím  šesti  rozpočtových 
+opatření, která zachytila zejména průběžné přijímání dotací a aktuální potřeby jednotlivých odborů 
+městského úřadu. rozpočtová opatření umožnila pružně reagovat na změny v hospodaření a zajistit 
+financování nových nebo upravených projektů. 
+vývoj rozpočtu k 31.12.2025 v kč
+ 
+ 
+1. příjmy rozpočtu v roce 2025 
+daňové příjmy města tvořily nejpodstatnější součást příjmové strany rozpočtu. tvoří je daň z příjmů, 
+daň  z  přidané  hodnoty,  daň  z  nemovitých  věcí  a  místní  a  správní  poplatky.  jejich  plnění  oproti 
+upravenému rozpočtu dosáhlo v roce 2025 hodnoty 96,74 %. 
+daňové příjmy v letech 2024-2025 v tis. kč
+ 
+schválený 
+rozpočet
+upravený 
+rozpočet
+změna rozpočtu
+skutečnost
+plnění k 
+ur
+1 daňové příjmy
+160 320 000 
+  
+165 197 880 
+  
+4 877 880 
+       
+159 805 330 
+    
+97%
+2 nedaňové příjmy
+22 672 000 
+     
+23 654 500 
+     
+982 500 
+          
+25 318 349 
+      
+107%
+3 kapitálové příjmy
+8 216 800 
+       
+8 716 800 
+       
+500 000 
+          
+4 775 743 
+        
+55%
+4 přijaté transfery
+37 226 283 
+     
+53 771 679 
+     
+16 545 396 
+     
+37 159 525 
+      
+69%
+228 435 083 
+  
+251 340 859 
+  
+22 905 776 
+     
+227 058 946 
+    
+90%
+1 zemědělství, lesní hosp. a rybářství
+550 000 
+          
+550 000 
+          
+- 
+                        
+369 232 
+            
+67%
+2 průmyslová a ostatní odvětví hosp.
+88 374 000 
+     
+87 339 243 
+     
+1 034 757 
+-       
+70 519 961 
+      
+81%
+3 služby pro fyzické osoby
+117 531 658 
+  
+134 657 291 
+  
+17 125 633 
+     
+127 232 596 
+    
+94%
+4 sociální věci a politika zam.
+14 770 000 
+     
+15 332 000 
+     
+562 000 
+          
+15 187 823 
+      
+99%
+5 bezpečnost státu a právní ochrana
+11 439 000 
+     
+12 439 000 
+     
+1 000 000 
+       
+11 484 859 
+      
+92%
+6 všeobecná veřejná správa a služby
+54 123 000 
+     
+59 075 561 
+     
+4 952 561 
+       
+53 531 782 
+      
+91%
+286 787 658 
+  
+309 393 095 
+  
+22 605 437 
+     
+278 326 252 
+    
+90%
+ukazatel
+příjmy celkem
+výdaje celkem
+pol
+popis
+skutečnost 
+2024
+upravený 
+rozpočet 2025
+skutečnost 
+2025
+č/ur%
+1111 daň z příjmů fyzických osob placené plátci
+23 823 
+    
+26 500 
+        
+25 778 
+    
+97,28
+1112 daň z příjmů fyzických osob placené poplatníky
+1 718 
+      
+1 980 
+          
+2 402 
+      
+121,34
+1113 daň z příjmů fyzických osob vybírané srážkou podle zvl. sazby daně
+5 341 
+      
+4 290 
+          
+4 870 
+      
+113,52
+1121 daň z příjmů právnických osob
+33 094 
+    
+35 160 
+        
+36 865 
+    
+104,85
+1122 daň z příjmů právnických osob za obec
+4 390 
+      
+4 878 
+          
+4 878 
+      
+100,00
+1211 daň z přidané hodnoty
+66 398 
+    
+69 220 
+        
+68 800 
+    
+99,39
+1334 příjem z odvodů za odnětí půdy ze zemědělského půdního fondu
+77 
+            
+20 
+                
+186 
+         
+931,25
+1337 příjem ze zrušeného poplatku za komunální odpad
+5 
+              
+- 
+                   
+8 
+              
+0,00
+1341 příjem z poplatku ze psů
+345 
+         
+340 
+             
+344 
+         
+101,23
+1343 příjem z poplatku za užívání veřejného prostranství
+185 
+         
+200 
+             
+271 
+         
+135,32
+1345 příjem z poplatku za odkládání komunálního odpadu z nemov.věci
+4 315 
+      
+4 270 
+          
+4 422 
+      
+103,57
+1361 příjem ze správních poplatků
+1 241 
+      
+1 000 
+          
+1 404 
+      
+140,39
+1381 daň z haz. her s výjimkou dílčí daně z tech. her do konce roku 2023
+276 
+         
+580 
+             
+11 
+            
+1,81
+1386 daň z haz. her s výjimkou tech. her neprovoz. prostřednictvím int.
+777 
+         
+1 160 
+          
+1 343 
+      
+115,77
+1387 daň z technických her neprovozovaných prostřednictvím internetu
+381 
+         
+580 
+             
+526 
+         
+90,75
+1511 daň z nemovitých věcí
+14 371 
+    
+15 020 
+        
+7 697 
+      
+51,24
+156 738 
+ 
+165 198 
+     
+159 805 
+ 
+96,74
+daňové příjmy celkem
+
+3 
+ 
+ 
+nedaňové příjmy – běžné příjmy byly v roce 2025 plněny na 107 % upraveného rozpočtu. podstatnou 
+část těchto příjmů tvořily zejména příjmy z pronájmu vodohospodářského a nemovitého majetku. 
+mezi další významné nedaňové příjmy patřily příjmy ze sběrného dvora, přijaté nekapitálové příspěvky 
+a  náhrady,  tvořené  především  příspěvky  společnosti  eko-kom  za  zajištění  a  vykazování  tříděného 
+odpadu, a dále příjmy z úroků ze spořicího účtu. 
+v průběhu roku 2025 došlo ke změně projektu v rámci programu opz+, ve kterém město vystupovalo 
+jako partner příjemce dotace mas. v důsledku této změny město neobdrželo původně rozpočtovaný 
+příspěvek. 
+běžné příjmy v letech 2024-2025 v tis. kč
+ 
+ 
+kapitálové příjmy byly v roce 2025 naplněny ve výši  4,8 mil. kč, což představuje 55 % upraveného 
+rozpočtu. 
+nižší plnění oproti upravenému rozpočtu bylo způsobeno zejména tím, že město neobdrželo v plné 
+výši plánované příspěvky na infrastrukturu města. část těchto příjmů byla přesunuta do roku 2026. 
+současně nebyl v roce 2025 realizován plánovaný prodej hasičského vozu. 
+ 
+přijaté transfery – základ dotačních (transferových) příjmů města tvoří příspěvek státu na výkon státní 
+správy v rámci souhrnného dotačního vztahu, jehož inkaso v roce 2025 činilo 5 666 400 kč.  
+celkové  plnění  příjmů  z transferů  dosáhlo 69  %  upraveného  rozpočtu.  tento výsledek  byl ovlivněn 
+časovým  posunem  přijetí  některých  plánovaných  dotací,  konkrétně  transferu  na  akci  „revitalizace 
+prostředního rybníka“ ve výši 10,9 mil. kč ze sfžp a transferu z mmr na akci „obnova gastro vybavení 
+kuchyně dps“ ve výši 0,9 mil. kč. příjem těchto dotací byl realizován až v roce 2026. realizace akce 
+„fve město mníšek pod brdy“ byla rovněž přesunuta do roku 2026, a to včetně souvisejícího příjmu 
+transferu. 
+dotace podléhající finančnímu vypořádání byly vypořádány v souladu s vyhláškou č. 433/2024 sb. 
+pol
+popis
+skutečnost 
+2024
+upravený 
+rozpočet 2025
+skutečnost 
+2025
+č/ur%
+2111
+příjmy z poskytování služeb a výrobků
+2 517 
+   
+1 980 
+         
+2 267 
+    
+114,52
+2112
+příjmy z prodeje zboží (již nakoupeného za účelem prodeje)
+3 
+           
+2 
+                 
+31 
+         
+1 549,00
+2119
+ostatní příjmy z vlastní činnosti
+75 
+         
+60 
+               
+95 
+         
+157,70
+2131
+příjmy z pronájmu pozemků
+573 
+       
+530 
+             
+506 
+       
+95,54
+2132
+příjmy z pronájmu ostatních nemov. věcí  a jejich částí
+4 994 
+   
+5 100 
+         
+5 004 
+    
+98,11
+2139
+ostatní příjmy z pronájmu majetku
+9 872 
+   
+11 370 
+       
+11 370 
+ 
+100,00
+2141
+příjmy z úroků 
+2 091 
+   
+1 000 
+         
+762 
+       
+76,18
+2212
+sankční platby přijaté od jiných subjektů
+127 
+       
+- 
+                  
+104 
+       
+0,00
+2229
+ostatní přijaté vratky transferů a podobné příjmy
+- 
+            
+- 
+                  
+173 
+       
+0,00
+2321
+přijaté neinvestiční dary
+310 
+       
+463 
+             
+492 
+       
+106,36
+2322
+přijaté pojistné náhrady
+134 
+       
+400 
+             
+676 
+       
+168,88
+2324
+přijaté nekapitálové příspěvky a náhrady
+3 551 
+   
+2 250 
+         
+3 828 
+    
+170,14
+2328
+neidentifikované příjmy
+18 
+         
+- 
+                  
+11 
+         
+0,00
+2329
+ostatní nedaňové příjmy jinde nezařazené
+601 
+       
+500 
+             
+- 
+             
+0,00
+24 866 
+ 
+23 655 
+       
+25 318 
+  
+107,03
+nedaňové příjmy celkem
+
+4 
+ 
+přehled přijatých dotací za rok 2025 
+ 
+transfery označené symbolem * představují dotační finanční prostředky určené příspěvkovým 
+organizacím města. jedná se o tzv. průtokové dotace, které město po jejich přijetí v plné výši převádí 
+jednotlivým příspěvkovým organizacím. tyto prostředky nemají dopad na hospodaření města 
+a z pohledu města nepodléhají finančnímu vypořádání; vypořádání je povinností konkrétních příjemců 
+dotace. 
+ 
+2. výdaje rozpočtu v roce 2025 
+celkové výdaje města mníšek pod brdy dosáhly v roce 2025 částky 278 326 252,45 kč, což představuje 
+plnění  na  90  %  upraveného  rozpočtu.  v  průběhu  roku  byl  rozpočet  výdajů  navýšen  rozpočtovými 
+opatřeními  o  22  605  437  kč,  zejména  v  souvislosti  s  přijatými  dotacemi,  realizací  investičních  akcí 
+a  aktuálními potřebami města. 
+pol
+účelový 
+znak
+projekt (akce)
+ čerpání v kč 
+4111
+98071
+volby do parlamentu čr
+176 252,64
+       
+pol 4111 neinvestiční přijaté transfery z všeobecné pokladní správy sr
+176 252,64
+       
+4112
+-
+souhrnný dotační vztah
+5 999 400,00
+    
+pol 4112 neinvestiční přijaté transfery ze sr v rámci souhrnného dotačního vztahu
+5 999 400,00
+    
+4116
+13015
+příspěvek na výkon sociální práce 
+592 181,00
+       
+4116
+14004
+dotace pro jednotku sboru dobrovolných hasičů města
+64 032,00
+          
+4116
+15017
+navazující péče na lokalitě s výskytem kosatce sibiřského
+51 739,00
+          
+4116
+15091
+ošetření aleje památných stromů aleje v lipkách
+250 000,00
+       
+4116
+1708*
+vzdělávání zábavou - speciální venkovní učebna polytechniky
+103 984,60
+       
+4116
+33092
+*zš 420 - op jak 2
+2 318 209,00
+    
+4116
+33092
+*mš nová - op jak 2
+448 587,14
+       
+4116
+33092
+*mš 9.května - op jak 2
+447 956,35
+       
+4116
+33093
+*zš 420 - podpora soc.znevýhodněných žáků v zš
+1 761 452,00
+    
+4116
+34054
+ii.etapa obnovy ohradní zdi v areálu kostela sv. václava
+200 000,00
+       
+4116
+34055
+obnova štukové výzdoby a restaurování interiéru v kapli sv. mm
+500 000,00
+       
+pol 4116 ostatní neinvestiční přijaté transfery ze státního rozpočtu
+6 738 141,09
+    
+4121
+-
+neinvestiční přijaté transfery od obcí
+1 563 000,00
+    
+pol 4121 neinvestiční přijaté transfery od obcí
+1 563 000,00
+    
+4122
+00099
+*zš 420  - všeobecná primární prevence pro žáky zš
+80 000,00
+          
+4122
+00618
+i.etapa obnovy interiéru kostelíka sv. máří magdalény na skalce
+273 012,50
+       
+4122
+13305
+*dps pod skalkou - dotace na provoz
+13 562 000,00
+  
+pol 4122 neinvestiční přijaté transfery od krajů
+13 915 012,50
+  
+4213
+90505
+retence srážkových vod zš 420
+4 532 224,64
+    
+pol 4213 investiční přijaté transfery ze státních fondů
+4 532 224,64
+    
+4216
+13501
+eps pro dps mníšek pod brdy
+2 500 000,00
+    
+4216
+1751*
+vzdělávání zábavou - speciální venkovní učebna polytechniky
+1 485 494,25
+    
+pol 4216 ostatní investiční přijaté transfery ze státního rozpočtu
+3 985 494,25
+    
+4222
+00259
+modernizace a rozšíření mkds
+250 000,00
+       
+pol 4222 ostatní investiční přijaté transfery ze státního rozpočtu
+250 000,00
+       
+dotace celkem
+37 159 525,12
+  
+
+5 
+ 
+výdajová část rozpočtu města mníšek pod brdy v roce 2025 směřovala především k zajištění chodu 
+města, údržbě a správě městského majetku, poskytování veřejných služeb a financování investičních 
+akcí. výdaje byly čerpány podle potřeb jednotlivých oblastí činnosti města a v návaznosti 
+na realizované projekty během roku. 
+závaznými ukazateli rozpočtu byly stanoveny skupiny rozpočtové skladby.  
+skupina 1 - zemědělství, lesní hospodářství a rybářství 
+ve skupině zemědělství, lesního hospodářství a rybářství byly výdaje čerpány ve výši 369 232,00 kč, tj. 
+na  67  %  upraveného  rozpočtu.  finanční  prostředky  byly  využity  především  na  zarybnění  a  správu 
+rybníků a údržbu pozemků (likvidace bolševníku) a související činnosti.  
+skupina 2 - průmyslová a ostatní odvětví hospodářství 
+výdaje  této  skupiny  dosáhly  částky  70  519 961,27  kč,  což  představuje  plnění  na  81  %  upraveného 
+rozpočtu. jednalo se zejména o výdaje na dopravu, bezpečnost silničního provozu, správu a údržbu 
+místních komunikací, vodní hospodářství a další činnosti související s technickou infrastrukturou města. 
+nižší čerpání bylo ovlivněno zejména posunem realizace některých investičních akcí do následujícího 
+období. 
+nejvýznamnější realizované investiční akce:                                                                                                                
+švermova ul. - oprava povrchu komunikace                                                                                               
+prodloužení chodníku dobříšská                                                                                                                         
+lhotecká – staré sídliště, rekonstrukce povrchů a parkování                                                                              
+obnova a zkapacitnění parkování staré sídliště                                                                                     
+výstavba nového řadu v+k hladový vrch                                                                                                   
+výměna vodovodu a kanalizace ulice rymaňská, úsek komenského                                                               
+výměna vodovodu dobříšská 1. a 2.část, kytínská                                                                                         
+retence srážkových vod zš komenského 420                                                                                                    
+revitalizace prostředního rybníka 
+skupina 3 - služby pro fyzické osoby 
+nejvyšší podíl výdajů připadl na oblast služeb pro fyzické osoby s čerpáním 127 232 595,74 kč, tj. 94 % 
+upraveného  rozpočtu.  významnou  část  tvořily  výdaje  na  školství,  kulturu,  sport,  zájmovou  činnost, 
+bydlení, komunální služby, územní rozvoj, péči o zeleň, nakládání s odpady a další služby poskytované 
+obyvatelům města. součástí této skupiny byly rovněž vlastní příspěvky zřízeným příspěvkovým 
+organizacím a transfery průtokových dotací.  
+příspěvky na podporu neinvestičních sportovních aktivit dětí a mládeže, na podporu volnočasových 
+nesportovních aktivit dětí a mládeže a další podpory na sociální a humanitární účely byly poskytnuty 
+na základě veřejnosprávních smluv na veřejně prospěšné činnosti a jsou zachyceny na str 6–7. 
+nejvýznamnější realizované investiční akce a opravy:                                                                                                         
+rekonstrukce stravovacího provozu zš                                                                                                          
+mas - venkovní učebna zš                                                                                                                             
+víceúčelové hřiště rymaně                                                                                                                                 
+vybudování nového skateparku                                                                                                                                                 
+nákup domu č.p. 212 včetně pozemků                                                                                                                         
+zateplení bd č.p. 519                                                                                                                                            
+zateplení objektu školní jídelny                                                                                                                
+rekultivace kovohutě - halda – peněžitý příplatek mníšecká servisní                                                     
+vodárenská společnost mníšecko s.r.o – majetkový podíl a peněžitý příplatek                                                                        
+
+6 
+ 
+bas – oprava fasády a podlahy kostelíku, oprava mlatové cesty                                                           
+oprava ohradní zdi ii.etapa                                                                                                                                
+zateplení a rekonstrukce budov dps  pod skalkou                                                                                                             
+skupina 4 - sociální věci a politika zaměstnanosti 
+ve skupině sociálních věcí a politiky zaměstnanosti byly výdaje realizovány ve výši 15 187 823,28 kč, 
+což  odpovídá  plnění  na  99  %  upraveného  rozpočtu.  prostředky  byly  využity  zejména  na  zajištění 
+sociálních služeb, činnost klubu důchodců, senior taxi, a to i v rámci dotace mas hřebeny a provoz 
+domu s pečovatelskou službou. 
+skupina 5 - bezpečnost státu a právní ochrana 
+výdaje  v  oblasti  bezpečnosti  státu  a  právní  ochrany  činily  11  484 858,58  kč,  tj.  92  %  upraveného 
+rozpočtu.  jednalo  se  zejména  o  financování  činnosti  jednotky  sboru  dobrovolných  hasičů,  městské 
+policie, krizového řízení a dalších činností souvisejících se zajištěním bezpečnosti obyvatel.  
+nejvýznamnější realizované investiční akce:                                                                                                                                    
+nákup zásahového vozidla pro jsdh mníšek pod brdy                                                                                       
+rozšíření městského kamerového systému 
+skupina 6 - všeobecná veřejná správa a služby 
+ve skupině všeobecné veřejné správy a služeb bylo čerpáno 53 531 781,58 kč, což představuje 91 % 
+upraveného  rozpočtu.  výdaje  zahrnovaly  především  náklady  na  volby,  činnost  městského  úřadu, 
+zastupitelstva  města,  správu  majetku,  informační  technologie,  finanční  operace  a  ostatní  činnosti 
+spojené s výkonem veřejné správy. 
+úplný přehled příjmů a výdajů v plném členění dle rozpočtové skladby je uveden ve výkazu fin v příloze 
+tohoto závěrečného účtu.  
+iii. příspěvky poskytnuté z rozpočtu města 
+město mníšek pod brdy je v souladu s ustanovením § 9 odst. 1 písm. h) a i) zákona č. 250/2000 sb., 
+o rozpočtových  pravidlech  územních  rozpočtů,  oprávněno  poskytovat  dotace  na  podporu  veřejně 
+prospěšných  aktivit,  stejně  jako  na  sociální  a  humanitární  účely.  prostřednictvím  poskytovaných 
+transferů  město  dlouhodobě  podporuje  činnost  organizací  a  subjektů  působících  v  oblasti  kultury, 
+sportu,  sociálních  služeb,  péče  o  památky  a  dalších  aktivit  přispívajících  k  rozvoji  místního  života 
+a občanské společnosti. 
+v  rámci  ostatních  transferů  byla  v  roce  2025  poskytnuta  nejvyšší  částka  římskokatolická  farnost 
+mníšek  pod  brdy  na  opravu  ohradní  zdi  v  areálu  sv. václava.  realizace  projektu  přispěla k obnově 
+a zachování  významné  kulturní  památky  na  území  města.  projekt  byl  současně  spolufinancován 
+z dotace poskytnuté ministerstvem kultury české republiky.  
+ 
+příjemce příspěvku - ostatní
+neinvestiční příspěvek
+římskokatolická farnost mníšek pod brdy
+1 607 791 kč
+sázíme stromy, z. ú.
+10 000 kč
+ing. hana hindráková mezihoráková
+20 000 kč
+linka bezpečí,z.s.
+25 000 kč
+magdaléna, o.p.s.
+23 000 kč
+zdravotní klaun, o.p.s.
+5 000 kč
+celkem
+1 690 791 kč
+
+7 
+ 
+ 
+příjemce příspěvku - sport
+neinvestiční příspěvek
+sdh mníšek pod brdy
+52 500 kč
+element pohybu, z.s.
+60 000 kč
+tenisový klub mníšek, o.s.
+60 000 kč
+tělocvičná jednota sokol mníšek pod brdy
+100 000 kč
+b.d.s. academy o.s. modřany
+45 000 kč
+biosfit z.s.
+280 000 kč
+ok dobříš
+55 000 kč
+fotbalový klub mníšek
+300 000 kč
+badminton mníšek pod brdy z.s.
+136 500 kč
+sk mníšecko z.s.
+160 000 kč
+sk kamiwaza karate z.s.praha
+21 000 kč
+sk mníšecký expres, z.s.
+40 000 kč
+bike puzzle team z.s.
+100 000 kč
+sdh stříbrná lhota
+50 000 kč
+škola taekwon-do i.t.f.ge-baek hosin sool
+40 000 kč
+sk mníšecko z.s.
+15 000 kč
+příjemce příspěvku - sport
+investiční příspěvek
+bike puzzle team z.s.
+80 000 kč
+tělocvičná jednota sokol mníšek pod brdy
+150 000 kč
+biosfit z.s.
+50 000 kč
+fotbalový klub mníšek
+100 000 kč
+celkem
+1 895 000 kč
+příjemce příspěvku - volný čas
+neinvestiční příspěvek
+sdh stříbrná lhota
+30 000 kč
+český svaz chovatelů zo mníšek pod brdy
+35 000 kč
+sdh mníšek pod brdy
+90 000 kč
+římskokatolická farnost mníšek pod brdy
+38 000 kč
+občanské sdružení rorejs
+100 000 kč
+jas zapsaný spolek
+30 000 kč
+přírodovědný kroužek čejka
+80 000 kč
+mníšecká hvězdárna, z. s.
+25 000 kč
+biosfit z.s.
+120 000 kč
+klub při zus v řevnicích
+20 000 kč
+český svaz chovatelů, zo mpb - rymaně
+15 000 kč
+jezdecký klub mníšek pod brdy, z. s.
+90 000 kč
+rodinné centrum essentia o.s.
+170 000 kč
+český svaz včelařů
+20 000 kč
+mo črs mníšek pod brdy
+49 580 kč
+jolana maříková
+15 000 kč
+čierná jitka
+30 000 kč
+os oáza
+41 000 kč
+psí a kočičí záležitosti z.s.
+20 202 kč
+šk mníšek pod brdy
+10 000 kč
+příjemce příspěvku - volný čas
+investiční příspěvek
+junák - český skaut, středisko skalka mpb
+100 000 kč
+celkem
+1 128 782 kč
+
+8 
+ 
+iv. inventarizace a hospodaření s majetkem  
+inventarizace majetku a závazků města mníšek pod brdy proběhla v souladu se schváleným plánem 
+inventur, a to ke dni 31.12.2025. v rámci prováděné inventarizace majetku a závazků byly 
+inventarizovány  rovněž  další  účty  rozvahy  účetní  jednotky,  zejména  základní  běžné  účty,  a  dále 
+standardně položky na účtech závazků, pohledávek a dalších složek majetku. souhrnná inventarizační 
+zpráva o provedené inventarizaci majetku a závazků města k 31.12.2025 tvoří přílohu účetní závěrky. 
+k tomuto datu byla rovněž provedena řádná účetní závěrka, jejíž součástí byly sestaveny účetní výkazy 
+– rozvaha, výkaz zisku a ztráty a příloha. účetní závěrka poskytuje komplexní přehled o hospodaření 
+s majetkem města a dalších finančních operacích v daném účetním období.  
+výsledek hospodaření města před zdaněním k 31.12.2025 dosáhl částky 43 987 404,99 kč. na tomto 
+výsledku se významně podílelo uzavření smlouvy o zřízení práva stavby na pozemku parc. č. 1958/5 
+pro dso svazková škola pod skalkou – účet 469. 
+aktiva – celková aktiva města k 31.12.2025 dosáhla účetní hodnoty 952,43 mil. kč a ve srovnání 
+s předchozím rokem se zvýšila o 56,77 mil kč. stálá aktiva činila výše 898,21 mil. kč.  
+na účtu 021 – stavby došlo ke zvýšení o 13,07 mil. kč. byla realizována akce retence srážkových vod zš 
+(7,3  mil.  kč),  víceúčelové  hřiště  rymaně  (3,3  mil.  kč),  vodovodní  řad za  rybníky  a  pe  110  rymaně 
+(celkem 2,6 mil. kč), chodník dobříšská (1,9 mil. kč), nákup domu č.p. 212 (1,9 mil. kč), rekonstrukce 
+urologie v dps (1,9 mil. kč), učebna polytechniky (1,7 mil. kč) a řada dalších, menších akcí.  
+na  účtu  022  –  samostatné  hmotné  movité  věci  a  soubory  hmotných  movitých  věcí  patří  mezi 
+nejvýznamnější zařazené položky eps pro dps 532 tis. kč, zásahové vozidlo vw amarok 350 tis. kč, 
+čerpadlo 293 tis. kč, obytný kontejner 269 tis. kč … 
+účet 031 – pozemky došlo ke zvýšení především o hodnotu pozemku k domu č.p. 212 3,9 mil. kč 
+a bezúplatným převodem pozemků z úzsvm 0,9 mil. kč 
+účet 042  –  nedokončený dlouhodobý  majetek  se  zvýšil  o  34,21 mil.  kč.  mezi nejvýznamnější  akce 
+zachycené na tomto účtu patří úprava chodníků a parkování v ul. lhotecká (11 mil. kč), nový skatepark 
+(8,3 mil. kč), zateplení šj (8,2 mil. kč), vodovod hladový vrch (5,6 mil. kč), revitalizace prostředního 
+rybníka (1,2 mil. kč), zateplení bd 519 (4,7 mil. kč) a bd 555 (1,4 mil. kč), obnova gastro vybavení 
+kuchyně dps (1,2mil. kč) … 
+dlouhodobý finanční majetek – 061 se zvýšil poskytnutím peněžitého příplatku 1 mil. kč společnosti 
+mníšecká  servisní  s.r.o.  a  vodárenské  společnosti  mníšecko  s.r.o.  –  majetkový  podíl  a  peněžitý 
+příplatek 3,42 mil. kč.                                                                                                                              
+na účtu 314 - krátkodobé poskytnuté zálohy tvoří největší část zálohy na energie – 2 mil. kč.  
+na účtu 344 jsou zachyceny pohledávky na investice města ve výši 5,8 mil. kč.                           
+na účtu 373 – krátkodobé poskytnuté zálohy na transfery 6,03 mil. kč jsou zachyceny nevyúčtované 
+zálohy na dopravní obslužnost za rok 2025. 
+krátkodobý finanční majetek na bankovních účtech (231) klesl o 55,11 mil. kč na 14,44 mil. kč.  
+pasiva – celková pasiva mají účetní hodnotu 952,43 mil. kč. vlastní kapitál dosáhl výše 901,21 mil kč. 
+cizí zdroje se snížily na 51,22 mil. kč. dlouhodobé závazky poklesly splacením části úvěru na pavilon zš 
+(účet 451 - dlouhodobé úvěry) na 15,24 mil. kč. naopak krátkodobé závazky se zvýšily o 1,93 mil. kč 
+na částku 35,66 mil. kč. zahrnují mj. účet 321 – dodavatelé, 331 - závazky vůči zaměstnancům, účet 
+389  -  dohadné  účty  pasivní  (10,25  mil.  kč),  kde  největší  část  tvoří  odhad  vyúčtování  dopravní 
+obslužnost za rok 2025 5 mil. kč a odhad dppo za město za rok 2024 ve výši 4,7 mil. kč. 
+
+9 
+ 
+ 
+seznam inventurních soupisů  (ičo:00242748  období:12/2025)
+evid.č.
+inv.č. su název
+účetní stav
+inventurní stav rozdíl
+2025001
+1
+013 software
+367 635,14
+367 635,14
+0,00
+2025002
+2
+018 drobný dlouhodobý nehmotný majetek
+474 369,03
+474 369,03
+0,00
+2025003
+3
+019 ostatní dlouhodobý nehmotný majetek
+2 447 926,50
+2 447 926,50
+0,00
+2025004
+4
+021 stavby
+816 075 982,82 816 075 982,82
+0,00
+2025005
+5
+022 samostatné hmotné movité věci a soubory hmotných movitých věcí
+34 368 756,25
+34 368 756,25
+0,00
+2025006
+6
+028 drobný dlouhodobý hmotný majetek
+11 119 027,33
+11 119 027,33
+0,00
+2025007
+7
+029 ostatní dlouhodobý hmotný majetek
+192 450,00
+192 450,00
+0,00
+2025008
+8
+031 pozemky
+94 513 304,26
+94 513 304,26
+0,00
+2025009
+9
+032 kulturní předměty
+277 798,00
+277 798,00
+0,00
+2025010
+10
+036 dlouhodobý hmotný majetek určený k prodeji
+1 369 225,00
+1 369 225,00
+0,00
+2025011
+11
+041 nedokončený dlouhodobý nehmotný majetek
+50 000,00
+50 000,00
+0,00
+2025012
+12
+042 nedokončený dlouhodobý hmotný majetek
+98 807 955,13
+98 807 955,13
+0,00
+2025013
+13
+061 majetkové účasti v osobách s rozhodujícím vlivem
+6 951 000,00
+6 951 000,00
+0,00
+2025014
+14
+073 oprávky k software
+286 206,14
+286 206,14
+0,00
+2025015
+15
+078 oprávky k drobnému dlouhodobému nehmotnému majetku
+474 369,03
+474 369,03
+0,00
+2025016
+16
+079 oprávky k ostatnímu dlouhodobému nehmotnému majetku
+825 491,00
+825 491,00
+0,00
+2025017
+17
+081 oprávky ke stavbám
+172 301 498,00 172 301 498,00
+0,00
+2025018
+18
+082 oprávky k samostatným hmotným movitým věcem a souborům hm. movitých věc
+17 257 172,54
+17 257 172,54
+0,00
+2025019
+19
+088 oprávky k drobnému dlouhodobému hmotnému majetku
+11 119 027,33
+11 119 027,33
+0,00
+2025020
+20
+089 oprávky k ostatnímu dlouhodobému hmotnému majetku
+120 503,00
+120 503,00
+0,00
+2025021
+21
+132 zboží na skladě
+105 311,08
+105 311,08
+0,00
+2025022
+22
+192 opravné položky k jiným pohledávkám z hlavní činnosti
+802 568,00
+802 568,00
+0,00
+2025023
+23
+194 opravné položky k odběratelům
+354 730,95
+354 730,95
+0,00
+2025024
+24
+231 základní běžný účet úsc
+14 445 227,87
+14 445 227,87
+0,00
+2025025
+25
+236 běžné účty fondů úsc
+82 594,79
+82 594,79
+0,00
+2025026
+26
+245 jiné běžné účty
+267 987,58
+267 987,58
+0,00
+2025027
+27
+261 pokladna
+12 073,00
+12 073,00
+0,00
+2025028
+28
+262 peníze na cestě
+0,00
+0,00
+0,00
+2025029
+29
+311 odběratelé
+962 420,70
+962 420,70
+0,00
+2025030
+30
+314 krátkodobé poskytnuté zálohy
+2 090 934,50
+2 090 934,50
+0,00
+2025031
+31
+315 jiné pohledávky z hlavní činnosti
+1 101 377,00
+1 101 377,00
+0,00
+2025032
+32
+321 dodavatele
+3 298 744,58
+3 298 744,58
+0,00
+2025033
+33
+324 krátkodobé přijaté zálohy
+2 286 025,00
+2 286 025,00
+0,00
+2025034
+34
+331 zaměstnanci
+2 367 705,00
+2 367 705,00
+0,00
+2025035
+35
+335 pohledávky za zaměstnanci
+2 000,00
+2 000,00
+0,00
+2025036
+36
+336 sociální zabezpečení
+-834 172,00
+-834 172,00
+0,00
+2025037
+37
+337 zdravotní pojištění
+-373 248,00
+-373 248,00
+0,00
+2025038
+38
+341 daň z příjmů
+0,00
+0,00
+0,00
+2025081
+39
+342 ostatní daně, poplatky a jiná obdobná peněžitá plnění
+-244 399,00
+-244 399,00
+0,00
+2025039
+40
+343 daň z přidané hodnoty
+-67 305,00
+-67 305,00
+0,00
+2025040
+41
+344 pohledávky za osobami mimo vybrané vládní instituce
+5 815 038,52
+5 815 038,52
+0,00
+2025041
+42
+345 závazky k osobám mimo vybrané vládní instituce
+0,00
+0,00
+0,00
+2025042
+43
+346 pohledávky za vybranými vládními institucemi
+0,00
+0,00
+0,00
+2025043
+44
+348 pohledávky za vybranými místními vládními institucemi
+0,00
+0,00
+0,00
+2025044
+45
+349 závazky k vybraným místním vládním institucím
+0,00
+0,00
+0,00
+2025045
+46
+368 závazky z upsaných nesplacených cenných papírů a podílů
+0,00
+0,00
+0,00
+2025046
+47
+373 krátkodobé poskytnuté zálohy na transfery
+6 033 136,00
+6 033 136,00
+0,00
+2025047
+48
+374 krátkodobé přijaté zálohy na transfery
+7 486 896,99
+7 486 896,99
+0,00
+2025048
+49
+377 ostatní krátkodobé pohledávky
+2 317 542,69
+2 317 542,69
+0,00
+2025049
+50
+378 ostatní krátkodobé závazky
+72 819,58
+72 819,58
+0,00
+2025050
+51
+381 náklady příštích období
+95 614,00
+95 614,00
+0,00
+2025051
+52
+383 výdaje příštích období
+3 149 402,34
+3 149 402,34
+0,00
+2025052
+53
+384 výnosy příštích období
+5 230 038,52
+5 230 038,52
+0,00
+2025053
+54
+385 příjmy příštích období
+44 785,00
+44 785,00
+0,00
+2025054
+55
+388 dohadné účty aktivní
+22 001 438,84
+22 001 438,84
+0,00
+2025055
+56
+389 dohadné účty pasivní
+10 252 060,00
+10 252 060,00
+0,00
+2025056
+57
+401 jmění účetní jednotky
+328 984 763,22 328 984 763,22
+0,00
+2025057
+58
+403 transfery na pořízení dlouhodobého majetku
+220 026 836,74 220 026 836,74
+0,00
+2025058
+59
+406 oceňovací rozdíly při prvotním použití metody
+-77 942 378,61
+-77 942 378,61
+0,00
+2025059
+60
+407 jiné oceňovací rozdíly
+1 034 351,00
+1 034 351,00
+0,00
+2025060
+61
+408 opravy předcházejících účetních období
+-1 023 820,32
+-1 023 820,32
+0,00
+2025061
+62
+419 ostatní fondy
+82 594,79
+82 594,79
+0,00
+2025062
+63
+431 vh ve schvalovacím řízení
+0,00
+0,00
+0,00
+2025063
+64
+432 výsledek hospodaření předcházejících účetních období
+390 767 246,15 390 767 246,15
+0,00
+2025064
+65
+451 dlouhodobé úvěry
+15 238 145,00
+15 238 145,00
+0,00
+2025065
+66
+456 dlouhodobé závazky z ručení
+252 786,00
+252 786,00
+0,00
+2025066
+67
+465 dlouhodobé poskytnuté zálohy
+42 298,00
+42 298,00
+0,00
+2025067
+68
+469 ostatní dlouhodobé pohledávky
+33 541 705,00
+33 541 705,00
+0,00
+2025068
+69
+472 dlouhodobé přijaté zálohy na transfery
+70 913,07
+70 913,07
+0,00
+2025069
+70
+902 jiný drobný dlouhodobý hmotný majetek
+8 562 046,90
+8 562 046,90
+0,00
+2025070
+71
+905 vyřazené pohledávky
+1 660 715,51
+1 660 715,51
+0,00
+2025071
+72
+909 ostatní majetek
+2 711 700,00
+2 711 700,00
+0,00
+2025072
+73
+915 ostatní krátkodobé podmíněné pohledávky z transferů
+925 380,49
+925 380,49
+0,00
+2025073
+74
+943 dlouhodobé podmíněné pohledávky ze vztahu k jiným zdrojům
+530 000,00
+530 000,00
+0,00
+2025074
+75
+948 dl. podmíněné pohled.ze soudních sporů, správních řízení a jiných řízení
+12 500,00
+12 500,00
+0,00
+2025075
+76
+955 ostatní dlouhodobé podmíněné pohledávky z transferů
+16 663 957,29
+16 663 957,29
+0,00
+2025076
+77
+966 dl. podmíněné záv.z dův.užívání cizího maj. na zákl.smlouvy o výpůjčce
+6 071 205,25
+6 071 205,25
+0,00
+2025077
+78
+972 dlouhodobé podmíněné závazky ze smluv o pořízení dlouhodobého maj.
+182 600,00
+182 600,00
+0,00
+2025078
+79
+974 dlouhodobé podmíněné závazky z jiných smluv
+3 000 000,00
+3 000 000,00
+0,00
+2025079
+80
+982 dlouhodobé podmíněné závazky z poskytnutých garancí jednorázových
+10 000 000,00
+10 000 000,00
+0,00
+2025080
+81
+999 vyrovnávací účet k podrozvahovým účtům
+-11 812 494,94
+-11 812 494,94
+0,00
+
+10 
+ 
+v. hospodaření příspěvkových organizací zřízených městem  
+příspěvkové  organizace  města  vykázaly  k  31.12.2025  kladný  výsledek  hospodaření.  rada  města 
+schválila účetní závěrku a rozdělení zlepšeného hospodářského výsledku těchto organizací do jejich 
+peněžních fondů.  
+výsledky hospodaření příspěvkových organizací k 31.12.2025 v tis. kč 
+ 
+přehled majetku příspěvkových organizací k 31.12.2025 v tis. kč 
+ 
+ 
+vi. právnické osoby s podílem města mníšek pod brdy 
+město je součástí těchto právnických osob:  
+dobrovolný svazek obcí vok – ičo 62932195 – přímý podíl 38,00 %                                                               
+somr - svazek obcí mníšecký region – ičo 47003049 – přímý podíl 7,14 %                                                                              
+svazek obcí technické služby brdy a hřebeny - ičo 11772492 – přímý podíl 8,33 %                                      
+dobrovolný svazek obcí svazková škola pod skalkou – ičo 14240645 – přímý podíl 26,30 %                                               
+společnost mníšecká servisní s.r.o.- ičo 08339058 – přímý podíl 50,00 %                                              
+společenství vlastníků jednotek skalecká 519  - ičo 04227921 – přímý podíl 70,92 %                                                            
+společenství vlastníků b.j. čp. 509,510,511, mníšek pod brdy - ičo 26489805 – přímý podíl 5,56%        
+vodárenská společnost mníšecko s.r.o. – ičo 24035301 – přímý podíl 90%                                                                              
+společnost mníšecká servisní s.r.o., založená v roce 2019 vykázala k 31.12.2025 vlastní kapitál ve výši 
+6 075 147,86  kč.  město  mníšek  pod  brdy  eviduje  k  tomuto  datu  na  účtu  061  –  majetkové  účasti 
+v osobách s rozhodujícím vlivem 3 531 000,00 kč, z toho 1 331 tis. kč činí podíl města na základním 
+kapitálu a 2 200 tis. kč činí peněžitý příplatek poskytnutý společnosti mníšecká servisní s.r.o. v letech 
+2023-2025. 
+v roce 2025 město mníšek pod brdy společně s obcí klínec založilo vodárenskou společnost mníšecko 
+s.r.o. – ičo 24035301 – přímý podíl 90 %. město eviduje k 31.12.2025 na účtu 061 - majetkové účasti 
+v osobách s rozhodujícím vlivem 3 420 000,00 kč, z toho 3 330 tis. kč činí peněžitý příspěvek města. 
+město je dále členem následujících sdružení a spolků s nevýznamným vlivem:                                     
+turistická oblast brdy a podbrdsko, z.s., mas hřebeny, z. s., svaz měst a obcí české republiky, 
+sdružení historických sídel čech, moravy a slezska, svatá ludmila, z.s. 
+příspěvková organizace
+hv
+výnosy
+náklady
+dotace 
+město
+dotace 
+ostatní
+mateřská škola mníšek pod brdy, ul. 9.května
+492 
+     
+17 008 
+    
+16 516 
+    
+1 945 
+    
+13 419 
+  
+mateřská škola mníšek pod brdy, nová 499
+113 
+     
+14 611 
+    
+14 498 
+    
+1 600 
+    
+11 244 
+  
+základní škola mníšek pod brdy, komenského 886
+138 
+     
+12 514 
+    
+12 376 
+    
+826 
+       
+11 544 
+  
+základní škola mníšek pod brdy, komenského 420
+773 
+     
+114 054 
+ 
+113 281 
+ 
+8 252 
+    
+92 996 
+  
+domov pro seniory pod skalkou, skalecké náměstí 500
+2 447 
+ 
+47 524 
+    
+45 077 
+    
+900 
+       
+13 537 
+  
+stálá
+oběžná
+vlastní
+cizí
+mateřská škola mníšek pod brdy, ul. 9.května
+998 
+                
+6 346 
+            
+4 022 
+          
+3 322 
+          
+mateřská škola mníšek pod brdy, nová 499
+704 
+                
+1 876 
+            
+1 209 
+          
+1 371 
+          
+základní škola mníšek pod brdy, komenského 886
+26 
+                  
+2 199 
+            
+1 026 
+          
+1 199 
+          
+základní škola mníšek pod brdy, komenského 420
+1 030 
+            
+116 290 
+        
+8 026 
+          
+109 294 
+     
+domov pro seniory pod skalkou, skalecké náměstí 500
+503 
+                
+16 782 
+          
+10 307 
+       
+6 978 
+          
+příspěvková organizace
+aktiva (netto)
+pasiva
+
+11 
+ 
+ 
+vii. peněžní fondy města 
+město mníšek pod brdy má zřízeny dva fondy, sociální fond zaměstnanců a ekologický fond.  
+1. sociální fond  
+ 
+tvorba a čerpání fondu se řídí statutem sociálního fondu, který byl na jednání zastupitelstva města dne 
+23.10.2019 aktualizován a schválen. účelem sociálního fondu je především financování aktivit v rámci 
+motivace  péče  o  zaměstnance.  fond  je  tvořen  vždy  konečným  stavem,  resp.  zůstatkem  ke  konci 
+předcházejícího kalendářního roku a dále převodem z rozpočtu města, který s tvorbou tohoto fondu 
+počítá  již  v  rámci  sestavování  rozpočtu  samého.  rozpočet  sociálního  fondu  města  byl  schválen 
+zastupitelstvem města dne 11.12.2024. fond je veden na zvláštním bankovním účtu u české spořitelny. 
+2. ekologický fond – jeho tvorba a čerpání se řídí statutem ekologického fondu. aktualizace fondu byla 
+schválena  usnesením  zastupitelstva  města  mníšek  pod  brdy  dne  16.12.2020.  pro  fond  byl  zřízen 
+zvláštní bankovní účet české spořitelny a od aktualizace nebyl aktivní. 
+ 
+viii. hospodářská činnost města  
+město mníšek pod brdy nevykázalo za rok 2025 žádnou hospodářskou činnost. 
+ 
+ix. přezkoumání hospodaření 
+přezkoumání hospodaření města mníšek pod brdy za rok 2025 provedl krajský úřad středočeského 
+kraje, odbor kontroly, se sídlem zborovská 11, praha 5. 
+přezkoumání se uskutečnilo ve dnech  10.11.2025 a 13.04.2026 na základě zákona č. 420/2004 sb., 
+o přezkoumávání hospodaření územních samosprávných celků a dobrovolných svazků obcí, ve znění 
+pozdějších  předpisů  (dále  jen  „zákon  č.  420/2004  sb.“)  a  v  souladu  se  zákonem  č.  255/2012  sb., 
+o kontrole (kontrolní řád), ve znění pozdějších předpisů (dále jen „kontrolní řád“). 
+při přezkoumání hospodaření územního celku za rok 2025 podle § 2 a § 3 zákona č. 420/2004 sb., 
+ve znění pozdějších předpisů nebyly zjištěny chyby a nedostatky. 
+plné  znění  zprávy  o  výsledku  přezkoumání  hospodaření  města  mníšek  pod  brdy  za  rok  2025  je 
+připojeno jako příloha. 
+ 
+ 
+ 
+ 
+počáteční stav k 01.01.2025
+306 560,29 kč
+      
+tvorba fondu
+696 983,30 kč
+      
+použití fondu
+920 948,80 kč
+      
+zůstatek k 31.12.2025
+82 594,79 kč
+         
+
+12 
+ 
+přílohy:  
+výkaz pro hodnocení plnění rozpočtu sestavený ke dni 31.12.2025  
+zpráva o výsledku přezkoumání hospodaření města mníšek pod brdy za rok 2025   
+účetní výkazy ke dni 31.12.2025 
+souhrnná inventarizační zpráva o provedené inventarizaci majetku a závazků města mníšek pod brdy 
+ke dni 31.12.2025 
+ 
+ 
+ 
+zpracovala: ing. iva dupalová                                                                                                                                                              
+finanční odbor mú                                                                                                                                                                                
+v mníšku pod brdy dne 12.05.2026 
+ 
+ 
+ 
+ 
+oznámení o zveřejnění návrhu závěrečného účtu:  
+v souladu s § 11 odst. 3 zákona č. 250/2000 sb. oznamuje město mníšek pod brdy zveřejnění návrhu 
+závěrečného účtu za rok 2025 na svých internetových stránkách www.mnisek.cz a na úřední desce. 
+návrh závěrečného účtu bude projednáván na zasedání zastupitelstva města mníšek pod brdy dne 
+10.06.2026 v 18:00 hodin v pavilonu základní školy mníšek pod brdy, komenského 420.  
+občané mohou uplatnit své připomínky k návrhu závěrečného účtu:  
+- písemně do 10.06.2026, a to doručením na adresu městského úřadu v mníšku pod brdy nebo 
+prostřednictvím datové schránky 96ebwrs;  
+- ústně, při projednávání návrhu závěrečného účtu na výše uvedeném zasedání zastupitelstva. 
+ 
+ 
+ 
+
+" data-title="Závěrečný účet města Mníšek pod Brdy za rok 2025 - NÁVRH" data-keywords="navrh" data-attachment="Návrh_Závěrečného_účtu_města_Mníšek_pod_Brdy_za_rok_2025.pdf" data-text-row-id="text-1044-42912478"><td>2026-12-30 07:00:59 +0100</td><td>42912478</td><td>Závěrečný účet města Mníšek pod Brdy za rok 2025 - NÁVRH<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td>Návrh_Závěrečného_účtu_města_Mníšek_pod_Brdy_za_rok_2025.pdf</td><td><button onclick="toggle('text-1044-42912478')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/42912478">odkaz</a></td></tr>
+<tr id="text-1044-42912478" class="text-row" style="display:none"><td colspan="9"><pre>
+Město Mníšek pod Brdy, IČ 00242748, Dobříšská 56, 25210 Mníšek pod Brdy 
+ 
+ 
+ZÁVĚREČNÝ ÚČET 
+za rok 2025  
+ 
+NÁVRH 
+ 
+ 
+dle § 17 zákona č. 250/2000 Sb. o rozpočtových pravidlech územních rozpočtů,                        
+ve znění platných předpisů,                                                                      
+sestavený ke dni 31.12.2025 
+
+1 
+ 
+ 
+ 
+Závěrečný účet roku 2025 - NÁVRH 
+ 
+I. Rozbor hospodaření města 
+Hospodaření města Mníšek pod Brdy v roce 2025 lze celkově hodnotit jako stabilní a odpovědné, a to 
+i  přes  skutečnost,  že  rozpočet  byl  schválen  jako  schodkový.  V  průběhu  roku  město  zajišťovalo 
+financování běžného provozu, pokračovalo v realizaci investičních akcí a současně plnilo své 
+dlouhodobé finanční závazky. Významným faktorem hospodaření bylo rovněž využití vlastních 
+finančních  rezerv,  které  sloužily  jak  ke  krytí  schodkového  rozpočtu,  tak  ke  splácení  dlouhodobého 
+investičního úvěru. Zůstatek úvěru souvisejícího s výstavbou Pavilonu Základní školy Komenského 420 
+k 31.12.2025 činil 15 238 145 Kč. 
+ 
+Souhrnné výsledky hospodaření města 2024–2025 jsou uvedeny v následujícím přehledu: 
+ 
+ 
+Finanční transakce města byly v roce 2025 zachyceny na těchto účtech: 
+  
+ 
+Město má dále zřízeny účty cizích prostředků, tzv. depozitní účet pro vratné kauce, účet opatrovance 
+a účet sociálního fondu zaměstnanců. 
+Schválený 
+rozpočet
+Upravený 
+rozpočet
+Skutečnost k 
+31.12.
+Schválený 
+rozpočet
+Upravený 
+rozpočet
+Skutečnost k 
+31.12.
+Daňové příjmy
+150 710 000 
+  
+155 100 000 
+  
+156 737 669 
+  
+160 320 000 
+  
+165 197 880 
+  
+159 805 330 
+    
+Nedaňové příjmy
+21 075 000 
+     
+20 702 314 
+     
+24 865 787 
+     
+22 672 000 
+     
+23 654 500 
+     
+25 318 349 
+      
+Kapitálové příjmy
+1 000 000 
+       
+1 000 000 
+       
+1 993 719 
+       
+8 216 800 
+       
+8 716 800 
+       
+4 775 743 
+        
+Přijaté transfery
+13 061 832 
+     
+30 998 517 
+     
+25 446 335 
+     
+37 226 283 
+     
+53 771 679 
+     
+37 159 525 
+      
+Příjmy celkem
+185 846 832 
+   
+207 800 832 
+   
+209 043 510 
+   
+228 435 083 
+   
+251 340 859 
+   
+227 058 946 
+    
+Běžné výdaje
+170 773 050 
+  
+201 441 961 
+  
+177 740 993 
+  
+202 118 064 
+  
+218 953 877 
+  
+200 479 520 
+    
+Kapitálové výdaje
+61 732 000 
+     
+64 829 120 
+     
+51 053 049 
+     
+84 669 594 
+     
+90 439 217 
+     
+77 846 732 
+      
+Výdaje celkem
+232 505 050 
+   
+266 271 081 
+   
+228 794 042 
+   
+286 787 658 
+   
+309 393 095 
+   
+278 326 252 
+    
+Saldo (příjmy - výdaje)
+46 658 218 
+-     
+58 470 249 
+-     
+19 750 532 
+-     
+58 352 575 
+-     
+58 052 236 
+-     
+51 267 306 
+-      
+Splátky úvěrů
+3 658 000 
+-       
+3 658 000 
+-       
+3 657 132 
+-       
+3 658 000 
+-       
+3 658 000 
+-       
+3 657 132 
+-        
+Změna stavu na BÚ
+50 316 218 
+-     
+62 128 249 
+-     
+23 407 664 
+-     
+62 010 575 
+-     
+61 710 236 
+-     
+54 924 438 
+-      
+Zůstatek BÚ k 31.12.
+2025
+Ukazatel
+14 445 228
+69 557 773
+2024
+Účet
+Popis
+Zůstatek v Kč
+94-1519111/0710
+ČNB - dotační účet
+857 853,39
+            
+         /0800
+ČS  - hlavní účet
+1 405 569,33
+         
+182-         /0800
+ČS  - příjmový účet - nájmy
+329 517,41
+            
+27-         /0800
+ČS  - výdajový účet
+3 170 768,27
+         
+50032-         /0800
+ČS  - transparentní účet - zastupitelé
+71 334,00
+               
+         /0300
+ČSOB - municipiální účet
+529 423,27
+            
+         /0300
+ČSOB - spořící účet
+8 080 762,20
+         
+14 445 227,87
+       
+CELKEM NA BĚŽNÝCH ÚČTECH
+
+2 
+ 
+ 
+II. Údaje o plnění rozpočtu 
+Rozpočet města na rok 2025 byl schválen zastupitelstvem města dne 11.12.2024 jako schodkový.      
+V  průběhu  roku  2025  byl  schválený  rozpočet  města  upravován  prostřednictvím  šesti  rozpočtových 
+opatření, která zachytila zejména průběžné přijímání dotací a aktuální potřeby jednotlivých odborů 
+městského úřadu. Rozpočtová opatření umožnila pružně reagovat na změny v hospodaření a zajistit 
+financování nových nebo upravených projektů. 
+Vývoj rozpočtu k 31.12.2025 v Kč
+ 
+ 
+1. Příjmy rozpočtu v roce 2025 
+Daňové příjmy města tvořily nejpodstatnější součást příjmové strany rozpočtu. Tvoří je daň z příjmů, 
+daň  z  přidané  hodnoty,  daň  z  nemovitých  věcí  a  místní  a  správní  poplatky.  Jejich  plnění  oproti 
+upravenému rozpočtu dosáhlo v roce 2025 hodnoty 96,74 %. 
+Daňové příjmy v letech 2024-2025 v tis. Kč
+ 
+Schválený 
+rozpočet
+Upravený 
+rozpočet
+Změna rozpočtu
+Skutečnost
+Plnění k 
+UR
+1 Daňové příjmy
+160 320 000 
+  
+165 197 880 
+  
+4 877 880 
+       
+159 805 330 
+    
+97%
+2 Nedaňové příjmy
+22 672 000 
+     
+23 654 500 
+     
+982 500 
+          
+25 318 349 
+      
+107%
+3 Kapitálové příjmy
+8 216 800 
+       
+8 716 800 
+       
+500 000 
+          
+4 775 743 
+        
+55%
+4 Přijaté transfery
+37 226 283 
+     
+53 771 679 
+     
+16 545 396 
+     
+37 159 525 
+      
+69%
+228 435 083 
+  
+251 340 859 
+  
+22 905 776 
+     
+227 058 946 
+    
+90%
+1 Zemědělství, lesní hosp. a rybářství
+550 000 
+          
+550 000 
+          
+- 
+                        
+369 232 
+            
+67%
+2 Průmyslová a ostatní odvětví hosp.
+88 374 000 
+     
+87 339 243 
+     
+1 034 757 
+-       
+70 519 961 
+      
+81%
+3 Služby pro fyzické osoby
+117 531 658 
+  
+134 657 291 
+  
+17 125 633 
+     
+127 232 596 
+    
+94%
+4 Sociální věci a politika zam.
+14 770 000 
+     
+15 332 000 
+     
+562 000 
+          
+15 187 823 
+      
+99%
+5 Bezpečnost státu a právní ochrana
+11 439 000 
+     
+12 439 000 
+     
+1 000 000 
+       
+11 484 859 
+      
+92%
+6 Všeobecná veřejná správa a služby
+54 123 000 
+     
+59 075 561 
+     
+4 952 561 
+       
+53 531 782 
+      
+91%
+286 787 658 
+  
+309 393 095 
+  
+22 605 437 
+     
+278 326 252 
+    
+90%
+Ukazatel
+Příjmy celkem
+Výdaje celkem
+POL
+Popis
+Skutečnost 
+2024
+Upravený 
+rozpočet 2025
+Skutečnost 
+2025
+Č/UR%
+1111 Daň z příjmů fyzických osob placené plátci
+23 823 
+    
+26 500 
+        
+25 778 
+    
+97,28
+1112 Daň z příjmů fyzických osob placené poplatníky
+1 718 
+      
+1 980 
+          
+2 402 
+      
+121,34
+1113 Daň z příjmů fyzických osob vybírané srážkou podle zvl. sazby daně
+5 341 
+      
+4 290 
+          
+4 870 
+      
+113,52
+1121 Daň z příjmů právnických osob
+33 094 
+    
+35 160 
+        
+36 865 
+    
+104,85
+1122 Daň z příjmů právnických osob za obec
+4 390 
+      
+4 878 
+          
+4 878 
+      
+100,00
+1211 Daň z přidané hodnoty
+66 398 
+    
+69 220 
+        
+68 800 
+    
+99,39
+1334 Příjem z odvodů za odnětí půdy ze zemědělského půdního fondu
+77 
+            
+20 
+                
+186 
+         
+931,25
+1337 Příjem ze zrušeného poplatku za komunální odpad
+5 
+              
+- 
+                   
+8 
+              
+0,00
+1341 Příjem z poplatku ze psů
+345 
+         
+340 
+             
+344 
+         
+101,23
+1343 Příjem z poplatku za užívání veřejného prostranství
+185 
+         
+200 
+             
+271 
+         
+135,32
+1345 Příjem z poplatku za odkládání komunálního odpadu z nemov.věci
+4 315 
+      
+4 270 
+          
+4 422 
+      
+103,57
+1361 Příjem ze správních poplatků
+1 241 
+      
+1 000 
+          
+1 404 
+      
+140,39
+1381 Daň z haz. her s výjimkou dílčí daně z tech. her do konce roku 2023
+276 
+         
+580 
+             
+11 
+            
+1,81
+1386 Daň z haz. her s výjimkou tech. her neprovoz. prostřednictvím int.
+777 
+         
+1 160 
+          
+1 343 
+      
+115,77
+1387 Daň z technických her neprovozovaných prostřednictvím internetu
+381 
+         
+580 
+             
+526 
+         
+90,75
+1511 Daň z nemovitých věcí
+14 371 
+    
+15 020 
+        
+7 697 
+      
+51,24
+156 738 
+ 
+165 198 
+     
+159 805 
+ 
+96,74
+Daňové příjmy celkem
+
+3 
+ 
+ 
+Nedaňové příjmy – běžné příjmy byly v roce 2025 plněny na 107 % upraveného rozpočtu. Podstatnou 
+část těchto příjmů tvořily zejména příjmy z pronájmu vodohospodářského a nemovitého majetku. 
+Mezi další významné nedaňové příjmy patřily příjmy ze sběrného dvora, přijaté nekapitálové příspěvky 
+a  náhrady,  tvořené  především  příspěvky  společnosti  EKO-KOM  za  zajištění  a  vykazování  tříděného 
+odpadu, a dále příjmy z úroků ze spořicího účtu. 
+V průběhu roku 2025 došlo ke změně projektu v rámci programu OPZ+, ve kterém město vystupovalo 
+jako partner příjemce dotace MAS. V důsledku této změny město neobdrželo původně rozpočtovaný 
+příspěvek. 
+Běžné příjmy v letech 2024-2025 v tis. Kč
+ 
+ 
+Kapitálové příjmy byly v roce 2025 naplněny ve výši  4,8 mil. Kč, což představuje 55 % upraveného 
+rozpočtu. 
+Nižší plnění oproti upravenému rozpočtu bylo způsobeno zejména tím, že město neobdrželo v plné 
+výši plánované příspěvky na infrastrukturu města. Část těchto příjmů byla přesunuta do roku 2026. 
+Současně nebyl v roce 2025 realizován plánovaný prodej hasičského vozu. 
+ 
+Přijaté transfery – základ dotačních (transferových) příjmů města tvoří příspěvek státu na výkon státní 
+správy v rámci souhrnného dotačního vztahu, jehož inkaso v roce 2025 činilo 5 666 400 Kč.  
+Celkové  plnění  příjmů  z transferů  dosáhlo 69  %  upraveného  rozpočtu.  Tento výsledek  byl ovlivněn 
+časovým  posunem  přijetí  některých  plánovaných  dotací,  konkrétně  transferu  na  akci  „Revitalizace 
+prostředního rybníka“ ve výši 10,9 mil. Kč ze SFŽP a transferu z MMR na akci „Obnova gastro vybavení 
+kuchyně DPS“ ve výši 0,9 mil. Kč. Příjem těchto dotací byl realizován až v roce 2026. Realizace akce 
+„FVE Město Mníšek pod Brdy“ byla rovněž přesunuta do roku 2026, a to včetně souvisejícího příjmu 
+transferu. 
+Dotace podléhající finančnímu vypořádání byly vypořádány v souladu s vyhláškou č. 433/2024 Sb. 
+POL
+Popis
+Skutečnost 
+2024
+Upravený 
+rozpočet 2025
+Skutečnost 
+2025
+Č/UR%
+2111
+Příjmy z poskytování služeb a výrobků
+2 517 
+   
+1 980 
+         
+2 267 
+    
+114,52
+2112
+Příjmy z prodeje zboží (již nakoupeného za účelem prodeje)
+3 
+           
+2 
+                 
+31 
+         
+1 549,00
+2119
+Ostatní příjmy z vlastní činnosti
+75 
+         
+60 
+               
+95 
+         
+157,70
+2131
+Příjmy z pronájmu pozemků
+573 
+       
+530 
+             
+506 
+       
+95,54
+2132
+Příjmy z pronájmu ostatních nemov. věcí  a jejich částí
+4 994 
+   
+5 100 
+         
+5 004 
+    
+98,11
+2139
+Ostatní příjmy z pronájmu majetku
+9 872 
+   
+11 370 
+       
+11 370 
+ 
+100,00
+2141
+Příjmy z úroků 
+2 091 
+   
+1 000 
+         
+762 
+       
+76,18
+2212
+Sankční platby přijaté od jiných subjektů
+127 
+       
+- 
+                  
+104 
+       
+0,00
+2229
+Ostatní přijaté vratky transferů a podobné příjmy
+- 
+            
+- 
+                  
+173 
+       
+0,00
+2321
+Přijaté neinvestiční dary
+310 
+       
+463 
+             
+492 
+       
+106,36
+2322
+Přijaté pojistné náhrady
+134 
+       
+400 
+             
+676 
+       
+168,88
+2324
+Přijaté nekapitálové příspěvky a náhrady
+3 551 
+   
+2 250 
+         
+3 828 
+    
+170,14
+2328
+Neidentifikované příjmy
+18 
+         
+- 
+                  
+11 
+         
+0,00
+2329
+Ostatní nedaňové příjmy jinde nezařazené
+601 
+       
+500 
+             
+- 
+             
+0,00
+24 866 
+ 
+23 655 
+       
+25 318 
+  
+107,03
+Nedaňové příjmy celkem
+
+4 
+ 
+Přehled přijatých dotací za rok 2025 
+ 
+Transfery označené symbolem * představují dotační finanční prostředky určené příspěvkovým 
+organizacím města. Jedná se o tzv. průtokové dotace, které město po jejich přijetí v plné výši převádí 
+jednotlivým příspěvkovým organizacím. Tyto prostředky nemají dopad na hospodaření města 
+a z pohledu města nepodléhají finančnímu vypořádání; vypořádání je povinností konkrétních příjemců 
+dotace. 
+ 
+2. Výdaje rozpočtu v roce 2025 
+Celkové výdaje města Mníšek pod Brdy dosáhly v roce 2025 částky 278 326 252,45 Kč, což představuje 
+plnění  na  90  %  upraveného  rozpočtu.  V  průběhu  roku  byl  rozpočet  výdajů  navýšen  rozpočtovými 
+opatřeními  o  22  605  437  Kč,  zejména  v  souvislosti  s  přijatými  dotacemi,  realizací  investičních  akcí 
+a  aktuálními potřebami města. 
+POL
+Účelový 
+znak
+Projekt (akce)
+ Čerpání v Kč 
+4111
+98071
+Volby do Parlamentu ČR
+176 252,64
+       
+POL 4111 Neinvestiční přijaté transfery z všeobecné pokladní správy SR
+176 252,64
+       
+4112
+-
+Souhrnný dotační vztah
+5 999 400,00
+    
+POL 4112 Neinvestiční přijaté transfery ze SR v rámci souhrnného dotačního vztahu
+5 999 400,00
+    
+4116
+13015
+Příspěvek na výkon sociální práce 
+592 181,00
+       
+4116
+14004
+Dotace pro jednotku Sboru dobrovolných hasičů města
+64 032,00
+          
+4116
+15017
+Navazující péče na lokalitě s výskytem kosatce sibiřského
+51 739,00
+          
+4116
+15091
+Ošetření aleje památných stromů aleje V Lipkách
+250 000,00
+       
+4116
+1708*
+Vzdělávání zábavou - Speciální venkovní učebna polytechniky
+103 984,60
+       
+4116
+33092
+*ZŠ 420 - OP JAK 2
+2 318 209,00
+    
+4116
+33092
+*MŠ Nová - OP JAK 2
+448 587,14
+       
+4116
+33092
+*MŠ 9.května - OP JAK 2
+447 956,35
+       
+4116
+33093
+*ZŠ 420 - Podpora soc.znevýhodněných žáků v ZŠ
+1 761 452,00
+    
+4116
+34054
+II.etapa obnovy ohradní zdi v areálu kostela sv. Václava
+200 000,00
+       
+4116
+34055
+Obnova štukové výzdoby a restaurování interiéru v kapli sv. MM
+500 000,00
+       
+POL 4116 Ostatní neinvestiční přijaté transfery ze státního rozpočtu
+6 738 141,09
+    
+4121
+-
+Neinvestiční přijaté transfery od obcí
+1 563 000,00
+    
+POL 4121 Neinvestiční přijaté transfery od obcí
+1 563 000,00
+    
+4122
+00099
+*ZŠ 420  - Všeobecná primární prevence pro žáky ZŠ
+80 000,00
+          
+4122
+00618
+I.etapa obnovy interiéru kostelíka sv. Máří Magdalény na Skalce
+273 012,50
+       
+4122
+13305
+*DPS pod Skalkou - dotace na provoz
+13 562 000,00
+  
+POL 4122 Neinvestiční přijaté transfery od krajů
+13 915 012,50
+  
+4213
+90505
+Retence srážkových vod ZŠ 420
+4 532 224,64
+    
+POL 4213 Investiční přijaté transfery ze státních fondů
+4 532 224,64
+    
+4216
+13501
+EPS pro DPS Mníšek pod Brdy
+2 500 000,00
+    
+4216
+1751*
+Vzdělávání zábavou - Speciální venkovní učebna polytechniky
+1 485 494,25
+    
+POL 4216 Ostatní investiční přijaté transfery ze státního rozpočtu
+3 985 494,25
+    
+4222
+00259
+Modernizace a rozšíření MKDS
+250 000,00
+       
+POL 4222 Ostatní investiční přijaté transfery ze státního rozpočtu
+250 000,00
+       
+Dotace celkem
+37 159 525,12
+  
+
+5 
+ 
+Výdajová část rozpočtu města Mníšek pod Brdy v roce 2025 směřovala především k zajištění chodu 
+města, údržbě a správě městského majetku, poskytování veřejných služeb a financování investičních 
+akcí. Výdaje byly čerpány podle potřeb jednotlivých oblastí činnosti města a v návaznosti 
+na realizované projekty během roku. 
+Závaznými ukazateli rozpočtu byly stanoveny skupiny rozpočtové skladby.  
+Skupina 1 - Zemědělství, lesní hospodářství a rybářství 
+Ve skupině zemědělství, lesního hospodářství a rybářství byly výdaje čerpány ve výši 369 232,00 Kč, tj. 
+na  67  %  upraveného  rozpočtu.  Finanční  prostředky  byly  využity  především  na  zarybnění  a  správu 
+rybníků a údržbu pozemků (likvidace bolševníku) a související činnosti.  
+Skupina 2 - Průmyslová a ostatní odvětví hospodářství 
+Výdaje  této  skupiny  dosáhly  částky  70  519 961,27  Kč,  což  představuje  plnění  na  81  %  upraveného 
+rozpočtu. Jednalo se zejména o výdaje na dopravu, bezpečnost silničního provozu, správu a údržbu 
+místních komunikací, vodní hospodářství a další činnosti související s technickou infrastrukturou města. 
+Nižší čerpání bylo ovlivněno zejména posunem realizace některých investičních akcí do následujícího 
+období. 
+Nejvýznamnější realizované investiční akce:                                                                                                                
+Švermova ul. - oprava povrchu komunikace                                                                                               
+Prodloužení chodníku Dobříšská                                                                                                                         
+Lhotecká – Staré sídliště, rekonstrukce povrchů a parkování                                                                              
+Obnova a zkapacitnění parkování Staré sídliště                                                                                     
+Výstavba nového řadu V+K Hladový Vrch                                                                                                   
+Výměna vodovodu a kanalizace ulice Rymaňská, úsek Komenského                                                               
+Výměna vodovodu Dobříšská 1. a 2.část, Kytínská                                                                                         
+Retence srážkových vod ZŠ Komenského 420                                                                                                    
+Revitalizace Prostředního rybníka 
+Skupina 3 - Služby pro fyzické osoby 
+Nejvyšší podíl výdajů připadl na oblast služeb pro fyzické osoby s čerpáním 127 232 595,74 Kč, tj. 94 % 
+upraveného  rozpočtu.  Významnou  část  tvořily  výdaje  na  školství,  kulturu,  sport,  zájmovou  činnost, 
+bydlení, komunální služby, územní rozvoj, péči o zeleň, nakládání s odpady a další služby poskytované 
+obyvatelům města. Součástí této skupiny byly rovněž vlastní příspěvky zřízeným příspěvkovým 
+organizacím a transfery průtokových dotací.  
+Příspěvky na podporu neinvestičních sportovních aktivit dětí a mládeže, na podporu volnočasových 
+nesportovních aktivit dětí a mládeže a další podpory na sociální a humanitární účely byly poskytnuty 
+na základě veřejnosprávních smluv na veřejně prospěšné činnosti a jsou zachyceny na str 6–7. 
+Nejvýznamnější realizované investiční akce a opravy:                                                                                                         
+Rekonstrukce stravovacího provozu ZŠ                                                                                                          
+MAS - venkovní učebna ZŠ                                                                                                                             
+Víceúčelové hřiště Rymaně                                                                                                                                 
+Vybudování nového skateparku                                                                                                                                                 
+Nákup domu č.p. 212 včetně pozemků                                                                                                                         
+Zateplení BD č.p. 519                                                                                                                                            
+Zateplení objektu školní jídelny                                                                                                                
+Rekultivace Kovohutě - Halda – peněžitý příplatek Mníšecká servisní                                                     
+Vodárenská společnost Mníšecko s.r.o – majetkový podíl a peněžitý příplatek                                                                        
+
+6 
+ 
+BAS – oprava fasády a podlahy kostelíku, oprava mlatové cesty                                                           
+Oprava ohradní zdi II.etapa                                                                                                                                
+Zateplení a rekonstrukce budov DPS  pod Skalkou                                                                                                             
+Skupina 4 - Sociální věci a politika zaměstnanosti 
+Ve skupině sociálních věcí a politiky zaměstnanosti byly výdaje realizovány ve výši 15 187 823,28 Kč, 
+což  odpovídá  plnění  na  99  %  upraveného  rozpočtu.  Prostředky  byly  využity  zejména  na  zajištění 
+sociálních služeb, činnost klubu důchodců, senior taxi, a to i v rámci dotace MAS Hřebeny a provoz 
+domu s pečovatelskou službou. 
+Skupina 5 - Bezpečnost státu a právní ochrana 
+Výdaje  v  oblasti  bezpečnosti  státu  a  právní  ochrany  činily  11  484 858,58  Kč,  tj.  92  %  upraveného 
+rozpočtu.  Jednalo  se  zejména  o  financování  činnosti  jednotky  sboru  dobrovolných  hasičů,  městské 
+policie, krizového řízení a dalších činností souvisejících se zajištěním bezpečnosti obyvatel.  
+Nejvýznamnější realizované investiční akce:                                                                                                                                    
+Nákup zásahového vozidla pro JSDH Mníšek pod Brdy                                                                                       
+Rozšíření městského kamerového systému 
+Skupina 6 - Všeobecná veřejná správa a služby 
+Ve skupině všeobecné veřejné správy a služeb bylo čerpáno 53 531 781,58 Kč, což představuje 91 % 
+upraveného  rozpočtu.  Výdaje  zahrnovaly  především  náklady  na  volby,  činnost  městského  úřadu, 
+zastupitelstva  města,  správu  majetku,  informační  technologie,  finanční  operace  a  ostatní  činnosti 
+spojené s výkonem veřejné správy. 
+Úplný přehled příjmů a výdajů v plném členění dle rozpočtové skladby je uveden ve výkazu FIN v příloze 
+tohoto závěrečného účtu.  
+III. Příspěvky poskytnuté z rozpočtu města 
+Město Mníšek pod Brdy je v souladu s ustanovením § 9 odst. 1 písm. h) a i) zákona č. 250/2000 Sb., 
+o rozpočtových  pravidlech  územních  rozpočtů,  oprávněno  poskytovat  dotace  na  podporu  veřejně 
+prospěšných  aktivit,  stejně  jako  na  sociální  a  humanitární  účely.  Prostřednictvím  poskytovaných 
+transferů  město  dlouhodobě  podporuje  činnost  organizací  a  subjektů  působících  v  oblasti  kultury, 
+sportu,  sociálních  služeb,  péče  o  památky  a  dalších  aktivit  přispívajících  k  rozvoji  místního  života 
+a občanské společnosti. 
+V  rámci  ostatních  transferů  byla  v  roce  2025  poskytnuta  nejvyšší  částka  Římskokatolická  farnost 
+Mníšek  pod  Brdy  na  opravu  ohradní  zdi  v  Areálu  sv. Václava.  Realizace  projektu  přispěla k obnově 
+a zachování  významné  kulturní  památky  na  území  města.  Projekt  byl  současně  spolufinancován 
+z dotace poskytnuté Ministerstvem kultury České republiky.  
+ 
+Příjemce příspěvku - ostatní
+Neinvestiční příspěvek
+Římskokatolická farnost Mníšek pod Brdy
+1 607 791 Kč
+Sázíme stromy, z. ú.
+10 000 Kč
+Ing. Hana Hindráková Mezihoráková
+20 000 Kč
+Linka bezpečí,z.s.
+25 000 Kč
+Magdaléna, o.p.s.
+23 000 Kč
+Zdravotní klaun, o.p.s.
+5 000 Kč
+Celkem
+1 690 791 Kč
+
+7 
+ 
+ 
+Příjemce příspěvku - sport
+Neinvestiční příspěvek
+SDH Mníšek pod Brdy
+52 500 Kč
+Element pohybu, z.s.
+60 000 Kč
+Tenisový klub Mníšek, o.s.
+60 000 Kč
+Tělocvičná jednota Sokol Mníšek pod Brdy
+100 000 Kč
+B.D.S. Academy o.s. Modřany
+45 000 Kč
+Biosfit z.s.
+280 000 Kč
+OK Dobříš
+55 000 Kč
+Fotbalový klub Mníšek
+300 000 Kč
+Badminton Mníšek pod Brdy z.s.
+136 500 Kč
+SK Mníšecko z.s.
+160 000 Kč
+SK Kamiwaza Karate z.s.praha
+21 000 Kč
+SK Mníšecký expres, z.s.
+40 000 Kč
+BIKE puzzle team z.s.
+100 000 Kč
+SDH Stříbrná Lhota
+50 000 Kč
+Škola Taekwon-do I.T.F.GE-BAEK HOSIN SOOL
+40 000 Kč
+SK Mníšecko z.s.
+15 000 Kč
+Příjemce příspěvku - sport
+Investiční příspěvek
+BIKE puzzle team z.s.
+80 000 Kč
+Tělocvičná jednota Sokol Mníšek pod Brdy
+150 000 Kč
+Biosfit z.s.
+50 000 Kč
+Fotbalový klub Mníšek
+100 000 Kč
+Celkem
+1 895 000 Kč
+Příjemce příspěvku - volný čas
+Neinvestiční příspěvek
+SDH Stříbrná Lhota
+30 000 Kč
+Český svaz chovatelů ZO Mníšek pod Brdy
+35 000 Kč
+SDH Mníšek pod Brdy
+90 000 Kč
+Římskokatolická farnost Mníšek pod Brdy
+38 000 Kč
+Občanské sdružení Rorejs
+100 000 Kč
+JAS zapsaný spolek
+30 000 Kč
+Přírodovědný kroužek Čejka
+80 000 Kč
+Mníšecká hvězdárna, z. s.
+25 000 Kč
+Biosfit z.s.
+120 000 Kč
+Klub při ZUS v Řevnicích
+20 000 Kč
+Český svaz chovatelů, ZO MpB - Rymaně
+15 000 Kč
+Jezdecký klub Mníšek pod Brdy, z. s.
+90 000 Kč
+Rodinné centrum Essentia o.s.
+170 000 Kč
+Český svaz včelařů
+20 000 Kč
+MO ČRS Mníšek pod Brdy
+49 580 Kč
+Jolana Maříková
+15 000 Kč
+Čierná Jitka
+30 000 Kč
+OS OÁZA
+41 000 Kč
+Psí a kočičí záležitosti z.s.
+20 202 Kč
+ŠK Mníšek pod Brdy
+10 000 Kč
+Příjemce příspěvku - volný čas
+Investiční příspěvek
+Junák - český skaut, středisko Skalka MpB
+100 000 Kč
+Celkem
+1 128 782 Kč
+
+8 
+ 
+IV. Inventarizace a hospodaření s majetkem  
+Inventarizace majetku a závazků města Mníšek pod Brdy proběhla v souladu se schváleným Plánem 
+inventur, a to ke dni 31.12.2025. V rámci prováděné inventarizace majetku a závazků byly 
+inventarizovány  rovněž  další  účty  rozvahy  účetní  jednotky,  zejména  základní  běžné  účty,  a  dále 
+standardně položky na účtech závazků, pohledávek a dalších složek majetku. Souhrnná inventarizační 
+zpráva o provedené inventarizaci majetku a závazků města k 31.12.2025 tvoří přílohu účetní závěrky. 
+K tomuto datu byla rovněž provedena řádná účetní závěrka, jejíž součástí byly sestaveny účetní výkazy 
+– Rozvaha, Výkaz zisku a ztráty a Příloha. Účetní závěrka poskytuje komplexní přehled o hospodaření 
+s majetkem města a dalších finančních operacích v daném účetním období.  
+Výsledek hospodaření města před zdaněním k 31.12.2025 dosáhl částky 43 987 404,99 Kč. Na tomto 
+výsledku se významně podílelo uzavření smlouvy o zřízení práva stavby na pozemku parc. č. 1958/5 
+pro DSO Svazková škola pod Skalkou – účet 469. 
+Aktiva – Celková aktiva města k 31.12.2025 dosáhla účetní hodnoty 952,43 mil. Kč a ve srovnání 
+s předchozím rokem se zvýšila o 56,77 mil Kč. Stálá aktiva činila výše 898,21 mil. Kč.  
+Na účtu 021 – Stavby došlo ke zvýšení o 13,07 mil. Kč. Byla realizována akce retence srážkových vod ZŠ 
+(7,3  mil.  Kč),  víceúčelové  hřiště  Rymaně  (3,3  mil.  Kč),  vodovodní  řad Za  Rybníky  a  PE  110  Rymaně 
+(celkem 2,6 mil. Kč), chodník Dobříšská (1,9 mil. Kč), nákup domu č.p. 212 (1,9 mil. Kč), rekonstrukce 
+urologie v DPS (1,9 mil. Kč), učebna polytechniky (1,7 mil. Kč) a řada dalších, menších akcí.  
+Na  účtu  022  –  Samostatné  hmotné  movité  věci  a  soubory  hmotných  movitých  věcí  patří  mezi 
+nejvýznamnější zařazené položky EPS pro DPS 532 tis. Kč, zásahové vozidlo VW Amarok 350 tis. Kč, 
+čerpadlo 293 tis. Kč, obytný kontejner 269 tis. Kč … 
+Účet 031 – Pozemky došlo ke zvýšení především o hodnotu pozemku k domu č.p. 212 3,9 mil. Kč 
+a bezúplatným převodem pozemků z ÚZSVM 0,9 mil. Kč 
+Účet 042  –  Nedokončený dlouhodobý  majetek  se  zvýšil  o  34,21 mil.  Kč.  Mezi nejvýznamnější  akce 
+zachycené na tomto účtu patří úprava chodníků a parkování v ul. Lhotecká (11 mil. Kč), nový skatepark 
+(8,3 mil. Kč), zateplení ŠJ (8,2 mil. Kč), vodovod Hladový Vrch (5,6 mil. Kč), revitalizace Prostředního 
+rybníka (1,2 mil. Kč), zateplení BD 519 (4,7 mil. Kč) a BD 555 (1,4 mil. Kč), obnova gastro vybavení 
+kuchyně DPS (1,2mil. Kč) … 
+Dlouhodobý finanční majetek – 061 se zvýšil poskytnutím peněžitého příplatku 1 mil. Kč společnosti 
+Mníšecká  servisní  s.r.o.  a  Vodárenské  společnosti  Mníšecko  s.r.o.  –  majetkový  podíl  a  peněžitý 
+příplatek 3,42 mil. Kč.                                                                                                                              
+Na účtu 314 - Krátkodobé poskytnuté zálohy tvoří největší část zálohy na energie – 2 mil. Kč.  
+Na účtu 344 jsou zachyceny pohledávky na investice města ve výši 5,8 mil. Kč.                           
+Na účtu 373 – Krátkodobé poskytnuté zálohy na transfery 6,03 mil. Kč jsou zachyceny nevyúčtované 
+zálohy na dopravní obslužnost za rok 2025. 
+Krátkodobý finanční majetek na bankovních účtech (231) klesl o 55,11 mil. Kč na 14,44 mil. Kč.  
+Pasiva – Celková pasiva mají účetní hodnotu 952,43 mil. Kč. Vlastní kapitál dosáhl výše 901,21 mil Kč. 
+Cizí zdroje se snížily na 51,22 mil. Kč. Dlouhodobé závazky poklesly splacením části úvěru na Pavilon ZŠ 
+(účet 451 - Dlouhodobé úvěry) na 15,24 mil. Kč. Naopak krátkodobé závazky se zvýšily o 1,93 mil. Kč 
+na částku 35,66 mil. Kč. Zahrnují mj. účet 321 – Dodavatelé, 331 - Závazky vůči zaměstnancům, účet 
+389  -  Dohadné  účty  pasivní  (10,25  mil.  Kč),  kde  největší  část  tvoří  odhad  vyúčtování  dopravní 
+obslužnost za rok 2025 5 mil. Kč a odhad DPPO za město za rok 2024 ve výši 4,7 mil. Kč. 
+
+9 
+ 
+ 
+SEZNAM INVENTURNÍCH SOUPISŮ  (IČO:00242748  Období:12/2025)
+Evid.č.
+Inv.č. SU Název
+Účetní stav
+Inventurní stav Rozdíl
+2025001
+1
+013 Software
+367 635,14
+367 635,14
+0,00
+2025002
+2
+018 Drobný dlouhodobý nehmotný majetek
+474 369,03
+474 369,03
+0,00
+2025003
+3
+019 Ostatní dlouhodobý nehmotný majetek
+2 447 926,50
+2 447 926,50
+0,00
+2025004
+4
+021 Stavby
+816 075 982,82 816 075 982,82
+0,00
+2025005
+5
+022 Samostatné hmotné movité věci a soubory hmotných movitých věcí
+34 368 756,25
+34 368 756,25
+0,00
+2025006
+6
+028 Drobný dlouhodobý hmotný majetek
+11 119 027,33
+11 119 027,33
+0,00
+2025007
+7
+029 Ostatní dlouhodobý hmotný majetek
+192 450,00
+192 450,00
+0,00
+2025008
+8
+031 Pozemky
+94 513 304,26
+94 513 304,26
+0,00
+2025009
+9
+032 Kulturní předměty
+277 798,00
+277 798,00
+0,00
+2025010
+10
+036 Dlouhodobý hmotný majetek určený k prodeji
+1 369 225,00
+1 369 225,00
+0,00
+2025011
+11
+041 Nedokončený dlouhodobý nehmotný majetek
+50 000,00
+50 000,00
+0,00
+2025012
+12
+042 Nedokončený dlouhodobý hmotný majetek
+98 807 955,13
+98 807 955,13
+0,00
+2025013
+13
+061 Majetkové účasti v osobách s rozhodujícím vlivem
+6 951 000,00
+6 951 000,00
+0,00
+2025014
+14
+073 Oprávky k software
+286 206,14
+286 206,14
+0,00
+2025015
+15
+078 Oprávky k drobnému dlouhodobému nehmotnému majetku
+474 369,03
+474 369,03
+0,00
+2025016
+16
+079 Oprávky k ostatnímu dlouhodobému nehmotnému majetku
+825 491,00
+825 491,00
+0,00
+2025017
+17
+081 Oprávky ke stavbám
+172 301 498,00 172 301 498,00
+0,00
+2025018
+18
+082 Oprávky k samostatným hmotným movitým věcem a souborům hm. movitých věc
+17 257 172,54
+17 257 172,54
+0,00
+2025019
+19
+088 Oprávky k drobnému dlouhodobému hmotnému majetku
+11 119 027,33
+11 119 027,33
+0,00
+2025020
+20
+089 Oprávky k ostatnímu dlouhodobému hmotnému majetku
+120 503,00
+120 503,00
+0,00
+2025021
+21
+132 Zboží na skladě
+105 311,08
+105 311,08
+0,00
+2025022
+22
+192 Opravné položky k jiným pohledávkám z hlavní činnosti
+802 568,00
+802 568,00
+0,00
+2025023
+23
+194 Opravné položky k odběratelům
+354 730,95
+354 730,95
+0,00
+2025024
+24
+231 Základní běžný účet ÚSC
+14 445 227,87
+14 445 227,87
+0,00
+2025025
+25
+236 Běžné účty fondů ÚSC
+82 594,79
+82 594,79
+0,00
+2025026
+26
+245 Jiné běžné účty
+267 987,58
+267 987,58
+0,00
+2025027
+27
+261 Pokladna
+12 073,00
+12 073,00
+0,00
+2025028
+28
+262 Peníze na cestě
+0,00
+0,00
+0,00
+2025029
+29
+311 Odběratelé
+962 420,70
+962 420,70
+0,00
+2025030
+30
+314 Krátkodobé poskytnuté zálohy
+2 090 934,50
+2 090 934,50
+0,00
+2025031
+31
+315 Jiné pohledávky z hlavní činnosti
+1 101 377,00
+1 101 377,00
+0,00
+2025032
+32
+321 Dodavatele
+3 298 744,58
+3 298 744,58
+0,00
+2025033
+33
+324 Krátkodobé přijaté zálohy
+2 286 025,00
+2 286 025,00
+0,00
+2025034
+34
+331 Zaměstnanci
+2 367 705,00
+2 367 705,00
+0,00
+2025035
+35
+335 Pohledávky za zaměstnanci
+2 000,00
+2 000,00
+0,00
+2025036
+36
+336 Sociální zabezpečení
+-834 172,00
+-834 172,00
+0,00
+2025037
+37
+337 Zdravotní pojištění
+-373 248,00
+-373 248,00
+0,00
+2025038
+38
+341 Daň z příjmů
+0,00
+0,00
+0,00
+2025081
+39
+342 Ostatní daně, poplatky a jiná obdobná peněžitá plnění
+-244 399,00
+-244 399,00
+0,00
+2025039
+40
+343 Daň z přidané hodnoty
+-67 305,00
+-67 305,00
+0,00
+2025040
+41
+344 Pohledávky za osobami mimo vybrané vládní instituce
+5 815 038,52
+5 815 038,52
+0,00
+2025041
+42
+345 Závazky k osobám mimo vybrané vládní instituce
+0,00
+0,00
+0,00
+2025042
+43
+346 Pohledávky za vybranými vládními institucemi
+0,00
+0,00
+0,00
+2025043
+44
+348 Pohledávky za vybranými místními vládními institucemi
+0,00
+0,00
+0,00
+2025044
+45
+349 Závazky k vybraným místním vládním institucím
+0,00
+0,00
+0,00
+2025045
+46
+368 Závazky z upsaných nesplacených cenných papírů a podílů
+0,00
+0,00
+0,00
+2025046
+47
+373 Krátkodobé poskytnuté zálohy na transfery
+6 033 136,00
+6 033 136,00
+0,00
+2025047
+48
+374 Krátkodobé přijaté zálohy na transfery
+7 486 896,99
+7 486 896,99
+0,00
+2025048
+49
+377 Ostatní krátkodobé pohledávky
+2 317 542,69
+2 317 542,69
+0,00
+2025049
+50
+378 Ostatní krátkodobé závazky
+72 819,58
+72 819,58
+0,00
+2025050
+51
+381 Náklady příštích období
+95 614,00
+95 614,00
+0,00
+2025051
+52
+383 Výdaje příštích období
+3 149 402,34
+3 149 402,34
+0,00
+2025052
+53
+384 Výnosy příštích období
+5 230 038,52
+5 230 038,52
+0,00
+2025053
+54
+385 Příjmy příštích období
+44 785,00
+44 785,00
+0,00
+2025054
+55
+388 Dohadné účty aktivní
+22 001 438,84
+22 001 438,84
+0,00
+2025055
+56
+389 Dohadné účty pasivní
+10 252 060,00
+10 252 060,00
+0,00
+2025056
+57
+401 Jmění účetní jednotky
+328 984 763,22 328 984 763,22
+0,00
+2025057
+58
+403 Transfery na pořízení dlouhodobého majetku
+220 026 836,74 220 026 836,74
+0,00
+2025058
+59
+406 Oceňovací rozdíly při prvotním použití metody
+-77 942 378,61
+-77 942 378,61
+0,00
+2025059
+60
+407 Jiné oceňovací rozdíly
+1 034 351,00
+1 034 351,00
+0,00
+2025060
+61
+408 Opravy předcházejících účetních období
+-1 023 820,32
+-1 023 820,32
+0,00
+2025061
+62
+419 Ostatní fondy
+82 594,79
+82 594,79
+0,00
+2025062
+63
+431 VH ve schvalovacím řízení
+0,00
+0,00
+0,00
+2025063
+64
+432 Výsledek hospodaření předcházejících účetních období
+390 767 246,15 390 767 246,15
+0,00
+2025064
+65
+451 Dlouhodobé úvěry
+15 238 145,00
+15 238 145,00
+0,00
+2025065
+66
+456 Dlouhodobé závazky z ručení
+252 786,00
+252 786,00
+0,00
+2025066
+67
+465 Dlouhodobé poskytnuté zálohy
+42 298,00
+42 298,00
+0,00
+2025067
+68
+469 Ostatní dlouhodobé pohledávky
+33 541 705,00
+33 541 705,00
+0,00
+2025068
+69
+472 Dlouhodobé přijaté zálohy na transfery
+70 913,07
+70 913,07
+0,00
+2025069
+70
+902 Jiný drobný dlouhodobý hmotný majetek
+8 562 046,90
+8 562 046,90
+0,00
+2025070
+71
+905 Vyřazené pohledávky
+1 660 715,51
+1 660 715,51
+0,00
+2025071
+72
+909 Ostatní majetek
+2 711 700,00
+2 711 700,00
+0,00
+2025072
+73
+915 Ostatní krátkodobé podmíněné pohledávky z transferů
+925 380,49
+925 380,49
+0,00
+2025073
+74
+943 Dlouhodobé podmíněné pohledávky ze vztahu k jiným zdrojům
+530 000,00
+530 000,00
+0,00
+2025074
+75
+948 Dl. podmíněné pohled.ze soudních sporů, správních řízení a jiných řízení
+12 500,00
+12 500,00
+0,00
+2025075
+76
+955 Ostatní dlouhodobé podmíněné pohledávky z transferů
+16 663 957,29
+16 663 957,29
+0,00
+2025076
+77
+966 Dl. podmíněné záv.z dův.užívání cizího maj. na zákl.smlouvy o výpůjčce
+6 071 205,25
+6 071 205,25
+0,00
+2025077
+78
+972 Dlouhodobé podmíněné závazky ze smluv o pořízení dlouhodobého maj.
+182 600,00
+182 600,00
+0,00
+2025078
+79
+974 Dlouhodobé podmíněné závazky z jiných smluv
+3 000 000,00
+3 000 000,00
+0,00
+2025079
+80
+982 Dlouhodobé podmíněné závazky z poskytnutých garancí jednorázových
+10 000 000,00
+10 000 000,00
+0,00
+2025080
+81
+999 Vyrovnávací účet k podrozvahovým účtům
+-11 812 494,94
+-11 812 494,94
+0,00
+
+10 
+ 
+V. Hospodaření příspěvkových organizací zřízených městem  
+Příspěvkové  organizace  města  vykázaly  k  31.12.2025  kladný  výsledek  hospodaření.  Rada  města 
+schválila účetní závěrku a rozdělení zlepšeného hospodářského výsledku těchto organizací do jejich 
+peněžních fondů.  
+Výsledky hospodaření příspěvkových organizací k 31.12.2025 v tis. Kč 
+ 
+Přehled majetku příspěvkových organizací k 31.12.2025 v tis. Kč 
+ 
+ 
+VI. Právnické osoby s podílem města Mníšek pod Brdy 
+Město je součástí těchto právnických osob:  
+Dobrovolný svazek obcí VOK – IČO 62932195 – přímý podíl 38,00 %                                                               
+SOMR - Svazek obcí Mníšecký region – IČO 47003049 – přímý podíl 7,14 %                                                                              
+Svazek obcí Technické služby Brdy a Hřebeny - IČO 11772492 – přímý podíl 8,33 %                                      
+Dobrovolný svazek obcí Svazková škola pod Skalkou – IČO 14240645 – přímý podíl 26,30 %                                               
+Společnost Mníšecká servisní s.r.o.- IČO 08339058 – přímý podíl 50,00 %                                              
+Společenství vlastníků jednotek Skalecká 519  - IČO 04227921 – přímý podíl 70,92 %                                                            
+Společenství vlastníků b.j. čp. 509,510,511, Mníšek pod Brdy - IČO 26489805 – přímý podíl 5,56%        
+Vodárenská společnost Mníšecko s.r.o. – IČO 24035301 – přímý podíl 90%                                                                              
+Společnost Mníšecká servisní s.r.o., založená v roce 2019 vykázala k 31.12.2025 vlastní kapitál ve výši 
+6 075 147,86  Kč.  Město  Mníšek  pod  Brdy  eviduje  k  tomuto  datu  na  účtu  061  –  Majetkové  účasti 
+v osobách s rozhodujícím vlivem 3 531 000,00 Kč, z toho 1 331 tis. Kč činí podíl města na základním 
+kapitálu a 2 200 tis. Kč činí peněžitý příplatek poskytnutý společnosti Mníšecká servisní s.r.o. v letech 
+2023-2025. 
+V roce 2025 město Mníšek pod Brdy společně s obcí Klínec založilo Vodárenskou společnost Mníšecko 
+s.r.o. – IČO 24035301 – přímý podíl 90 %. Město eviduje k 31.12.2025 na účtu 061 - Majetkové účasti 
+v osobách s rozhodujícím vlivem 3 420 000,00 Kč, z toho 3 330 tis. Kč činí peněžitý příspěvek města. 
+Město je dále členem následujících sdružení a spolků s nevýznamným vlivem:                                     
+Turistická oblast Brdy a Podbrdsko, z.s., MAS Hřebeny, z. s., Svaz měst a obcí České republiky, 
+Sdružení historických sídel Čech, Moravy a Slezska, SVATÁ LUDMILA, z.s. 
+Příspěvková organizace
+HV
+Výnosy
+Náklady
+Dotace 
+město
+Dotace 
+ostatní
+Mateřská škola Mníšek pod Brdy, ul. 9.května
+492 
+     
+17 008 
+    
+16 516 
+    
+1 945 
+    
+13 419 
+  
+Mateřská škola Mníšek pod Brdy, Nová 499
+113 
+     
+14 611 
+    
+14 498 
+    
+1 600 
+    
+11 244 
+  
+Základní škola Mníšek pod Brdy, Komenského 886
+138 
+     
+12 514 
+    
+12 376 
+    
+826 
+       
+11 544 
+  
+Základní škola Mníšek pod Brdy, Komenského 420
+773 
+     
+114 054 
+ 
+113 281 
+ 
+8 252 
+    
+92 996 
+  
+Domov pro seniory Pod Skalkou, Skalecké náměstí 500
+2 447 
+ 
+47 524 
+    
+45 077 
+    
+900 
+       
+13 537 
+  
+Stálá
+Oběžná
+Vlastní
+Cizí
+Mateřská škola Mníšek pod Brdy, ul. 9.května
+998 
+                
+6 346 
+            
+4 022 
+          
+3 322 
+          
+Mateřská škola Mníšek pod Brdy, Nová 499
+704 
+                
+1 876 
+            
+1 209 
+          
+1 371 
+          
+Základní škola Mníšek pod Brdy, Komenského 886
+26 
+                  
+2 199 
+            
+1 026 
+          
+1 199 
+          
+Základní škola Mníšek pod Brdy, Komenského 420
+1 030 
+            
+116 290 
+        
+8 026 
+          
+109 294 
+     
+Domov pro seniory Pod Skalkou, Skalecké náměstí 500
+503 
+                
+16 782 
+          
+10 307 
+       
+6 978 
+          
+Příspěvková organizace
+Aktiva (netto)
+Pasiva
+
+11 
+ 
+ 
+VII. Peněžní fondy města 
+Město Mníšek pod Brdy má zřízeny dva fondy, Sociální fond zaměstnanců a Ekologický fond.  
+1. Sociální fond  
+ 
+Tvorba a čerpání fondu se řídí Statutem sociálního fondu, který byl na jednání zastupitelstva města dne 
+23.10.2019 aktualizován a schválen. Účelem sociálního fondu je především financování aktivit v rámci 
+motivace  péče  o  zaměstnance.  Fond  je  tvořen  vždy  konečným  stavem,  resp.  zůstatkem  ke  konci 
+předcházejícího kalendářního roku a dále převodem z rozpočtu města, který s tvorbou tohoto fondu 
+počítá  již  v  rámci  sestavování  rozpočtu  samého.  Rozpočet  sociálního  fondu  města  byl  schválen 
+zastupitelstvem města dne 11.12.2024. Fond je veden na zvláštním bankovním účtu u České spořitelny. 
+2. Ekologický fond – jeho tvorba a čerpání se řídí Statutem ekologického fondu. Aktualizace fondu byla 
+schválena  usnesením  Zastupitelstva  města  Mníšek  pod  Brdy  dne  16.12.2020.  Pro  fond  byl  zřízen 
+zvláštní bankovní účet České spořitelny a od aktualizace nebyl aktivní. 
+ 
+VIII. Hospodářská činnost města  
+Město Mníšek pod Brdy nevykázalo za rok 2025 žádnou hospodářskou činnost. 
+ 
+IX. Přezkoumání hospodaření 
+Přezkoumání hospodaření města Mníšek pod Brdy za rok 2025 provedl Krajský úřad Středočeského 
+kraje, Odbor kontroly, se sídlem Zborovská 11, Praha 5. 
+Přezkoumání se uskutečnilo ve dnech  10.11.2025 a 13.04.2026 na základě zákona č. 420/2004 Sb., 
+o přezkoumávání hospodaření územních samosprávných celků a dobrovolných svazků obcí, ve znění 
+pozdějších  předpisů  (dále  jen  „zákon  č.  420/2004  Sb.“)  a  v  souladu  se  zákonem  č.  255/2012  Sb., 
+o kontrole (kontrolní řád), ve znění pozdějších předpisů (dále jen „kontrolní řád“). 
+Při přezkoumání hospodaření územního celku za rok 2025 podle § 2 a § 3 zákona č. 420/2004 Sb., 
+ve znění pozdějších předpisů nebyly zjištěny chyby a nedostatky. 
+Plné  znění  zprávy  o  výsledku  přezkoumání  hospodaření  města  Mníšek  pod  Brdy  za  rok  2025  je 
+připojeno jako příloha. 
+ 
+ 
+ 
+ 
+Počáteční stav k 01.01.2025
+306 560,29 Kč
+      
+Tvorba fondu
+696 983,30 Kč
+      
+Použití fondu
+920 948,80 Kč
+      
+Zůstatek k 31.12.2025
+82 594,79 Kč
+         
+
+12 
+ 
+Přílohy:  
+Výkaz pro hodnocení plnění rozpočtu sestavený ke dni 31.12.2025  
+Zpráva o výsledku přezkoumání hospodaření města Mníšek pod Brdy za rok 2025   
+Účetní výkazy ke dni 31.12.2025 
+Souhrnná inventarizační zpráva o provedené inventarizaci majetku a závazků Města Mníšek pod Brdy 
+ke dni 31.12.2025 
+ 
+ 
+ 
+Zpracovala: Ing. Iva Dupalová                                                                                                                                                              
+Finanční odbor MÚ                                                                                                                                                                                
+V Mníšku pod Brdy dne 12.05.2026 
+ 
+ 
+ 
+ 
+Oznámení o zveřejnění návrhu Závěrečného účtu:  
+V souladu s § 11 odst. 3 zákona č. 250/2000 Sb. oznamuje město Mníšek pod Brdy zveřejnění návrhu 
+Závěrečného účtu za rok 2025 na svých internetových stránkách www.mnisek.cz a na úřední desce. 
+Návrh Závěrečného účtu bude projednáván na zasedání Zastupitelstva města Mníšek pod Brdy dne 
+10.06.2026 v 18:00 hodin v Pavilonu Základní školy Mníšek pod Brdy, Komenského 420.  
+Občané mohou uplatnit své připomínky k návrhu Závěrečného účtu:  
+- písemně do 10.06.2026, a to doručením na adresu Městského úřadu v Mníšku pod Brdy nebo 
+prostřednictvím datové schránky 96ebwrs;  
+- ústně, při projednávání návrhu Závěrečného účtu na výše uvedeném zasedání zastupitelstva. 
+ 
+ 
+ 
+
+</pre><br><button onclick="toggle('text-1044-42912478')">Zpět</button></td></tr>
+<tr style="font-weight:bold" data-created-at="2026-12-30 07:01:59 +0100" data-relevance="false" data-text="somr - návrh rozpočtu pro rok 2027 
+období
+somr - svazek obcí mníšeckého regionu
+rozpočet
+rozpočet
+2026
+2027
+vymezení paragrafu
+para název položky
+ostatní osobní výdaje
+10 000,00 kč
+10 000,00 kč
+10 000,00 kč
+2219
+10 000,00 kč
+10 000,00 kč
+10 000,00 kč
+ostatní osobní výdaje
+78 000,00 kč
+78 000,00 kč
+78 000,00 kč
+zákonné pojistné zaměstnanci
+0,00 kč
+300,00 kč
+400,00 kč
+poštovní služby
+1 000,00 kč
+1 000,00 kč
+1 000,00 kč
+služby elektronických komunikací
+1 800,00 kč
+1 800,00 kč
+1 800,00 kč
+zpracování dat - služby it
+20 000,00 kč
+19 700,00 kč
+20 000,00 kč
+nákup ostatní služeb
+24 000,00 kč
+24 000,00 kč
+24 000,00 kč
+cestovné
+0,00 kč
+35 000,00 kč
+35 000,00 kč
+neinvestiční transfery obcí
+0,00 kč
+20 000,00 kč
+20 000,00 kč
+3636
+124 800,00 kč 179 800,00 kč 180 200,00 kč
+neinvestiční transfery fyzickým osobám
+0,00 kč
+36 000,00 kč
+36 000,00 kč
+neinvestiční transfery spolkům
+230 000,00 kč
+188 000,00 kč
+188 000,00 kč
+ostatní neinvestiční transfery fyzickým osobám
+0,00 kč
+6 000,00 kč
+6 000,00 kč
+3749
+230 000,00 kč 230 000,00 kč 230 000,00 kč
+služby peněžních ústavů
+2 000,00 kč
+2 000,00 kč
+2 000,00 kč
+6310
+2 000,00 kč
+2 000,00 kč
+2 000,00 kč
+366 800,00 kč 421 800,00 kč 422 200,00 kč
+rozpočet
+rozpočet
+2026
+2027
+para název položky
+členské příspěvky
+173 000,00 kč
+173 000,00 kč
+280 000,00 kč
+zástřelné
+160 000,00 kč
+160 000,00 kč
+160 000,00 kč
+333 000,00 kč
+333 000,00 kč
+440 000,00 kč
+příjem z úroků
+100,00 kč
+100,00 kč
+100,00 kč
+6310
+100,00 kč
+100,00 kč
+100,00 kč
+333 100,00 kč 333 100,00 kč 440 100,00 kč
+rozpočet
+rozpočet
+2026
+2027
+para název položky
+33 700,00 kč
+88 700,00 kč
+-17 900,00 kč
+33 700,00 kč
+88 700,00 kč
+-17 900,00 kč
+vyvěšeno:
+změna stavu krátkodobých prostředků 
+celkem
+neinvestiční transfery od obcí
+obecné příjmy a výdaje z finančních operací
+návrh rozpočtu dobrovolného svazku obcí pro rok 2027
+rozpočet po 
+změnách 2026
+rozpočet po 
+změnách 2026
+rozpočet po 
+změnách 2026
+celkem
+financování
+výdaje
+ostatní záležitosti pozemních komunikací
+územní rozvoj
+ostatní činnosti k ochraně přírody a krajiny
+obecné příjmy a výdaje z finančních operací
+celkem
+příjmy
+
+" data-title="SOMR - návrh rozpočtu pro rok 2027" data-keywords="navrh" data-attachment="SOMR_-_návrh_rozpočtu_pro_rok_2027.pdf" data-text-row-id="text-1044-42912533"><td>2026-12-30 07:01:59 +0100</td><td>42912533</td><td>SOMR - návrh rozpočtu pro rok 2027<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td>SOMR_-_návrh_rozpočtu_pro_rok_2027.pdf</td><td><button onclick="toggle('text-1044-42912533')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/42912533">odkaz</a></td></tr>
+<tr id="text-1044-42912533" class="text-row" style="display:none"><td colspan="9"><pre>
+Období
+SOMR - Svazek obcí Mníšeckého regionu
+Rozpočet
+Rozpočet
+2026
+2027
+Vymezení paragrafu
+PARA Název položky
+Ostatní osobní výdaje
+10 000,00 Kč
+10 000,00 Kč
+10 000,00 Kč
+2219
+10 000,00 Kč
+10 000,00 Kč
+10 000,00 Kč
+Ostatní osobní výdaje
+78 000,00 Kč
+78 000,00 Kč
+78 000,00 Kč
+Zákonné pojistné zaměstnanci
+0,00 Kč
+300,00 Kč
+400,00 Kč
+Poštovní služby
+1 000,00 Kč
+1 000,00 Kč
+1 000,00 Kč
+Služby elektronických komunikací
+1 800,00 Kč
+1 800,00 Kč
+1 800,00 Kč
+Zpracování dat - služby IT
+20 000,00 Kč
+19 700,00 Kč
+20 000,00 Kč
+Nákup ostatní služeb
+24 000,00 Kč
+24 000,00 Kč
+24 000,00 Kč
+Cestovné
+0,00 Kč
+35 000,00 Kč
+35 000,00 Kč
+Neinvestiční transfery obcí
+0,00 Kč
+20 000,00 Kč
+20 000,00 Kč
+3636
+124 800,00 Kč 179 800,00 Kč 180 200,00 Kč
+Neinvestiční transfery fyzickým osobám
+0,00 Kč
+36 000,00 Kč
+36 000,00 Kč
+Neinvestiční transfery spolkům
+230 000,00 Kč
+188 000,00 Kč
+188 000,00 Kč
+Ostatní neinvestiční transfery fyzickým osobám
+0,00 Kč
+6 000,00 Kč
+6 000,00 Kč
+3749
+230 000,00 Kč 230 000,00 Kč 230 000,00 Kč
+Služby peněžních ústavů
+2 000,00 Kč
+2 000,00 Kč
+2 000,00 Kč
+6310
+2 000,00 Kč
+2 000,00 Kč
+2 000,00 Kč
+366 800,00 Kč 421 800,00 Kč 422 200,00 Kč
+Rozpočet
+Rozpočet
+2026
+2027
+PARA Název položky
+Členské příspěvky
+173 000,00 Kč
+173 000,00 Kč
+280 000,00 Kč
+Zástřelné
+160 000,00 Kč
+160 000,00 Kč
+160 000,00 Kč
+333 000,00 Kč
+333 000,00 Kč
+440 000,00 Kč
+Příjem z úroků
+100,00 Kč
+100,00 Kč
+100,00 Kč
+6310
+100,00 Kč
+100,00 Kč
+100,00 Kč
+333 100,00 Kč 333 100,00 Kč 440 100,00 Kč
+Rozpočet
+Rozpočet
+2026
+2027
+PARA Název položky
+33 700,00 Kč
+88 700,00 Kč
+-17 900,00 Kč
+33 700,00 Kč
+88 700,00 Kč
+-17 900,00 Kč
+Vyvěšeno:
+Změna stavu krátkodobých prostředků 
+Celkem
+Neinvestiční transfery od obcí
+Obecné příjmy a výdaje z finančních operací
+Návrh rozpočtu dobrovolného svazku obcí pro rok 2027
+Rozpočet po 
+změnách 2026
+Rozpočet po 
+změnách 2026
+Rozpočet po 
+změnách 2026
+Celkem
+Financování
+VÝDAJE
+Ostatní záležitosti pozemních komunikací
+Územní rozvoj
+Ostatní činnosti k ochraně přírody a krajiny
+Obecné příjmy a výdaje z finančních operací
+Celkem
+PŘÍJMY
+
+</pre><br><button onclick="toggle('text-1044-42912533')">Zpět</button></td></tr>
+<tr style="font-weight:bold" data-created-at="2026-12-30 07:02:02 +0100" data-relevance="false" data-text="svazek obcí vok - návrh rozpočtu pro rok 2027 
+pol.
+příjmy
+schválený 
+rozpočet 2026
+upravený 
+rozpočet k 
+31.10.2026
+skutečné čerpání 
+k 31. 10. 2026
+očekávaná 
+skutečnost k 
+31.12.2026
+ návrh 
+rozpočtu 2027
+2310
+pitná voda
+3 515 100,00
+3 515 100,00
+3 809 271,36
+4 514 230,00
+4 500 100,00
+příjmy z pronájmu ost. nemovitostí a jejich částí 
+3 515 000,00
+3 515 000,00
+3 809 080,03
+4 514 000,00
+4 500 000,00
+příjmy z úroků
+100,00
+100,00
+191,33
+230,00
+100,00
+příjmy celkem
+3 515 100,00
+3 515 100,00
+3 809 271,36
+4 514 230,00
+4 500 100,00
+2310
+pitná voda
+3 065 800,00
+4 056 000,00
+1 123 207,51
+4 000 378,71
+3 540 800,00
+ostatní osobní výdaje
+100 000,00
+100 000,00
+86 360,00
+104 852,00
+129 600,00
+povinné zákonné pojištění odpovědnosti
+0,00
+200,00
+200,00
+200,00
+400,00
+drobný hmotný dlouhodobý majetek
+0,00
+4 100,00
+4 048,00
+4 048,00
+10 000,00
+nákup materiálu j.n.
+2 400,00
+2 400,00
+0,00
+2 400,00
+2 400,00
+elektrická energie
+10 000,00
+10 000,00
+4 764,10
+5 924,00
+10 000,00
+poštovné
+400,00
+200,00
+0,00
+0,00
+400,00
+služby peněžních ústavů
+40 000,00
+40 000,00
+3 315,00
+4 000,00
+40 000,00
+nájemné
+11 000,00
+11 000,00
+0,00
+0,00
+0,00
+nákup ostatních služeb
+100 000,00
+846 100,00
+544 584,89
+846 100,00
+111 000,00
+obnova opravy a udržování
+2 800 000,00
+2 800 000,00
+248 100,81
+2 800 000,00
+2 985 000,00
+pohoštění
+2 000,00
+2 000,00
+980,00
+2 000,00
+2 000,00
+stavby
+0,00
+240 000,00
+230 854,71
+230 854,71
+250 000,00
+6399
+ostatní finanční operace
+40 000,00
+40 000,00
+499 186,18
+650 000,00
+550 000,00
+platby daní a poplatků st. rozpočtu
+40 000,00
+40 000,00
+499 186,18
+650 000,00
+550 000,00
+výdaje celkem
+3 105 800,00
+4 096 000,00
+1 622 393,69
+4 650 378,71
+4 090 800,00
+přebytek + / schodek -
+409 300,00
+-580 900,00
+2 186 877,67
+-136 148,71
+409 300,00
+financování
+409 300,00
+-337 000,00
+2 421 780,38
+87 754,00
+409 300,00
+celkem výdaje + financování
+3 515 100,00
+3 759 000,00
+4 044 174,07
+4 738 132,71 4 500 100,00
+financování: přebytkový rozpočet ve výši kč 409 300,-
+zůstatek na účtech obce k 31. 12. 2026: předpoklad ,- kč
+schváleno členskou schůzí vok na zasedání dne xx. 12. 2026 usnesením č. xxxxx
+sestavila: silvie kykalová
+předsedkyně dso: zuzana kuthanová
+vyvěšeno na úřední desce: x. 12. 2026
+rozpočet vok na rok 2027 - návrh
+výdaje
+příjmy
+
+" data-title="Svazek obcí VOK - návrh rozpočtu pro rok 2027" data-keywords="navrh" data-attachment="VOK_-_návrh_rozpočtu_pro_rok_2027.pdf" data-text-row-id="text-1044-42912537"><td>2026-12-30 07:02:02 +0100</td><td>42912537</td><td>Svazek obcí VOK - návrh rozpočtu pro rok 2027<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td>VOK_-_návrh_rozpočtu_pro_rok_2027.pdf</td><td><button onclick="toggle('text-1044-42912537')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/42912537">odkaz</a></td></tr>
+<tr id="text-1044-42912537" class="text-row" style="display:none"><td colspan="9"><pre>
+Pol.
+PŘÍJMY
+Schválený 
+rozpočet 2026
+Upravený 
+rozpočet k 
+31.10.2026
+Skutečné čerpání 
+k 31. 10. 2026
+Očekávaná 
+skutečnost k 
+31.12.2026
+ Návrh 
+rozpočtu 2027
+2310
+Pitná voda
+3 515 100,00
+3 515 100,00
+3 809 271,36
+4 514 230,00
+4 500 100,00
+Příjmy z pronájmu ost. nemovitostí a jejich částí 
+3 515 000,00
+3 515 000,00
+3 809 080,03
+4 514 000,00
+4 500 000,00
+Příjmy z úroků
+100,00
+100,00
+191,33
+230,00
+100,00
+Příjmy Celkem
+3 515 100,00
+3 515 100,00
+3 809 271,36
+4 514 230,00
+4 500 100,00
+2310
+Pitná voda
+3 065 800,00
+4 056 000,00
+1 123 207,51
+4 000 378,71
+3 540 800,00
+Ostatní osobní výdaje
+100 000,00
+100 000,00
+86 360,00
+104 852,00
+129 600,00
+Povinné zákonné pojištění odpovědnosti
+0,00
+200,00
+200,00
+200,00
+400,00
+Drobný hmotný dlouhodobý majetek
+0,00
+4 100,00
+4 048,00
+4 048,00
+10 000,00
+Nákup materiálu j.n.
+2 400,00
+2 400,00
+0,00
+2 400,00
+2 400,00
+Elektrická energie
+10 000,00
+10 000,00
+4 764,10
+5 924,00
+10 000,00
+Poštovné
+400,00
+200,00
+0,00
+0,00
+400,00
+Služby peněžních ústavů
+40 000,00
+40 000,00
+3 315,00
+4 000,00
+40 000,00
+Nájemné
+11 000,00
+11 000,00
+0,00
+0,00
+0,00
+Nákup ostatních služeb
+100 000,00
+846 100,00
+544 584,89
+846 100,00
+111 000,00
+Obnova opravy a udržování
+2 800 000,00
+2 800 000,00
+248 100,81
+2 800 000,00
+2 985 000,00
+Pohoštění
+2 000,00
+2 000,00
+980,00
+2 000,00
+2 000,00
+Stavby
+0,00
+240 000,00
+230 854,71
+230 854,71
+250 000,00
+6399
+Ostatní finanční operace
+40 000,00
+40 000,00
+499 186,18
+650 000,00
+550 000,00
+Platby daní a poplatků st. rozpočtu
+40 000,00
+40 000,00
+499 186,18
+650 000,00
+550 000,00
+Výdaje Celkem
+3 105 800,00
+4 096 000,00
+1 622 393,69
+4 650 378,71
+4 090 800,00
+Přebytek + / Schodek -
+409 300,00
+-580 900,00
+2 186 877,67
+-136 148,71
+409 300,00
+Financování
+409 300,00
+-337 000,00
+2 421 780,38
+87 754,00
+409 300,00
+Celkem výdaje + financování
+3 515 100,00
+3 759 000,00
+4 044 174,07
+4 738 132,71 4 500 100,00
+Financování: Přebytkový rozpočet ve výši Kč 409 300,-
+Zůstatek na účtech obce k 31. 12. 2026: předpoklad ,- Kč
+Schváleno Členskou schůzí VOK na zasedání dne xx. 12. 2026 usnesením č. xxxxx
+Sestavila: Silvie Kykalová
+Předsedkyně DSO: Zuzana Kuthanová
+Vyvěšeno na úřední desce: x. 12. 2026
+Rozpočet VOK na rok 2027 - Návrh
+VÝDAJE
+PŘÍJMY
+
+</pre><br><button onclick="toggle('text-1044-42912537')">Zpět</button></td></tr>
+<tr style="font-weight:bold" data-created-at="2026-12-30 07:02:11 +0100" data-relevance="false" data-text="návrh stanovení místní úpravy provozu - parkoviště lidl v mníšku pod brdy: mníšek pod brdy, parkoviš 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+městský úřad černošice  
+odbor stavební úřad – oddělení dopravy a správy komunikací 
+podskalská 19 
+120 00 praha 2 
+ 
+spis. zn.
+s-muce            /osu/bal
+v praze dne 30. 11. 2026
+č.j.: 
+muce             osu 
+ 
+vyřizuje: 
+tel./e-mail: 
+jana balejová, kancelář č.dv.110 
+722 974 977 / jana.balejova@mestocernosice.cz 
+veřejná vyhláška 
+oznámení o návrhu opatření obecné povahy  
+pro stanovení místní úpravy provozu a výzva 
+městský úřad černošice, osú – oddělení dopravy a správy komunikací (dále jen &amp;quot;správní 
+orgán&amp;quot;) příslušný podle § 124 odst. 6 zákona č. 361/2000 sb., o provozu na pozemních 
+komunikacích 
+a 
+o 
+změnách 
+některých 
+zákonů 
+(zákon 
+o 
+silničním 
+provozu), 
+zahájil dne 27. 11. 2026 řízení o návrhu opatření obecné povahy podle ust. § 171 a násl. § 173 
+zákona č. 500/2004 sb., správní řád, ve znění pozdějších předpisů (dále jen „správní řád“) 
+a podle § 77 odst. 1 písm. c), § 77 odst. 5 zákona o silničním provozu č. 361/2000 sb., 
+ve znění pozdějších předpisů a vyhlášky č. 294/2015 sb., kterou se provádí zákon o silničním 
+provozu, předkládá upravený návrh opatření obecné povahy, který dne 27. 11. 2026 
+podala společnost  
+lidl čeká republika s.r.o., ič 26178541, nárožní 1359/11, 158 00 praha 5, 
+v zastoupení na základě plné moci 
+orbiprojekt s.r.o., ič 08436576, poličanská 1487, 190 16 praha 9 
+ve věci 
+stanovení místní úpravy provozu na pozemní komunikaci,  
+na veřejně přístupné účelové komunikaci, parkovišti, nacházející se na pozemcích 
+parc. č. 2890/1, 2890/106, 1963/1, 2890/49, 1962/6, 1962/1, 1961/5, 2890/52, 2890/110 
+v k. ú. mníšek pod brdy – parkoviště u prodejny lidl, 
+spočívající ve vyznačení vodorovného dopravního značení (dále vdz). 
+ 
+komunikace:  
+veřejně přístupná účelová komunikace – parkoviště 
+vyznačit vdz: 
+„v12c“ zákaz zastavení  
+v úseku: 
+podél prodejny lidl, na pozemcích parc. č. 1962/1, 1962/6 v k. ú. mníšek 
+pod brdy, dle návrhu  
+ 
+ 
+vyznačení dopravního značení bude realizováno dle schválené situace dopravního značení, 
+kterou vypracoval ing. lukáš osifčin v srpnu 2026, která je přílohou a nedílnou součástí 
+tohoto návrhu. 
+ 
+odůvodnění 
+městský úřad černošice, osú – oddělení dopravy a správy komunikací obdržel výše uvedený 
+návrh žadatele, lidl čeká republika s.r.o., ič 26178541, nárožní 1359/11, 158 00 praha 5, 
+
+č.j. muce             osu 
+str. 2 
+ 
+v zastoupení na základě plné moci orbiprojekt s.r.o., ič 08436576, poličanská 1487, 
+190 16 praha 9, ve věci stanovení místní úpravy silničního provozu dne 27. 11. 2026.  
+žádost byla podána prostřednictvím právnické osoby, orbiprojekt s.r.o., ič 08436576, 
+poličanská 1487, 190 16 praha 9, která je na základě předložené plné moci oprávněna 
+právnickou osobu lidl čeká republika s.r.o., ič 26178541, nárožní 1359/11, 158 00 praha 5, 
+v dané věci zastupovat.   
+důvodem vyznačení dopravního značení „v12c“ zákaz zastavení na veřejně přístupné 
+účelové komunikaci, parkovišti, nacházející se na pozemcích parc. č. 2890/1, 2890/106, 1963/1, 
+2890/49, 1962/6, 1962/1, 1961/5, 2890/52, 2890/110 v k. ú. mníšek pod brdy – parkoviště 
+před prodejnou lidl, v úseku podél prodejny lidl, je nevhodné parkování/odstavování vozidel, 
+které brání při výjezdu z řádně vyznačených parkovacích míst. 
+žadatel 
+k žádosti 
+doložil 
+situaci 
+dopravního 
+značení, 
+kterou 
+vypracoval 
+ing. lukáš osifčin v srpnu 
+2026, 
+souhlasné stanovisko 
+policie české 
+republiky, 
+krajského ředitelství policie středočeského kraje, územní odbor praha venkov – západ, di 
+ze dne 15. 9. 2026 č. j. krps-253527-2/čj-2026-011606-kl spolu s odsouhlasenou situací 
+dopravního značení. 
+v souladu s ust. § 172 odst. 4 správního řádu může kdokoliv k návrhu opatření obecné povahy 
+uplatnit písemné připomínky, jestliže se domnívá, že jeho práva a povinnosti mohou být 
+tímto opatřením dotčeny.   
+do podkladů opatření obecné povahy lze nahlížet na: 
+městském úřadě černošice, osú – oddělení dopravy a správy komunikací, podskalská 19, 
+120 00 praha 2, kancelář č. 110 v 1. patře, úřední dny pondělí od 8:00 do 11:30 a středa 
+od 12:30 do 17:00 hod., v ostatní dny na základě předchozí vzájemné telefonické dohody 
+s odpovědným referentem. 
+městský úřad černošice, osú – oddělení dopravy a správy komunikací jako příslušný správní 
+orgán podle ust. § 172 odst. 1 správního řádu  
+v y z ý v á 
+dotčené osoby, aby k návrhu opatření obecné povahy podávaly připomínky a námitky  
+a to ve lhůtě do 30 dnů ode dne zveřejnění tohoto návrhu na úřední desce města černošice. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+jana balejová 
+referent oddělení dopravy 
+ a správy komunikací osu 
+ městský úřad černošice 
+&amp;quot;otisk úředního razítka&amp;quot; 
+ 
+ 
+ 
+ 
+ 
+ 
+příloha:  
+schválená situace dopravního značení, kterou vypracoval ing. lukáš osifčin v srpnu 2026 
+ 
+ 
+ 
+
+č.j. muce             osu 
+str. 3 
+ 
+s žádostí o zveřejnění dokumentu na úřední desce a zaslání s potvrzením o vyvěšení zpět 
+na měú černošice. 
+toto oznámení musí být vyvěšeno po dobu 30 dnů na úřední desce: měú černošice, 
+měú mníšek pod brdy 
+ 
+ 
+vyvěšeno dne: ..............................  
+ 
+sejmuto dne: .................................... 
+ 
+ 
+razítko, podpis orgánu, který potvrzuje vyvěšení a sejmutí oznámení. 
+ 
+ 
+ 
+ 
+ 
+ 
+obdrží: 
+účastníci (dodejky): 
+orbiprojekt s.r.o., idds: nhcbs55 
+ 
+sídlo: poličanská č.p. 1487, praha 9 - újezd nad lesy, 190 16 praha 916 
+ 
+zastoupení pro: lidl česká republika s.r.o., nárožní 1359/11, 158 00 praha 
+město mníšek pod brdy, idds: 96ebwrs 
+ 
+sídlo: dobříšská č.p. 56, 252 10 mníšek pod brdy 
+dotčené správní úřady: 
+krajské ředitelství policie středočeského kraje, územní odbor praha – venkov západ, di, 
+idds: 2dtai5u 
+ 
+sídlo: zborovská č.p. 13, 150 00 praha 5 
+ 
+ 
+ 
+
+" data-title="návrh stanovení místní úpravy provozu - parkoviště LIDL v Mníšku pod Brdy: Mníšek pod Brdy, parkoviš" data-keywords="navrh" data-attachment="2026-246968.pdf" data-text-row-id="text-1044-42912542"><td>2026-12-30 07:02:11 +0100</td><td>42912542</td><td>návrh stanovení místní úpravy provozu - parkoviště LIDL v Mníšku pod Brdy: Mníšek pod Brdy, parkoviš<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td>2026-246968.pdf</td><td><button onclick="toggle('text-1044-42912542')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/42912542">odkaz</a></td></tr>
+<tr id="text-1044-42912542" class="text-row" style="display:none"><td colspan="9"><pre>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Městský úřad Černošice  
+Odbor stavební úřad – oddělení dopravy a správy komunikací 
+Podskalská 19 
+120 00 Praha 2 
+ 
+Spis. ZN.
+S-MUCE            /OSU/Bal
+V Praze dne 30. 11. 2026
+Č.j.: 
+MUCE             OSU 
+ 
+vyřizuje: 
+tel./e-mail: 
+Jana Balejová, kancelář č.dv.110 
+722 974 977 / jana.balejova@mestocernosice.cz 
+VEŘEJNÁ VYHLÁŠKA 
+OZNÁMENÍ O NÁVRHU OPATŘENÍ OBECNÉ POVAHY  
+PRO STANOVENÍ MÍSTNÍ ÚPRAVY PROVOZU A VÝZVA 
+Městský úřad Černošice, OSÚ – oddělení dopravy a správy komunikací (dále jen &amp;quot;správní 
+orgán&amp;quot;) příslušný podle § 124 odst. 6 zákona č. 361/2000 Sb., o provozu na pozemních 
+komunikacích 
+a 
+o 
+změnách 
+některých 
+zákonů 
+(zákon 
+o 
+silničním 
+provozu), 
+zahájil dne 27. 11. 2026 řízení o návrhu opatření obecné povahy podle ust. § 171 a násl. § 173 
+zákona č. 500/2004 Sb., správní řád, ve znění pozdějších předpisů (dále jen „správní řád“) 
+a podle § 77 odst. 1 písm. c), § 77 odst. 5 zákona o silničním provozu č. 361/2000 Sb., 
+ve znění pozdějších předpisů a vyhlášky č. 294/2015 Sb., kterou se provádí zákon o silničním 
+provozu, předkládá upravený návrh opatření obecné povahy, který dne 27. 11. 2026 
+podala společnost  
+LIDL Čeká republika s.r.o., IČ 26178541, Nárožní 1359/11, 158 00 Praha 5, 
+v zastoupení na základě plné moci 
+ORBIProjekt s.r.o., IČ 08436576, Poličanská 1487, 190 16 Praha 9 
+ve věci 
+stanovení místní úpravy provozu na pozemní komunikaci,  
+na veřejně přístupné účelové komunikaci, parkovišti, nacházející se na pozemcích 
+parc. č. 2890/1, 2890/106, 1963/1, 2890/49, 1962/6, 1962/1, 1961/5, 2890/52, 2890/110 
+v k. ú. Mníšek pod Brdy – parkoviště u prodejny LIDL, 
+spočívající ve vyznačení vodorovného dopravního značení (dále VDZ). 
+ 
+Komunikace:  
+veřejně přístupná účelová komunikace – parkoviště 
+Vyznačit VDZ: 
+„V12c“ Zákaz zastavení  
+V úseku: 
+podél prodejny LIDL, na pozemcích parc. č. 1962/1, 1962/6 v k. ú. Mníšek 
+pod Brdy, dle návrhu  
+ 
+ 
+Vyznačení dopravního značení bude realizováno dle schválené situace dopravního značení, 
+kterou vypracoval Ing. Lukáš Osifčin v srpnu 2026, která je přílohou a nedílnou součástí 
+tohoto návrhu. 
+ 
+Odůvodnění 
+Městský úřad Černošice, OSÚ – oddělení dopravy a správy komunikací obdržel výše uvedený 
+návrh žadatele, LIDL Čeká republika s.r.o., IČ 26178541, Nárožní 1359/11, 158 00 Praha 5, 
+
+Č.j. MUCE             OSU 
+str. 2 
+ 
+v zastoupení na základě plné moci ORBIProjekt s.r.o., IČ 08436576, Poličanská 1487, 
+190 16 Praha 9, ve věci stanovení místní úpravy silničního provozu dne 27. 11. 2026.  
+Žádost byla podána prostřednictvím právnické osoby, ORBIProjekt s.r.o., IČ 08436576, 
+Poličanská 1487, 190 16 Praha 9, která je na základě předložené plné moci oprávněna 
+právnickou osobu LIDL Čeká republika s.r.o., IČ 26178541, Nárožní 1359/11, 158 00 Praha 5, 
+v dané věci zastupovat.   
+Důvodem vyznačení dopravního značení „V12c“ Zákaz zastavení na veřejně přístupné 
+účelové komunikaci, parkovišti, nacházející se na pozemcích parc. č. 2890/1, 2890/106, 1963/1, 
+2890/49, 1962/6, 1962/1, 1961/5, 2890/52, 2890/110 v k. ú. Mníšek pod Brdy – parkoviště 
+před prodejnou LIDL, v úseku podél prodejny LIDL, je nevhodné parkování/odstavování vozidel, 
+které brání při výjezdu z řádně vyznačených parkovacích míst. 
+Žadatel 
+k žádosti 
+doložil 
+situaci 
+dopravního 
+značení, 
+kterou 
+vypracoval 
+Ing. Lukáš Osifčin v srpnu 
+2026, 
+souhlasné stanovisko 
+Policie České 
+republiky, 
+Krajského ředitelství policie Středočeského kraje, Územní odbor Praha venkov – ZÁPAD, DI 
+ze dne 15. 9. 2026 č. j. KRPS-253527-2/ČJ-2026-011606-Kl spolu s odsouhlasenou situací 
+dopravního značení. 
+V souladu s ust. § 172 odst. 4 správního řádu může kdokoliv k návrhu opatření obecné povahy 
+uplatnit písemné připomínky, jestliže se domnívá, že jeho práva a povinnosti mohou být 
+tímto opatřením dotčeny.   
+Do podkladů opatření obecné povahy lze nahlížet na: 
+Městském úřadě Černošice, OSÚ – oddělení dopravy a správy komunikací, Podskalská 19, 
+120 00 Praha 2, kancelář č. 110 v 1. patře, úřední dny pondělí od 8:00 do 11:30 a středa 
+od 12:30 do 17:00 hod., v ostatní dny na základě předchozí vzájemné telefonické dohody 
+s odpovědným referentem. 
+Městský úřad Černošice, OSÚ – oddělení dopravy a správy komunikací jako příslušný správní 
+orgán podle ust. § 172 odst. 1 správního řádu  
+V Y Z Ý V Á 
+dotčené osoby, aby k návrhu opatření obecné povahy podávaly připomínky a námitky  
+a to ve lhůtě do 30 dnů ode dne zveřejnění tohoto návrhu na úřední desce města Černošice. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Jana Balejová 
+referent oddělení dopravy 
+ a správy komunikací OSU 
+ Městský úřad Černošice 
+&amp;quot;otisk úředního razítka&amp;quot; 
+ 
+ 
+ 
+ 
+ 
+ 
+Příloha:  
+schválená situace dopravního značení, kterou vypracoval Ing. Lukáš Osifčin v srpnu 2026 
+ 
+ 
+ 
+
+Č.j. MUCE             OSU 
+str. 3 
+ 
+S žádostí o zveřejnění dokumentu na úřední desce a zaslání s potvrzením o vyvěšení zpět 
+na MěÚ Černošice. 
+Toto oznámení musí být vyvěšeno po dobu 30 dnů na úřední desce: MěÚ Černošice, 
+MěÚ Mníšek pod Brdy 
+ 
+ 
+Vyvěšeno dne: ..............................  
+ 
+Sejmuto dne: .................................... 
+ 
+ 
+Razítko, podpis orgánu, který potvrzuje vyvěšení a sejmutí oznámení. 
+ 
+ 
+ 
+ 
+ 
+ 
+Obdrží: 
+účastníci (dodejky): 
+ORBIProjekt s.r.o., IDDS: nhcbs55 
+ 
+sídlo: Poličanská č.p. 1487, Praha 9 - Újezd nad Lesy, 190 16 Praha 916 
+ 
+zastoupení pro: Lidl Česká republika s.r.o., Nárožní 1359/11, 158 00 Praha 
+Město Mníšek pod Brdy, IDDS: 96ebwrs 
+ 
+sídlo: Dobříšská č.p. 56, 252 10 Mníšek pod Brdy 
+dotčené správní úřady: 
+Krajské ředitelství policie Středočeského kraje, územní odbor Praha – venkov ZÁPAD, DI, 
+IDDS: 2dtai5u 
+ 
+sídlo: Zborovská č.p. 13, 150 00 Praha 5 
+ 
+ 
+ 
+
+</pre><br><button onclick="toggle('text-1044-42912542')">Zpět</button></td></tr>
 </table>
 <h2>Dashboard 1186 MČ Praha - Čakovice</h2>
 <table id="table-1186" class="sortable" data-asc="false" border=1 cellpadding=6>
@@ -2201845,6 +2206805,436 @@ m „8
 boa KO
 
 </pre><br><button onclick="toggle('text-3680-42003565')">Zpět</button></td></tr>
+<tr style="font-weight:bold" data-created-at="2026-12-30 04:17:33 +0100" data-relevance="false" data-text="oop - oop - stanovení přechodné úpravy provozu obecnými a vybranými schématy na silnicích ii. a iii. třídy pro rok 2027 
+městský úřad v říčanech
+masarykovo náměstí 53/40 | 251 01 říčany
+tel.: +420 323 618 111 | fax: +420 323 603 734 | e-mail: podatelna©ricany.cz | www.ricany.cz
+vaše značka/ze dne:
+spis. znak.:            -murl“
+č.e.:            ,“
+čji            -muri/osad/2003
+útvar měú: odbor správních agend a dopravy dle rozdělovníku
+vyřizuje: lukáš kopecký
+telefon (linka): 274
+e-mail: lukas.kopeckyaricany.cz
+v říčanech dne: 22.12.2026
+veřejná vyhláška
+opatření obecné povahy
+stanovení přechodné úpravy provozu obecnými a vybranými schématy na
+silnicích ii. a 111. třídy pro rok 2027
+městský úřad říčany, odbor správních agend a dopravy, jako místně příslušný obecní úřad obce s
+rozšířenou působností podle ustanovení $ 124 odst. 6 zákona č. 361/2000 sb., o provozu na pozemních
+komunikacích a o změnách některých zákonů (zákon o silničním provozu), ve znění pozdějších předpisů
+(dále jen „zákon o silničním provozu“), na základě podnětu, kterou podala společnost zkp kladno,
+s.r.o., vinařice 669, 273 07 vinařice, ičo: 47545445, dne 22. 10. 2026, a po souhlasu dotčeného orgánu
+policie české republiky, krajského ředitelství policie středočeského kraje, územního odboru praha
+venkov — jih, dopravního inspektorátu, ze dne 17.12.2026 , v souladu s 8 77 odst. 1 písm. c) a odst. 4
+zákona o silničním provozu a podle $ 171 a násl. zákona č. 500/2004 sb., správní řád, ve znění
+pozdějších předpisů,
+stanovuje
+přechodnou úpravu provozu pro vybrané nebo opakované činnosti spojené se správou, údržbou a
+opravami pozemních komunikací na silnicích ii. a iii. třídy ve správním obvodu obce s rozšířenou
+působností říčany, ksús, csm oblast velké popovice a říčany
+dle obecných schémat z tp 66:
+« © obecnými schématy č. b/1, b/2, b/3, b/4, b/5.1, b/5.2, b/6, b/7, b/8, b/14.2, b/14.3,
+© strana1z5
+
+b/24, b/25.1 dle části b technických podmínek
+tp 66 — označení pracovních míst v obci
+obecnými schématy č. c/1, c/2, c/3, c/4, c/5, c/6, c/7, c/11, c/12, c/13, c/14 dle
+části c technických podmínek tp 66— označení pracovních míst mimo obec
+pracovní místo může být doplněno o dza 8,a17,e4
+důvod: zajištění bezpečnosti a plynulosti provozu pro vybrané nebo opakované činností, spojené se
+správou, údržbou a opravami pozemních komunikací
+platnost stanovení: 1. 1. 2027 — 31. 12. 2027
+odpovědná osoba: zdeněk šnajdr, telefonní spojení: 606 770 877, cestmistr, zkp kladno, s.r.o.,
+vinařiice 669, 273 07 vinařice
+podmínky stanovení přechodné úpravy provozu:
+=
+6.
+. trvání přechodné úpravy provozu: 1. 1. 2027 — 31. 12. 2027.
+dopravní značení a dopravní zařízení musí být provedeny a umístěny v souladu s vyhláškou č.
+294/2015 sb., ve znění pozdějších předpisů, normou čsn en 12899-1 a zásadami pro
+označování pracovních míst na pozemních komunikacích (tp 66).
+při označování pracovních míst smí být použita obecná schémata z tp 66 a uvedená v tomto
+opatření obecné povahy. jakékoliv odchylky od těchto schémat nebo jiný rozsah dopravního
+značení podléhají samostatnému stanovení přechodné úpravy provozu. použitá schémata
+mohou být doplněna o dza 8,a17ae4
+žadatel, resp. prováděcí firma, musí ohlásit odboru dopravy — silničnímu správnímu úřadu
+městského úřadu říčany s minimálním předstihem 3 pracovních dní zahájení opakované
+činnosti vykonávané podle tohoto ustanovení. v oznámení bude minimálně uvedeno:
+© © specifikace činnosti, která bude na silnici ii. a iii. třídy prováděna,
+e | termín provádění opakované činnosti,
+© © místo použití schématu (tj. označení silnice, kilometráž a katastrální území obce),
+e © označení použitého schématu
+© identifikační údaje osoby, která bude činnost provádět (název, sídlo, ičo, jméno,
+příjmení a telefon osoby zodpovědné za provádění konkrétní činnosti),
+e identifikační údaje osoby včetně telefonnímu kontaktu zodpovědné za instalaci a
+údržbu dopravního značení
+žadatel, resp. prováděcí firma, musí zadat do aplikace http://ijsu.jsdi.cz národního dopravního
+informačního centra, se sídlem slovenská 1142/7, 702 00 ostrava — přívoz, omezení provozu a
+jeho skutečnou dobu. správce, resp. prováděcí firma musí být před osazením přechodné úpravy
+provozu schopna prokázat, že prostřednictvím aplikace zveřejnil omezení provozu.
+toto stanovení přechodné úpravy provozu lze využít, pokud bude odboru dopravy—
+silničnímu správnímu úřadu městského úřadu říčany řádně tj. zejména včas, nahlášeno
+použití schématu, omezení provozu bude zadáno do shora uvedené aplikace, a ze strany
+strana2z5
+
+měú říčany odboru správních agend a dopravy nebude vysloven nesouhlas s využitím tohoto
+stanovení a dále při splnění podmínek uvedených níže.
+ohlášená činnost musí být započata a ukončena v průběhu jednoho kalendářního dne.
+8. schéma lze použít, budou-li zároveň splněny následující podmínky:
+10.
+11.
+12.
+13.
+14.
+15;
+16.
+© | ohlášená činnost bude ve stejném úseku prováděna max. 2 po sobě jdoucí dny,
+dopravní značení a zařízení musí být umístěno v souladu s podmínkou iv. tohoto
+stanovení,
+© | délka uzavřeného úseku nepřesáhne 100 m,
+© | vuzavřeném úseku se nesmí nacházet autobusová zastávka,
+e © nesmí být omezeno právo využívání sjezdu na sousední nemovitosti či nesmí být
+uzavřena křižovatka.
+organizování, zabezpečení dopravních omezení a umístění přechodného dopravního značení
+je povinen zajistit žadatel nebo jím pověřená osoba a na vyzvání příslušného silničního
+správního úřadu nebo policie čr neprodleně poskytnout informace o důvodech a rozsahu
+dopravního omezení.
+dopravní značení a zařízení musí být po celou dobu prací viditelné z dostatečné vzdálenosti,
+udržováno ve funkčním stavu (čistotě), správně umístěno, nesmí být překryto zelení, sloupy,
+reklamním zařízením apod. a musí být zabezpečeno tak, aby vlivem povětrnostních podmínek
+nebo provozu nedocházelo k jeho deformaci, posunutí, pootočení apod. musí být umístěno
+tak, aby netvořilo překážku rozhledových poměrů, a nesmí zasahovat do průjezdního profilu
+komunikace. bezprostředně po dokončení prací bude přechodné dopravní značení ihned
+odstraněno a případně zakryté stávající značení uvedeno do původního stavu.
+zastavovat vozidla nebo řídit provoz při pracích na pozemní komunikaci smí pouze osoby k
+tomu oprávněné podle $ 79 odst. 1 písm. f) a j) zákona o silničním provozu, (osoby pověřené
+správcem pozemní komunikace a proškolené osoby). tyto osoby jsou povinny dodržovat
+ustanovení $ 79 uvedeného zákona (zejména být náležitě ustrojeny a vybaveny předepsaným
+oděvem a zastavovacím terčem). po celou dobu provádění prací musí být zajištěn bezpečný a
+plynulý průjezd vozidlům integrovaného záchranného systému.
+omezení silničního provozu v místech prací smí být pouze částečné, bez odklonu dopravy na
+jinou komunikaci (bez objížďky), kdy musí vždy zůstat alespoň jeden jízdní pruh plně průjezdný.
+vedení provozu v oblasti pracovního místa musí být pro účastníky silničního provozu včas
+rozeznatelné, jednoznačně pochopitelné a bezpečné.
+s pracemi, pro něž je pracovní místo zřizováno, smí být započato teprve poté, co je již
+instalováno veškeré stanovené dopravní značení, světelné signály a dopravní zařízení.
+pokud je to možné, provádí se práce spojené s označením pracovního místa v době nízkých
+intenzit provozu, tj. mimo dopravní špičky.
+při pracích spojených s označením pracovního místa musí být zajištěna bezpečnost osob
+vykonávajících tyto práce i bezpečnost silničního provozu.
+strana3z5
+
+17. v případě nesouladu stávajícího dopravního značení s přechodným dopravním značením musí
+být dočasná neplatnost stávající značky vyznačena jejím přeškrtnutím páskou s oranžovo-
+červeným pruhem o šířce min. 50 mm z retro reflexního materiálu (třídy min. r1 dle čsn en
+12899-1) tak, aby při jejím odstranění nedošlo k poškození činné plochy značky nebo zakrytím.
+tímto způsobem nelze zrušit platnost dopravní značky upravující přednost, kterou je v případě
+nesouladu nutné zcela zakrýt.
+18. nedodržení podmínek tohoto stanovení může být důvodem pro neudělení souhlasu
+s využitím tohoto stanovení pro další nahlašované činnosti a následný postih, jakožto
+přestupku dle ust, $ 42b zákona o pozemních komunikacích
+odůvodnění:
+žadatel podal dne 22. 10. 2026 podnět o stanovení přechodné úpravy provozu pro vybrané a
+opakované činnosti spojené se správou a údržbou pozemních komunikací na silnicích ii. a iii. třídy ve
+správním obvodu obce s rozšířenou působností říčany. návrh obecných schémat dopravního značení
+byl projednán s dotčeným orgánem policie české republiky, krajským ředitelstvím policie
+středočeského kraje, územním odborem praha venkov — jih, dopravním inspektorátem, který k němu
+dal souhlas dne 17.12.2026. správní úřad podnět posoudil z hlediska bezpečnosti a plynulosti silničního
+provozu a shledal, že stanovení přechodné úpravy provozu je vhodné pro bezpečné provádění
+vybraných a opakovaných činností, spojených se správou, údržbou a opravami pozemních komunikací.
+podle 8 77 odst. 4 a 5 zákona o silničním provozu se při stanovení přechodné úpravy provozu
+nedoručuje návrh opatření obecné povahy a nevyzývají se dotčené osoby k podání připomínek nebo
+námitek.
+poučení:
+proti opatření obecné povahy nelze dle ust. $ 173 odst. 2 správního řádu podat opravný prostředek.
+opatření obecné povahy nabývá dle 8 77 odst. 5 zákona o silničním provozu účinnosti pátým dnem po
+dni vyvěšení veřejné vyhlášky. městský úřad říčany, odbor správních agend a dopravy, si vyhrazuje
+právo toto stanovení změnit nebo doplnit, jestliže to bude vyžadovat změna silničního provozu nebo
+veřejný zájem.
+lukáš kopecký
+oprávněná úřední osoba
+„otisk úředního razítka“
+rozdělovník — obdrží:
+zkp kladno, s.r.o., vinařice 669, 273 07 vinařice
+policie čr křpsk di praha venkov — jih
+ksús středočeského kraje
+strana4z5
+
+s žádostí o zveřejnění na úřední desce:
+město říčany,
+obec babice
+obec březí
+obec černé voděrady
+obec čestlice
+obec dobřejovice
+obec doubek
+obec herink
+obec hrusice
+obec jevany
+obec kaliště
+obec kamenice
+obec klokočná
+obec konojedy
+obec kostelec nad černými lesy
+obec kostelec u křížků
+obec kozojedy
+obec křenice
+obec křížkový újezdec
+obec kunice
+obec louňovice
+obec mirošovice
+obec mnichovice
+obec modletice
+obec mukařov
+obec nučice
+obec nupaky
+obec oleška
+obec ondřejov
+obec oplany
+obec pětihosty
+obec petříkov
+obec popovičky
+obec prusice
+obec radějovice
+obec říčany
+obec senohraby
+obec sluštice
+obec stránčice
+obec struhařov
+obec stříbrná skalice
+obec sulice
+obec světice
+obec svojetice
+obec štíhlice
+obec tehov
+obec tehovec
+obec velké popovice
+obec vlkančice
+obec všestary
+obec výžerky
+obec vyžlovka
+obec zvánovice
+strana5z5
+
+" data-title="OOP - OOP - stanovení přechodné úpravy provozu obecnými a vybranými schématy na silnicích II. a III. třídy pro rok 2027" data-keywords="oop" data-attachment="OOP - stanovení přechodné úpravy provozu obecnými a vybranými schématy na silnicích II. a III. třídy pro rok 2027" data-text-row-id="text-3680-42905497"><td>2026-12-30 04:17:33 +0100</td><td>42905497</td><td>OOP - OOP - stanovení přechodné úpravy provozu obecnými a vybranými schématy na silnicích II. a III. třídy pro rok 2027<span class='recent-badge'>Nedávno</span></td><td>oop</td><td>false</td><td></td><td>OOP - stanovení přechodné úpravy provozu obecnými a vybranými schématy na silnicích II. a III. třídy pro rok 2027</td><td><button onclick="toggle('text-3680-42905497')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/42905497">odkaz</a></td></tr>
+<tr id="text-3680-42905497" class="text-row" style="display:none"><td colspan="9"><pre>
+MĚSTSKÝ ÚŘAD V ŘÍČANECH
+Masarykovo náměstí 53/40 | 251 01 Říčany
+tel.: +420 323 618 111 | fax: +420 323 603 734 | e-mail: podatelna©ricany.cz | www.ricany.cz
+Vaše značka/ze dne:
+Spis. znak.:            -MURL“
+Č.e.:            ,“
+čji            -MURI/OSAD/2003
+Útvar MěÚ: Odbor správních agend a dopravy Dle rozdělovníku
+Vyřizuje: Lukáš Kopecký
+Telefon (linka): 274
+E-mail: lukas.kopeckyAricany.cz
+V Říčanech dne: 22.12.2026
+VEŘEJNÁ VYHLÁŠKA
+OPATŘENÍ OBECNÉ POVAHY
+STANOVENÍ PŘECHODNÉ ÚPRAVY PROVOZU OBECNÝMI A VYBRANÝMI SCHÉMATY NA
+SILNICÍCH II. A 111. TŘÍDY PRO ROK 2027
+Městský úřad Říčany, odbor správních agend a dopravy, jako místně příslušný obecní úřad obce s
+rozšířenou působností podle ustanovení $ 124 odst. 6 zákona č. 361/2000 Sb., o provozu na pozemních
+komunikacích a o změnách některých zákonů (zákon o silničním provozu), ve znění pozdějších předpisů
+(dále jen „zákon o silničním provozu“), na základě podnětu, kterou podala společnost ZKP Kladno,
+s.r.o., Vinařice 669, 273 07 Vinařice, IČO: 47545445, dne 22. 10. 2026, a po souhlasu dotčeného orgánu
+Policie České republiky, Krajského ředitelství policie Středočeského kraje, územního odboru Praha
+venkov — JIH, dopravního inspektorátu, ze dne 17.12.2026 , v souladu s 8 77 odst. 1 písm. c) a odst. 4
+zákona o silničním provozu a podle $ 171 a násl. zákona č. 500/2004 Sb., správní řád, ve znění
+pozdějších předpisů,
+stanovuje
+přechodnou úpravu provozu pro vybrané nebo opakované činnosti spojené se správou, údržbou a
+opravami pozemních komunikací na silnicích II. a III. třídy ve správním obvodu obce s rozšířenou
+působností Říčany, KSÚS, CSM oblast Velké Popovice a Říčany
+dle obecných schémat z TP 66:
+« © Obecnými schématy č. B/1, B/2, B/3, B/4, B/5.1, B/5.2, B/6, B/7, B/8, B/14.2, B/14.3,
+© Strana1z5
+
+B/24, B/25.1 dle části B Technických podmínek
+TP 66 — označení pracovních míst v obci
+Obecnými schématy č. C/1, C/2, C/3, C/4, C/5, C/6, C/7, C/11, C/12, C/13, C/14 dle
+části C Technických podmínek TP 66— označení pracovních míst mimo obec
+Pracovní místo může být doplněno o DZA 8,A17,E4
+Důvod: Zajištění bezpečnosti a plynulosti provozu pro vybrané nebo opakované činností, spojené se
+správou, údržbou a opravami pozemních komunikací
+Platnost stanovení: 1. 1. 2027 — 31. 12. 2027
+Odpovědná osoba: Zdeněk Šnajdr, telefonní spojení: 606 770 877, cestmistr, ZKP Kladno, s.r.o.,
+Vinařiice 669, 273 07 Vinařice
+Podmínky stanovení přechodné úpravy provozu:
+=
+6.
+. Trvání přechodné úpravy provozu: 1. 1. 2027 — 31. 12. 2027.
+Dopravní značení a dopravní zařízení musí být provedeny a umístěny v souladu s vyhláškou č.
+294/2015 Sb., ve znění pozdějších předpisů, normou ČSN EN 12899-1 a Zásadami pro
+označování pracovních míst na pozemních komunikacích (TP 66).
+Při označování pracovních míst smí být použita obecná schémata z TP 66 a uvedená v tomto
+opatření obecné povahy. Jakékoliv odchylky od těchto schémat nebo jiný rozsah dopravního
+značení podléhají samostatnému stanovení přechodné úpravy provozu. Použitá schémata
+mohou být doplněna o DZA 8,A17aE4
+Žadatel, resp. prováděcí firma, musí ohlásit odboru dopravy — silničnímu správnímu úřadu
+Městského úřadu Říčany s minimálním předstihem 3 pracovních dní zahájení opakované
+činnosti vykonávané podle tohoto ustanovení. V oznámení bude minimálně uvedeno:
+© © specifikace činnosti, která bude na silnici II. a III. třídy prováděna,
+e | termín provádění opakované činnosti,
+© © místo použití schématu (tj. označení silnice, kilometráž a katastrální území obce),
+e © označení použitého schématu
+© identifikační údaje osoby, která bude činnost provádět (název, sídlo, IČO, jméno,
+příjmení a telefon osoby zodpovědné za provádění konkrétní činnosti),
+e identifikační údaje osoby včetně telefonnímu kontaktu zodpovědné za instalaci a
+údržbu dopravního značení
+Žadatel, resp. prováděcí firma, musí zadat do aplikace http://ijsu.jsdi.cz národního dopravního
+informačního centra, se sídlem Slovenská 1142/7, 702 00 Ostrava — Přívoz, omezení provozu a
+jeho skutečnou dobu. Správce, resp. prováděcí firma musí být před osazením přechodné úpravy
+provozu schopna prokázat, že prostřednictvím aplikace zveřejnil omezení provozu.
+Toto stanovení přechodné úpravy provozu lze využít, pokud bude odboru dopravy—
+silničnímu správnímu úřadu Městského úřadu Říčany řádně tj. zejména včas, nahlášeno
+použití schématu, omezení provozu bude zadáno do shora uvedené aplikace, a ze strany
+Strana2z5
+
+MěÚ Říčany odboru správních agend a dopravy nebude vysloven nesouhlas s využitím tohoto
+stanovení a dále při splnění podmínek uvedených níže.
+Ohlášená činnost musí být započata a ukončena v průběhu jednoho kalendářního dne.
+8. Schéma lze použít, budou-li zároveň splněny následující podmínky:
+10.
+11.
+12.
+13.
+14.
+15;
+16.
+© | ohlášená činnost bude ve stejném úseku prováděna max. 2 po sobě jdoucí dny,
+dopravní značení a zařízení musí být umístěno v souladu s podmínkou IV. tohoto
+stanovení,
+© | délka uzavřeného úseku nepřesáhne 100 m,
+© | vuzavřeném úseku se nesmí nacházet autobusová zastávka,
+e © nesmí být omezeno právo využívání sjezdu na sousední nemovitosti či nesmí být
+uzavřena křižovatka.
+Organizování, zabezpečení dopravních omezení a umístění přechodného dopravního značení
+je povinen zajistit žadatel nebo jím pověřená osoba a na vyzvání příslušného silničního
+správního úřadu nebo Policie ČR neprodleně poskytnout informace o důvodech a rozsahu
+dopravního omezení.
+Dopravní značení a zařízení musí být po celou dobu prací viditelné z dostatečné vzdálenosti,
+udržováno ve funkčním stavu (čistotě), správně umístěno, nesmí být překryto zelení, sloupy,
+reklamním zařízením apod. a musí být zabezpečeno tak, aby vlivem povětrnostních podmínek
+nebo provozu nedocházelo k jeho deformaci, posunutí, pootočení apod. Musí být umístěno
+tak, aby netvořilo překážku rozhledových poměrů, a nesmí zasahovat do průjezdního profilu
+komunikace. Bezprostředně po dokončení prací bude přechodné dopravní značení ihned
+odstraněno a případně zakryté stávající značení uvedeno do původního stavu.
+Zastavovat vozidla nebo řídit provoz při pracích na pozemní komunikaci smí pouze osoby k
+tomu oprávněné podle $ 79 odst. 1 písm. f) a j) zákona o silničním provozu, (osoby pověřené
+správcem pozemní komunikace a proškolené osoby). Tyto osoby jsou povinny dodržovat
+ustanovení $ 79 uvedeného zákona (zejména být náležitě ustrojeny a vybaveny předepsaným
+oděvem a zastavovacím terčem). Po celou dobu provádění prací musí být zajištěn bezpečný a
+plynulý průjezd vozidlům integrovaného záchranného systému.
+Omezení silničního provozu v místech prací smí být pouze částečné, bez odklonu dopravy na
+jinou komunikaci (bez objížďky), kdy musí vždy zůstat alespoň jeden jízdní pruh plně průjezdný.
+Vedení provozu v oblasti pracovního místa musí být pro účastníky silničního provozu včas
+rozeznatelné, jednoznačně pochopitelné a bezpečné.
+S pracemi, pro něž je pracovní místo zřizováno, smí být započato teprve poté, co je již
+instalováno veškeré stanovené dopravní značení, světelné signály a dopravní zařízení.
+Pokud je to možné, provádí se práce spojené s označením pracovního místa v době nízkých
+intenzit provozu, tj. mimo dopravní špičky.
+Při pracích spojených s označením pracovního místa musí být zajištěna bezpečnost osob
+vykonávajících tyto práce i bezpečnost silničního provozu.
+Strana3z5
+
+17. V případě nesouladu stávajícího dopravního značení s přechodným dopravním značením musí
+být dočasná neplatnost stávající značky vyznačena jejím přeškrtnutím páskou s oranžovo-
+červeným pruhem o šířce min. 50 mm z retro reflexního materiálu (třídy min. R1 dle ČSN EN
+12899-1) tak, aby při jejím odstranění nedošlo k poškození činné plochy značky nebo zakrytím.
+Tímto způsobem nelze zrušit platnost dopravní značky upravující přednost, kterou je v případě
+nesouladu nutné zcela zakrýt.
+18. Nedodržení podmínek tohoto stanovení může být důvodem pro neudělení souhlasu
+s využitím tohoto stanovení pro další nahlašované činnosti a následný postih, jakožto
+přestupku dle ust, $ 42b zákona o pozemních komunikacích
+Odůvodnění:
+Žadatel podal dne 22. 10. 2026 podnět o stanovení přechodné úpravy provozu pro vybrané a
+opakované činnosti spojené se správou a údržbou pozemních komunikací na silnicích II. a III. třídy ve
+správním obvodu obce s rozšířenou působností Říčany. Návrh obecných schémat dopravního značení
+byl projednán s dotčeným orgánem Policie České republiky, Krajským ředitelstvím policie
+Středočeského kraje, územním odborem Praha venkov — JIH, dopravním inspektorátem, který k němu
+dal souhlas dne 17.12.2026. Správní úřad podnět posoudil z hlediska bezpečnosti a plynulosti silničního
+provozu a shledal, že stanovení přechodné úpravy provozu je vhodné pro bezpečné provádění
+vybraných a opakovaných činností, spojených se správou, údržbou a opravami pozemních komunikací.
+Podle 8 77 odst. 4 a 5 zákona o silničním provozu se při stanovení přechodné úpravy provozu
+nedoručuje návrh opatření obecné povahy a nevyzývají se dotčené osoby k podání připomínek nebo
+námitek.
+Poučení:
+Proti opatření obecné povahy nelze dle ust. $ 173 odst. 2 správního řádu podat opravný prostředek.
+Opatření obecné povahy nabývá dle 8 77 odst. 5 zákona o silničním provozu účinnosti pátým dnem po
+dni vyvěšení veřejné vyhlášky. Městský úřad Říčany, odbor správních agend a dopravy, si vyhrazuje
+právo toto stanovení změnit nebo doplnit, jestliže to bude vyžadovat změna silničního provozu nebo
+veřejný zájem.
+Lukáš Kopecký
+oprávněná úřední osoba
+„otisk úředního razítka“
+Rozdělovník — obdrží:
+ZKP Kladno, s.r.o., Vinařice 669, 273 07 Vinařice
+Policie ČR KŘPSK DI Praha venkov — JIH
+KSÚS Středočeského kraje
+Strana4z5
+
+S žádostí o zveřejnění na úřední desce:
+Město Říčany,
+Obec Babice
+Obec Březí
+Obec Černé Voděrady
+Obec Čestlice
+Obec Dobřejovice
+Obec Doubek
+Obec Herink
+Obec Hrusice
+Obec Jevany
+Obec Kaliště
+Obec Kamenice
+Obec Klokočná
+Obec Konojedy
+Obec Kostelec nad Černými lesy
+Obec Kostelec u Křížků
+Obec Kozojedy
+Obec Křenice
+Obec Křížkový Újezdec
+Obec Kunice
+Obec Louňovice
+Obec Mirošovice
+Obec Mnichovice
+Obec Modletice
+Obec Mukařov
+Obec Nučice
+Obec Nupaky
+Obec Oleška
+Obec Ondřejov
+Obec Oplany
+Obec Pětihosty
+Obec Petříkov
+Obec Popovičky
+Obec Prusice
+Obec Radějovice
+Obec Říčany
+Obec Senohraby
+Obec Sluštice
+Obec Stránčice
+Obec Struhařov
+Obec Stříbrná Skalice
+Obec Sulice
+Obec Světice
+Obec Svojetice
+Obec Štíhlice
+Obec Tehov
+Obec Tehovec
+Obec Velké Popovice
+Obec Vlkančice
+Obec Všestary
+Obec Výžerky
+Obec Vyžlovka
+Obec Zvánovice
+Strana5z5
+
+</pre><br><button onclick="toggle('text-3680-42905497')">Zpět</button></td></tr>
 </table>
 <h2>Dashboard 3812 Obec Pohoří (Praha-západ)</h2>
 <table id="table-3812" class="sortable" data-asc="false" border=1 cellpadding=6>
