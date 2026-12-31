@@ -1,5 +1,5 @@
 <!doctype html>
-<html><head><meta charset='utf-8'><title>Edesky results (cyklo, navrh, oop)</title><script>function parseCreatedDate(value){if(!value){return null;}var d=new Date(value);if(Number.isNaN(d.getTime())){var iso = value.trim(); if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) { d = new Date(iso + 'T00:00:00Z'); } else if (/^\d{4}-\d{2}-\d{2}T/.test(iso)) { d = new Date(iso); } else { return null;}}return d;}function ageInDays(value, now){var created=parseCreatedDate(value); if(!created || Number.isNaN(created.getTime())) return null; var diff = now.getTime() - created.getTime(); return Math.max(0, Math.floor(diff / 86400000));}function toggle(id){var e=document.getElementById(id);if(e.style.display=='none'){e.style.display='table-row';}else{e.style.display='none';}}function sortTable(tableId,col){var table=document.getElementById(tableId);var tbody=table.tBodies[0];var rows=Array.from(tbody.rows).filter(r=>!r.classList.contains('hidden-text')&&!r.classList.contains('text-row'));var asc=table.dataset.asc==='true'?false:true;rows.sort((a,b)=>{var x=(a.dataset.valueForSort||a.cells[col]?.innerText||'').trim().toLowerCase();var y=(b.dataset.valueForSort||b.cells[col]?.innerText||'').trim().toLowerCase();var xn=parseFloat(x.replace(/[^0-9\.]/g,''));var yn=parseFloat(y.replace(/[^0-9\.]/g,''));if(!isNaN(xn)&&!isNaN(yn)){x=xn;y=yn;}if(x<y)return asc?-1:1; if(x>y)return asc?1:-1; return 0;});rows.forEach(r=>tbody.appendChild(r));table.dataset.asc=asc;};function refreshRecentBadges(){var now=new Date();document.querySelectorAll('tr[data-created-at]').forEach(function(row){var value=row.dataset.createdAt || row.getAttribute('data-created-at');var days=ageInDays(value, now);var badge=row.querySelector('.recent-badge');if(!badge) return;var recent = days !== null && days <= 30;var rel=(row.dataset.relevance||'').toLowerCase();badge.textContent = recent ? 'Nedávno (' + days + 'd)' : 'Starší (' + (days===null ? '—' : days + 'd') + ')';badge.classList.toggle('recent-badge', recent);badge.classList.toggle('stale-badge', !recent);row.classList.toggle('recent-row', recent && rel === 'true');});}function filterTables(){var q=document.getElementById('filter-q').value.toLowerCase();var rsel=document.getElementById('filter-relevance').value;var recentOnly=document.getElementById('filter-recent').checked;var tables=document.querySelectorAll('table.sortable');tables.forEach(table=>{Array.from(table.tBodies[0].rows).forEach(row=>{if(row.classList.contains('hidden-text')||row.classList.contains('text-row')) return;var text=(row.dataset.title||'')+' '+(row.dataset.text||'')+' '+(row.dataset.keywords||'')+' '+(row.dataset.attachment||'');var rel=(row.dataset.relevance||'').toLowerCase();var createdAt=row.dataset.createdAt || row.getAttribute('data-created-at');var days=ageInDays(createdAt, new Date());var recent = days !== null && days <= 30;var ok=true; if(q && text.toLowerCase().indexOf(q)===-1) ok=false; if(rsel==='true'&&rel!=='true') ok=false; if(rsel==='false'&&rel!=='false') ok=false; if(recentOnly && !recent) ok=false; row.style.display=ok?'':'none';var textRowId=row.dataset.textRowId;if(textRowId){var textRow=document.getElementById(textRowId);if(textRow){textRow.style.display='none';}}});});}document.addEventListener('DOMContentLoaded', function(){refreshRecentBadges(); filterTables();});</script><style>body{font-family:Segoe UI,Arial,sans-serif;background:#f4f6fa;color:#1f1f1f;margin:0;padding:20px;}h1,h2{font-family:Inter,Segoe UI,Arial,sans-serif;}table{width:100%;border-collapse:collapse;margin-bottom:20px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,0.08);}th,td{border:1px solid #d6dde6;padding:8px;text-align:left;}th{background:#1f497d;color:#fff;cursor:pointer;position:relative;}th:hover{background:#16406b;}tr:nth-child(even){background:#f9fbff;}tr.recent-row[data-relevance='true']{background:#ebfff5;border-left:4px solid #1fa76b;}button{background:#1f4e79;color:#fff;border:none;border-radius:4px;padding:5px 9px;cursor:pointer;}button:hover{background:#12325a;} .controls{margin:0 0 10px;display:flex;gap:8px;flex-wrap:wrap;} .controls input,.controls select{padding:6px 8px;border-radius:4px;border:1px solid #ccc;} .recent-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dff7ea;color:#0f6b42;margin-left:8px;} .stale-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#eef1f6;color:#53637d;margin-left:8px;}pre{background:#eef3ff;border:1px solid #cdd5e8;padding:10px;border-radius:5px;white-space:pre-wrap;word-break:break-word;}</style></head><body><h1>Edesky results (cyklo, navrh, oop) — generated 2026-12-30T14:01:31.261039+00:00Z</h1>
+<html><head><meta charset='utf-8'><title>Edesky results (cyklo, navrh, oop)</title><script>function parseCreatedDate(value){if(!value){return null;}var d=new Date(value);if(Number.isNaN(d.getTime())){var iso = value.trim(); if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) { d = new Date(iso + 'T00:00:00Z'); } else if (/^\d{4}-\d{2}-\d{2}T/.test(iso)) { d = new Date(iso); } else { return null;}}return d;}function ageInDays(value, now){var created=parseCreatedDate(value); if(!created || Number.isNaN(created.getTime())) return null; var diff = now.getTime() - created.getTime(); return Math.max(0, Math.floor(diff / 86400000));}function toggle(id){var e=document.getElementById(id);if(e.style.display=='none'){e.style.display='table-row';}else{e.style.display='none';}}function sortTable(tableId,col){var table=document.getElementById(tableId);var tbody=table.tBodies[0];var rows=Array.from(tbody.rows).filter(r=>!r.classList.contains('hidden-text')&&!r.classList.contains('text-row'));var asc=table.dataset.asc==='true'?false:true;rows.sort((a,b)=>{var x=(a.dataset.valueForSort||a.cells[col]?.innerText||'').trim().toLowerCase();var y=(b.dataset.valueForSort||b.cells[col]?.innerText||'').trim().toLowerCase();var xn=parseFloat(x.replace(/[^0-9\.]/g,''));var yn=parseFloat(y.replace(/[^0-9\.]/g,''));if(!isNaN(xn)&&!isNaN(yn)){x=xn;y=yn;}if(x<y)return asc?-1:1; if(x>y)return asc?1:-1; return 0;});rows.forEach(r=>tbody.appendChild(r));table.dataset.asc=asc;};function refreshRecentBadges(){var now=new Date();document.querySelectorAll('tr[data-created-at]').forEach(function(row){var value=row.dataset.createdAt || row.getAttribute('data-created-at');var days=ageInDays(value, now);var badge=row.querySelector('.recent-badge');if(!badge) return;var recent = days !== null && days <= 30;var rel=(row.dataset.relevance||'').toLowerCase();badge.textContent = recent ? 'Nedávno (' + days + 'd)' : 'Starší (' + (days===null ? '—' : days + 'd') + ')';badge.classList.toggle('recent-badge', recent);badge.classList.toggle('stale-badge', !recent);row.classList.toggle('recent-row', recent && rel === 'true');});}function filterTables(){var q=document.getElementById('filter-q').value.toLowerCase();var rsel=document.getElementById('filter-relevance').value;var recentOnly=document.getElementById('filter-recent').checked;var tables=document.querySelectorAll('table.sortable');tables.forEach(table=>{Array.from(table.tBodies[0].rows).forEach(row=>{if(row.classList.contains('hidden-text')||row.classList.contains('text-row')) return;var text=(row.dataset.title||'')+' '+(row.dataset.text||'')+' '+(row.dataset.keywords||'')+' '+(row.dataset.attachment||'');var rel=(row.dataset.relevance||'').toLowerCase();var createdAt=row.dataset.createdAt || row.getAttribute('data-created-at');var days=ageInDays(createdAt, new Date());var recent = days !== null && days <= 30;var ok=true; if(q && text.toLowerCase().indexOf(q)===-1) ok=false; if(rsel==='true'&&rel!=='true') ok=false; if(rsel==='false'&&rel!=='false') ok=false; if(recentOnly && !recent) ok=false; row.style.display=ok?'':'none';var textRowId=row.dataset.textRowId;if(textRowId){var textRow=document.getElementById(textRowId);if(textRow){textRow.style.display='none';}}});});}document.addEventListener('DOMContentLoaded', function(){refreshRecentBadges(); filterTables();});</script><style>body{font-family:Segoe UI,Arial,sans-serif;background:#f4f6fa;color:#1f1f1f;margin:0;padding:20px;}h1,h2{font-family:Inter,Segoe UI,Arial,sans-serif;}table{width:100%;border-collapse:collapse;margin-bottom:20px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,0.08);}th,td{border:1px solid #d6dde6;padding:8px;text-align:left;}th{background:#1f497d;color:#fff;cursor:pointer;position:relative;}th:hover{background:#16406b;}tr:nth-child(even){background:#f9fbff;}tr.recent-row[data-relevance='true']{background:#ebfff5;border-left:4px solid #1fa76b;}button{background:#1f4e79;color:#fff;border:none;border-radius:4px;padding:5px 9px;cursor:pointer;}button:hover{background:#12325a;} .controls{margin:0 0 10px;display:flex;gap:8px;flex-wrap:wrap;} .controls input,.controls select{padding:6px 8px;border-radius:4px;border:1px solid #ccc;} .recent-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dff7ea;color:#0f6b42;margin-left:8px;} .stale-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#eef1f6;color:#53637d;margin-left:8px;}pre{background:#eef3ff;border:1px solid #cdd5e8;padding:10px;border-radius:5px;white-space:pre-wrap;word-break:break-word;}</style></head><body><h1>Edesky results (cyklo, navrh, oop) — generated 2026-12-31T14:14:46.074268+00:00Z</h1>
 <div class="controls"><label>Filtr text: <input id="filter-q" type="text" oninput="filterTables()" placeholder="hledat..." /></label><label>Relevance: <select id="filter-relevance" onchange="filterTables()"><option value="all">vše</option><option value="true">jen true</option><option value="false">jen false</option></select></label><label><input id="filter-recent" type="checkbox" onchange="filterTables()" checked /> jen posledních 30 dní</label></div><h2>Dashboard 109 Praha 1</h2>
 <table id="table-109" class="sortable" data-asc="false" border=1 cellpadding=6>
 <tr><th onclick="sortTable('table-109',0)">Datum vytvoření 🔽</th><th onclick="sortTable('table-109',1)">Edesky ID</th><th onclick="sortTable('table-109',2)">Název zápisu</th><th onclick="sortTable('table-109',3)">Vyhledaná klíčová slova</th><th onclick="sortTable('table-109',4)">Relevantní pro cyklistiku</th><th onclick="sortTable('table-109',5)">Nalezené výrazy</th><th onclick="sortTable('table-109',6)">Příloha</th><th onclick="sortTable('table-109',7)">Text přílohy</th><th>Odkaz</th></tr>
@@ -665407,448 +665407,6 @@ Přílohy:
 č. 2 k DZ - Účetní doklad o zaúčtování příjmů 
 
 </pre><br><button onclick="toggle('text-159-37141700')">Zpět</button></td></tr>
-<tr style="font-weight:bold" data-created-at="2026-10-21 04:21:32 +0200" data-relevance="false" data-text="rozpočtové opatření - usnesení rady č.2351 - k návrhu na navýšení rozpočtu vlastního hlavního města prahy v roce 2026 o poskytnuté transfery ze státního rozpočtu z ministerstva pro místní rozvoj z 
-hlavní město praha 
- 
-rada hlavního města prahy 
- 
-u s n e s e n í 
-rady hlavního města prahy 
- 
-číslo 2351 
-ze dne  19.10.2026 
-k návrhu na navýšení rozpočtu vlastního hlavního města prahy v roce 2026 o poskytnuté 
-transfery ze státního rozpočtu z ministerstva pro místní rozvoj z operačního programu        
-irop - č. 117030 určené pro mč hmp a poskytnutí účelových investičních a neinvestičních 
-dotací mč praha 3 
- 
-rada hlavního města prahy   
-i .  
-s c h v a l u j e 
-1.  úpravu rozpočtu vlastního hlavního města prahy na rok 2026 dle přílohy č. 1 tohoto 
-usnesení 
-2.  poskytnutí účelových investičních a neinvestičních dotací mč praha 3 dle přílohy    
-č. 1 tohoto usnesení 
-i i .  u k l á d á 
-1.  mhmp - roz mhmp 
-1.  realizovat rozpočtová opatření dle bodu i. tohoto usnesení 
-termín: 23.10.2026 
- 
- 
-doc. mudr. bohuslav svoboda, csc. v. r. 
-primátor hl.m. prahy 
- 
- 
- 
- 
- 
-mgr. ing. jaromír beránek v. r. 
-i. náměstek primátora hl.m. prahy 
- 
- 
- 
- 
- 
- 
- 
- 
- 
-  
-předkladatel:  radní ing. zdeněk kovářík 
-tisk: 
-r-60076  
-provede: 
-mhmp - roz mhmp  
-na vědomí: 
-odborům mhmp  
-  
-  
-
-příloha č. 1 k usnesení rady hmp č. 2351 ze dne 19. 10. 2026
-roz mhmp
-0016358060059
-mmr irop - sr - investice
-0000
-4216
-17518
-1
-149
-0216
-1 948,2
-1 948 225,68
-roz mhmp
-0016358060059
-mmr irop - eu - investice
-0000
-4216
-17519
-5
-149
-0216
-7 792,9
-7 792 902,72
-roz mhmp
-0016358060059
-mmr irop - sr - neinvestice
-0000
-4116
-17084
-1
-149
-0216
-136,4
-136 375,80
-roz mhmp
-0016358060059
-mmr irop - eu - neinvestice
-0000
-4116
-17085
-5
-149
-0216
-545,5
-545 503,19
-c e l k e m
-10 423,0 10 423 007,39
- 
-praha 3
-0016358000003
-eu-posílení potenciálu parku židovské pece - 
-etapy a1, a2, b, e (projekt č. 
-cz.06.02.02/00/22_065/0005098)
-6330
-6363
-17518
-0
-000
-0216
-1 948,2
-1 948 225,68
-praha 3
-0016358000003
-eu-posílení potenciálu parku židovské pece - 
-etapy a1, a2, b, e (projekt č. 
-cz.06.02.02/00/22_065/0005098)
-6330
-6363
-17519
-0
-000
-0216
-7 792,9
-7 792 902,72
-praha 3
-0016358000003
-eu-posílení potenciálu parku židovské pece - 
-etapy a1, a2, b, e (projekt č. 
-cz.06.02.02/00/22_065/0005098)
-6330
-5347
-17084
-0
-000
-0216
-136,4
-136 375,80
-praha 3
-0016358000003
-eu-posílení potenciálu parku židovské pece - 
-etapy a1, a2, b, e (projekt č. 
-cz.06.02.02/00/22_065/0005098)
-6330
-5347
-17085
-0
-000
-0216
-545,5
-545 503,19
-c e l k e m
-10 423,0 10 423 007,39
-  úprava rozpočtu vlastního hlavního města prahy 
-i. úprava rozpočtu příjmů  včetně tř. 8 - financování (strana md)
-odbor/organizace
-číslo akce/org
-účel / název akce
-odpa
-pol
-uz
-pj
-nástroj
-úprava rozpočtu  
-(v tis. kč)
-částka       
-(v kč)
-orj
-úprava rozpočtu  
-(v tis. kč)
-částka       
-(v kč)
-iii. úprava rozpočtu běžných/kapitálových výdajů - pol. 5347/6363 - poskytnutí (niv/iv) dotace mč hmp (strana dal)
-městská část
-číslo akce/org
-účel / název akce
-odpa
-pol
-uz
-pj
-nástroj
-orj
-
-důvodová zpráva 
- 
- 
- 
-hlavnímu městu praze byly poskytnuty transfery z ministerstva pro místní rozvoj čr v rámci 
-integrovaného regionálního operačního programu ve výši 10 423 007,39 kč (viz příloha č. 1 
-k důvodové zprávě).   
- 
-finanční prostředky jsou určeny pro mč praha 3 na realizaci projektu „posílení potenciálu 
-parku židovské pece – etapy a1, a2, b, e“ (projekt č. cz.06.02.02/00/22_065/0005098). 
-tato akce je v databázi mhmp evidována pod číslem a názvem akce 0016358 - eu–posílení 
-potenciálu parku židovské pece – etapy a1, a2, b, e. 
- 
-v souladu s obecně závaznou vyhláškou č. 55/2000 sb. hl. m. prahy, kterou se vydává statut 
-hlavního města prahy, ve znění pozdějších předpisů, je tok finančních prostředků  
-od poskytovatele k příjemci realizován prostřednictvím účtu hlavního města prahy. 
- 
-radě hlavního města prahy je předkládán návrh na zvýšení rozpočtu příjmů a výdajů 
-vlastního hlavního města prahy na rok 2026 dle přílohy č. 1 k usnesení a poskytnutí 
-finančních prostředků mč praha 3. 
- 
- 
- 
- 
- 
-přílohy: 
- 
-č. 1 k dz – rozhodnutí o poskytnutí dotace 
-č. 2 k dz - účetní doklad o zaúčtování příjmů 
- 
-
-" data-title="Rozpočtové opatření - Usnesení Rady č.2351 - k návrhu na navýšení rozpočtu vlastního hlavního města Prahy v roce 2026 o poskytnuté transfery ze státního rozpočtu z Ministerstva pro místní rozvoj z" data-keywords="navrh" data-attachment="MHMPXPXCPK8F.pdf" data-text-row-id="text-159-37141699"><td>2026-10-21 04:21:32 +0200</td><td>37141699</td><td>Rozpočtové opatření - Usnesení Rady č.2351 - k návrhu na navýšení rozpočtu vlastního hlavního města Prahy v roce 2026 o poskytnuté transfery ze státního rozpočtu z Ministerstva pro místní rozvoj z<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td>MHMPXPXCPK8F.pdf</td><td><button onclick="toggle('text-159-37141699')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/37141699">odkaz</a></td></tr>
-<tr id="text-159-37141699" class="text-row" style="display:none"><td colspan="9"><pre>
-Hlavní město Praha 
- 
-RADA HLAVNÍHO MĚSTA PRAHY 
- 
-U S N E S E N Í 
-Rady hlavního města Prahy 
- 
-číslo 2351 
-ze dne  19.10.2026 
-k návrhu na navýšení rozpočtu vlastního hlavního města Prahy v roce 2026 o poskytnuté 
-transfery ze státního rozpočtu z Ministerstva pro místní rozvoj z Operačního programu        
-IROP - č. 117030 určené pro MČ HMP a poskytnutí účelových investičních a neinvestičních 
-dotací MČ Praha 3 
- 
-Rada hlavního města Prahy   
-I .  
-s c h v a l u j e 
-1.  úpravu rozpočtu vlastního hlavního města Prahy na rok 2026 dle přílohy č. 1 tohoto 
-usnesení 
-2.  poskytnutí účelových investičních a neinvestičních dotací MČ Praha 3 dle přílohy    
-č. 1 tohoto usnesení 
-I I .  u k l á d á 
-1.  MHMP - ROZ MHMP 
-1.  realizovat rozpočtová opatření dle bodu I. tohoto usnesení 
-Termín: 23.10.2026 
- 
- 
-doc. MUDr. Bohuslav Svoboda, CSc. v. r. 
-primátor hl.m. Prahy 
- 
- 
- 
- 
- 
-Mgr. Ing. Jaromír Beránek v. r. 
-I. náměstek primátora hl.m. Prahy 
- 
- 
- 
- 
- 
- 
- 
- 
- 
-  
-Předkladatel:  radní Ing. Zdeněk Kovářík 
-Tisk: 
-R-60076  
-Provede: 
-MHMP - ROZ MHMP  
-Na vědomí: 
-odborům MHMP  
-  
-  
-
-Příloha č. 1 k usnesení Rady HMP č. 2351 ze dne 19. 10. 2026
-ROZ MHMP
-0016358060059
-MMR IROP - SR - investice
-0000
-4216
-17518
-1
-149
-0216
-1 948,2
-1 948 225,68
-ROZ MHMP
-0016358060059
-MMR IROP - EU - investice
-0000
-4216
-17519
-5
-149
-0216
-7 792,9
-7 792 902,72
-ROZ MHMP
-0016358060059
-MMR IROP - SR - neinvestice
-0000
-4116
-17084
-1
-149
-0216
-136,4
-136 375,80
-ROZ MHMP
-0016358060059
-MMR IROP - EU - neinvestice
-0000
-4116
-17085
-5
-149
-0216
-545,5
-545 503,19
-C e l k e m
-10 423,0 10 423 007,39
- 
-Praha 3
-0016358000003
-EU-Posílení potenciálu parku Židovské pece - 
-etapy A1, A2, B, E (projekt č. 
-CZ.06.02.02/00/22_065/0005098)
-6330
-6363
-17518
-0
-000
-0216
-1 948,2
-1 948 225,68
-Praha 3
-0016358000003
-EU-Posílení potenciálu parku Židovské pece - 
-etapy A1, A2, B, E (projekt č. 
-CZ.06.02.02/00/22_065/0005098)
-6330
-6363
-17519
-0
-000
-0216
-7 792,9
-7 792 902,72
-Praha 3
-0016358000003
-EU-Posílení potenciálu parku Židovské pece - 
-etapy A1, A2, B, E (projekt č. 
-CZ.06.02.02/00/22_065/0005098)
-6330
-5347
-17084
-0
-000
-0216
-136,4
-136 375,80
-Praha 3
-0016358000003
-EU-Posílení potenciálu parku Židovské pece - 
-etapy A1, A2, B, E (projekt č. 
-CZ.06.02.02/00/22_065/0005098)
-6330
-5347
-17085
-0
-000
-0216
-545,5
-545 503,19
-C e l k e m
-10 423,0 10 423 007,39
-  Úprava rozpočtu vlastního hlavního města Prahy 
-I. Úprava rozpočtu příjmů  včetně tř. 8 - financování (strana MD)
-Odbor/Organizace
-Číslo akce/ORG
-Účel / Název akce
-ODPA
-POL
-UZ
-PJ
-NÁSTROJ
-Úprava rozpočtu  
-(v tis. Kč)
-Částka       
-(v Kč)
-ORJ
-Úprava rozpočtu  
-(v tis. Kč)
-Částka       
-(v Kč)
-III. Úprava rozpočtu běžných/kapitálových výdajů - pol. 5347/6363 - poskytnutí (NIV/IV) dotace MČ HMP (strana DAL)
-Městská část
-Číslo akce/ORG
-Účel / Název akce
-ODPA
-POL
-UZ
-PJ
-NÁSTROJ
-ORJ
-
-Důvodová zpráva 
- 
- 
- 
-Hlavnímu městu Praze byly poskytnuty transfery z Ministerstva pro místní rozvoj ČR v rámci 
-Integrovaného regionálního operačního programu ve výši 10 423 007,39 Kč (viz příloha č. 1 
-k důvodové zprávě).   
- 
-Finanční prostředky jsou určeny pro MČ Praha 3 na realizaci projektu „Posílení potenciálu 
-parku Židovské pece – etapy A1, A2, B, E“ (projekt č. CZ.06.02.02/00/22_065/0005098). 
-Tato akce je v databázi MHMP evidována pod číslem a názvem akce 0016358 - EU–Posílení 
-potenciálu parku Židovské pece – etapy A1, A2, B, E. 
- 
-V souladu s obecně závaznou vyhláškou č. 55/2000 Sb. hl. m. Prahy, kterou se vydává Statut 
-hlavního města Prahy, ve znění pozdějších předpisů, je tok finančních prostředků  
-od poskytovatele k příjemci realizován prostřednictvím účtu hlavního města Prahy. 
- 
-Radě hlavního města Prahy je předkládán návrh na zvýšení rozpočtu příjmů a výdajů 
-vlastního hlavního města Prahy na rok 2026 dle přílohy č. 1 k usnesení a poskytnutí 
-finančních prostředků MČ Praha 3. 
- 
- 
- 
- 
- 
-Přílohy: 
- 
-č. 1 k DZ – Rozhodnutí o poskytnutí dotace 
-č. 2 k DZ - Účetní doklad o zaúčtování příjmů 
- 
-
-</pre><br><button onclick="toggle('text-159-37141699')">Zpět</button></td></tr>
 <tr style="font-weight:bold" data-created-at="2026-10-21 04:21:33 +0200" data-relevance="false" data-text="rozpočtové opatření - usnesení rady č.2350 - k návrhu na navýšení rozpočtu vlastního hlavního města prahy v roce 2026 o poskytnutý transfer ze státního rozpočtu z ministerstva zdravotnictví v 
 hlavní město praha 
  
@@ -1008495,6 +1008053,162 @@ Adresá
 UZR MHMP – spis
 
 </pre><br><button onclick="toggle('text-159-42857496')">Zpět</button></td></tr>
+<tr style="font-weight:bold" data-created-at="2026-12-30 15:08:29 +0100" data-relevance="false" data-text="úřad pro civilní letectví č. j.: 020664-26-701, veřejná vyhláška, návrh opatření obecné povahy_projednání zřízení ochranných pásem leteckých zabezpečovacích zařízení ils 24 a dme 24 na letištích v k. ú.: ruzyně, dobrovíz, kněževes u prahy a litovice 
+ 
+úřad pro civilní letectví, k letišti 1149/23, 161 00 praha 6 
+telefon: +420 225 421 111 • www.caa.cz • e-mail: podatelna@caa.gov.cz • datová schránka: v8gaaz5 
+ 
+1 
+ 
+ 
+ 
+ 
+dle rozdělovníku 
+ 
+ 
+odesláno datovou zprávou  
+ 
+ 
+č. j.: 020664-26-701 
+   vaše č. j.: -     zpracovatel: ing. libor hladký            tel./e-mail:
+ 225 42 2054 
+ 
+ 
+                                           libor.hladky@caa.gov.cz  
+ 
+ke sp.zn.:  
+17100-26-701 
+ 
+29. prosince 2026 
+ 
+ 
+projednání návrhu opatření obecné povahy 
+týkající se zřízení ochranných pásem leteckých zabezpečovacích zařízení  
+ils 24 a dme 24 na lkpr po jejich reinstalaci 
+ 
+ 
+v rámci procesu zřizování výše uvedených ochranných pásem v souladu s § 37 odst. 1 zákona č. 
+49/1997 sb., o civilním letectví, ve znění pozdějších předpisů, kdy tato pásma, kromě hlukového, 
+jsou úřadem pro civilní letectví zřizována formou „opatření obecné povahy“ po projednání s úřadem 
+územního plánování dle § 171 až 174 zákona č. 500/2004 sb., správní řád, ve znění pozdějších 
+předpisů, vás žádáme o vyjádření z hlediska územního rozvoje k návrhu opatření obecné povahy 
+ochranných  pásem  leteckých  zabezpečovacích  zařízení  ils  24  a  dme  24  na  lkpr  po  jejich 
+reinstalaci. 
+ 
+vaše vyjádření bude výsledkem projednání dané problematiky, které může proběhnout ústní nebo 
+písemnou formou mezi úřadem územního plánování a úřadem pro civilní letectví. v rámci tohoto 
+procesu jsme zvolili „projednání písemnou formou“.  
+prosím o zaslání vašeho písemného vyjádření do 15 dnů od obdržení této žádosti prostřednictvím 
+datové schránky. v případě, že do této doby ho neobdržíme, budeme považovat problematiku za 
+projednanou.  
+ 
+ 
+s pozdravem  
+ 
+ 
+ 
+ 
+ 
+ing. libor hladký 
+rada vedoucí oddělení letišť   
+ 
+přílohy pdf: 
+ 
+návrh opatření obecné povahy 
+3830-lkpr-ochrannepasmo-ils24-final-v1.pdf 
+ 
+ 
+doručí se:  
+ magistrát hl. m. prahy; idds 48ia97h 
+odbor územního rozvoje 
+ městský úřad černošice; idds u46bwy4 
+odbor územního plánování 
+ing. libor 
+hladký
+digitálně podepsal 
+ing. libor hladký 
+datum: 2026.12.29 
+13:20:59 +01&amp;#39;00&amp;#39;
+
+" data-title="Úřad pro civilní letectví Č. j.: 020664-26-701, Veřejná vyhláška, Návrh opatření obecné povahy_projednání zřízení ochranných pásem leteckých zabezpečovacích zařízení ILS 24 a DME 24 na letištích v k. ú.: Ruzyně, Dobrovíz, Kněževes u Prahy a Litovice" data-keywords="navrh" data-attachment="UUP_Pruvodni_dopis_NOOP_OP_ILS_24_a_DME_24_na_LKPR_po_reinstalaci.pdf" data-text-row-id="text-159-42935347"><td>2026-12-30 15:08:29 +0100</td><td>42935347</td><td>Úřad pro civilní letectví Č. j.: 020664-26-701, Veřejná vyhláška, Návrh opatření obecné povahy_projednání zřízení ochranných pásem leteckých zabezpečovacích zařízení ILS 24 a DME 24 na letištích v k. ú.: Ruzyně, Dobrovíz, Kněževes u Prahy a Litovice<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td>UUP_Pruvodni_dopis_NOOP_OP_ILS_24_a_DME_24_na_LKPR_po_reinstalaci.pdf</td><td><button onclick="toggle('text-159-42935347')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/42935347">odkaz</a></td></tr>
+<tr id="text-159-42935347" class="text-row" style="display:none"><td colspan="9"><pre>
+ 
+ÚŘAD PRO CIVILNÍ LETECTVÍ, K letišti 1149/23, 161 00 Praha 6 
+telefon: +420 225 421 111 • www.caa.cz • e-mail: podatelna@caa.gov.cz • datová schránka: v8gaaz5 
+ 
+1 
+ 
+ 
+ 
+ 
+Dle rozdělovníku 
+ 
+ 
+odesláno datovou zprávou  
+ 
+ 
+Č. j.: 020664-26-701 
+   Vaše č. j.: -     Zpracovatel: Ing. Libor Hladký            Tel./e-mail:
+ 225 42 2054 
+ 
+ 
+                                           libor.hladky@caa.gov.cz  
+ 
+Ke sp.zn.:  
+17100-26-701 
+ 
+29. prosince 2026 
+ 
+ 
+Projednání návrhu opatření obecné povahy 
+týkající se zřízení ochranných pásem Leteckých zabezpečovacích zařízení  
+ILS 24 a DME 24 na LKPR po jejich reinstalaci 
+ 
+ 
+V rámci procesu zřizování výše uvedených ochranných pásem v souladu s § 37 odst. 1 zákona č. 
+49/1997 Sb., o civilním letectví, ve znění pozdějších předpisů, kdy tato pásma, kromě hlukového, 
+jsou Úřadem pro civilní letectví zřizována formou „opatření obecné povahy“ po projednání s úřadem 
+územního plánování dle § 171 až 174 zákona č. 500/2004 Sb., správní řád, ve znění pozdějších 
+předpisů, Vás žádáme o vyjádření z hlediska územního rozvoje k návrhu opatření obecné povahy 
+ochranných  pásem  Leteckých  zabezpečovacích  zařízení  ILS  24  a  DME  24  na  LKPR  po  jejich 
+reinstalaci. 
+ 
+Vaše vyjádření bude výsledkem projednání dané problematiky, které může proběhnout ústní nebo 
+písemnou formou mezi úřadem územního plánování a Úřadem pro civilní letectví. V rámci tohoto 
+procesu jsme zvolili „projednání písemnou formou“.  
+Prosím o zaslání Vašeho písemného vyjádření do 15 dnů od obdržení této žádosti prostřednictvím 
+datové schránky. V případě, že do této doby ho neobdržíme, budeme považovat problematiku za 
+projednanou.  
+ 
+ 
+S pozdravem  
+ 
+ 
+ 
+ 
+ 
+Ing. Libor Hladký 
+Rada vedoucí oddělení letišť   
+ 
+Přílohy PDF: 
+ 
+Návrh opatření obecné povahy 
+3830-LKPR-ochrannePasmo-ILS24-final-v1.pdf 
+ 
+ 
+Doručí se:  
+ Magistrát hl. m. Prahy; IDDS 48ia97h 
+Odbor územního rozvoje 
+ Městský úřad Černošice; IDDS u46bwy4 
+Odbor územního plánování 
+Ing. Libor 
+Hladký
+Digitálně podepsal 
+Ing. Libor Hladký 
+Datum: 2026.12.29 
+13:20:59 +01&amp;#39;00&amp;#39;
+
+</pre><br><button onclick="toggle('text-159-42935347')">Zpět</button></td></tr>
 </table>
 <h2>Dashboard 166 Praha 12</h2>
 <table id="table-166" class="sortable" data-asc="false" border=1 cellpadding=6>
@@ -1615629,842 +1615343,6 @@ Obdrží :
  
 
 </pre><br><button onclick="toggle('text-1043-23553586')">Zpět</button></td></tr>
-<tr style="font-weight:bold" data-created-at="2026-05-18 21:00:25 +0200" data-relevance="false" data-text="vv_ omezení užívání pitné vody oop 
-městský úřad brandýs nad labem-stará boleslav    
-masarykovo náměstí 1/6 
-250 01 brandýs nad labem-stará boleslav 
- 
- 
- 
-www.brandysko.cz 
-epodatelna@brandysko.cz  
-id datové schránky: c5hb7xy 
-odbor životního prostředí 
- 
-váš dopis čj.: 
- 
-- 
-ze dne: 
-naše čj.: 
-13.04.2026 
-múbnlsb-ožp-67607/2026-krm 
- 
-město úvaly    ič 00240931 
-arnošta z pardubic č. p. 95 
-250 82  úvaly 
-naše sp. zn.: 
-ožp-10736/2026-krm 
- 
- 
-vyřizuje: 
-mgr. michaela krajíčková 
-tel.: 
-          
-e-mail: 
-michaela.krajickova@brandysko.cz 
- 
- 
-datum: 
-18.05.2026 
- 
-v e ř e j n á   v y h l á š k a 
-opatření obecné povahy 
- 
-dočasné omezení užívání pitné vody z vodovodu pro veřejnou potřebu ve městě 
-úvaly. 
- 
-odbor životního prostředí městského úřadu brandýs nad labem- stará boleslav, jako vodoprávní 
-úřad příslušný podle § 104 odst. 2 písm. c) a § 106 odst. 1 zákona č. 254/2001 sb., o vodách 
-a o změně některých zákonů (vodní zákon), ve znění pozdějších předpisů (dále jen „vodní zákon“), 
-v souladu s ustanovením § 25 a § 172, § 173 zákona č. 500/2004 sb., správní řád, v platném znění 
-(dále jen správní řád), v souladu s ustanovením § 15 odst. 4 zákona č. 274/2001 sb., o vodovodech 
-a kanalizacích, na základě návrhu města úvaly, ičo: 00240931, arnošta z pardubic 95, 250 82 úvaly 
-jako vlastníka vodovodu pro veřejnou potřebu:  
- 
-omezuje užívání pitné vody z vodovodu ve městě úvaly  
-od 15. 6. 2026 do 15. 9. 2026. 
- 
-je zakázáno:  
- 
-zalévání zahrádek, mytí aut, napouštění bazénů a ostatních činností souvisejících s odběrem pitné 
-vody z veřejného vodovodu nesloužících k pitným a hygienickým účelům. 
- 
-vodu z veřejného vodovodu je možné užívat pouze pro osobní potřebu k pitným a hygienickým 
-účelům.  
- 
-v případě nedodržení tohoto opatření se fyzické a právnické osoby dopouštění přestupku dle zákona 
-č. 274/2001 sb., o vodovodech a kanalizacích a vystavují se riziku sankčního postihu. 
- 
- 
- 
- 
-
-múbnlsb-ožp-67607/2026-krm 
-2 
- 
-odůvodnění 
-dne 13. 4. 2026 požádal navrhovatel, tj. město úvaly, ičo: 00240931, arnošta z pardubic 95, 
-250 82 úvaly o vydání opatření obecné povahy na dočasné omezení užívání pitné vody z vodovodu 
-pro veřejnou potřebu ve městě úvaly.  
-dle sdělení navrhovatele je důvodem požadovaného omezení současná nedostatečná kapacita pitné 
-vody pro potřeby obyvatel města úvaly, obcí horoušany, jirny, nové jirny a vodovod škvorecko. 
-město úvaly je nyní na možné hraně nasmlouvaného objemu pitné vody. v současné době nelze 
-technicky zajistit vyšší odběr vody a ani nelze navýšit množství dodávané pitné vody. lidé využívají 
-pitnou vodu pro jiné účely než pro svou osobní potřebu nebo k pitným a hygienickým účelům. zálivku 
-a další nadstandartní potřeby vody je nutné řešit z jiných zdrojů. 
-původnímu návrhu města úvaly o omezení užívání pitné vody v termínu od 15. 6. 2026 do 30. 9. 2026 
-nelze vyhovět z důvodu ust. § 15 odst. 4 zákona č. 274/2001 sb., kdy dočasné omezení užívání pitné 
-vody z vodovodu pro veřejnou potřebu může být vydáno nejdéle na dobu 3 měsíců. vodoprávní úřad 
-navrhl nový termín omezení užívání pitné vody, a to od 15. 6. 2026 do 15. 9. 2026. 
-vodoprávní úřad v souladu s ustanovením § 15 odst. 6 zákona o vodovodech a kanalizacích vyzval 
-opatřením ze dne 20. 4. 2026 dotčené osoby, aby k návrhu opatření obecné povahy podaly písemné 
-připomínky do 5 pracovních dnů ode dne zveřejnění návrhu opatření obecné povahy. během 
-stanovené lhůty pro podání připomínek vodoprávní úřad neobdržel žádné připomínky.   
-opatření obecné povahy nabývá účinnosti zveřejněním na úřední desce vodoprávního úřadu dle § 15 
-odst. 5 zák. č. 274/2001 sb., o vodovodech a kanalizacích pro veřejnou potřebu a o změně některých 
-zákonů (zákon o vodovodech a kanalizacích). 
- 
-poučení 
-proti opatření obecné povahy nelze v souladu s ust. § 173 odst. 2 správního řádu podat opravný 
-prostředek. soulad opatření obecné povahy s právními předpisy lze posoudit v přezkumném řízení.  
- 
- 
- 
- 
-otisk úředního razítka 
- 
- 
-mgr. michaela krajíčková 
-referentka odboru životního prostředí 
-oprávněná úřední osoba 
- 
- 
-obdrží na doručenku: 
-1. město úvaly, arnošta z pardubic 95, 250 82 úvaly 
-2. technické služby města úvaly, p. o., riegerova 12, 250 82, úvaly 
- 
- 
-toto opatření obecné povahy bude doručeno „veřejnou vyhláškou“, která bude vyvěšena v souladu 
-s ustanovením § 25 odst. 2 správního řádu po dobu 15 dnů ode dne následujícím po dni vyvěšení na 
-úředních deskách (včetně elektronických s dálkovým přístupem) těchto úřadů: měú brandýs 
-
-múbnlsb-ožp-67607/2026-krm 
-3 
- 
-nad labem – stará boleslav, měú úvaly. vývěsní lhůta začíná den následující po dni vyvěšení. sejmutí 
-vyhlášky je možno následující pracovní den po posledním (15.) dni vyvěšení lhůty. po uplynutí lhůty a 
-vyznačení údajů musí být vyhláška neprodleně vrácena zpět odboru životního prostředí. zároveň 
-žádáme o zveřejnění písemností způsobem umožňujícím dálkový přístup a o potvrzení této 
-skutečnosti. 
- 
-úřední deska měú úvaly 
-vyvěšeno dne: 
-sejmuto dne: 
-razítko, podpis orgánu, který potvrzuje vyvěšení a sejmutí 
- 
- 
- 
- 
-měú brandýs nad labem – stará boleslav: 
-vyvěšeno dne: 
-sejmuto dne: 
-razítko, podpis orgánu, který potvrzuje vyvěšení a sejmutí 
- 
- 
- 
- 
- 
- 
- 
- 
-
-" data-title="VV_ omezení užívání pitné vody OOP" data-keywords="oop" data-attachment="67607_OOP_VV.pdf (579 kB)" data-text-row-id="text-1043-25520613"><td>2026-05-18 21:00:25 +0200</td><td>25520613</td><td>VV_ omezení užívání pitné vody OOP<span class='recent-badge'>Nedávno</span></td><td>oop</td><td>false</td><td></td><td>67607_OOP_VV.pdf (579 kB)</td><td><button onclick="toggle('text-1043-25520613')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/25520613">odkaz</a></td></tr>
-<tr id="text-1043-25520613" class="text-row" style="display:none"><td colspan="9"><pre>
-Městský úřad Brandýs nad Labem-Stará Boleslav    
-Masarykovo náměstí 1/6 
-250 01 Brandýs nad Labem-Stará Boleslav 
- 
- 
- 
-www.brandysko.cz 
-epodatelna@brandysko.cz  
-ID datové schránky: c5hb7xy 
-Odbor životního prostředí 
- 
-Váš dopis čj.: 
- 
-- 
-Ze dne: 
-Naše čj.: 
-13.04.2026 
-MÚBNLSB-OŽP-67607/2026-KRM 
- 
-Město Úvaly    IČ 00240931 
-Arnošta z Pardubic č. p. 95 
-250 82  ÚVALY 
-Naše sp. zn.: 
-OŽP-10736/2026-KRM 
- 
- 
-Vyřizuje: 
-Mgr. Michaela Krajíčková 
-Tel.: 
-          
-E-mail: 
-michaela.krajickova@brandysko.cz 
- 
- 
-Datum: 
-18.05.2026 
- 
-V E Ř E J N Á   V Y H L Á Š K A 
-OPATŘENÍ OBECNÉ POVAHY 
- 
-DOČASNÉ OMEZENÍ UŽÍVÁNÍ PITNÉ VODY Z VODOVODU PRO VEŘEJNOU POTŘEBU VE MĚSTĚ 
-ÚVALY. 
- 
-Odbor životního prostředí Městského úřadu Brandýs nad Labem- Stará Boleslav, jako vodoprávní 
-úřad příslušný podle § 104 odst. 2 písm. c) a § 106 odst. 1 zákona č. 254/2001 Sb., o vodách 
-a o změně některých zákonů (vodní zákon), ve znění pozdějších předpisů (dále jen „vodní zákon“), 
-v souladu s ustanovením § 25 a § 172, § 173 zákona č. 500/2004 Sb., správní řád, v platném znění 
-(dále jen správní řád), v souladu s ustanovením § 15 odst. 4 zákona č. 274/2001 Sb., o vodovodech 
-a kanalizacích, na základě návrhu Města Úvaly, IČO: 00240931, Arnošta z Pardubic 95, 250 82 Úvaly 
-jako vlastníka vodovodu pro veřejnou potřebu:  
- 
-OMEZUJE UŽÍVÁNÍ PITNÉ VODY Z VODOVODU VE MĚSTĚ ÚVALY  
-od 15. 6. 2026 do 15. 9. 2026. 
- 
-Je zakázáno:  
- 
-Zalévání zahrádek, mytí aut, napouštění bazénů a ostatních činností souvisejících s odběrem pitné 
-vody z veřejného vodovodu nesloužících k pitným a hygienickým účelům. 
- 
-Vodu z veřejného vodovodu je možné užívat pouze pro osobní potřebu k pitným a hygienickým 
-účelům.  
- 
-V případě nedodržení tohoto opatření se fyzické a právnické osoby dopouštění přestupku dle zákona 
-č. 274/2001 Sb., o vodovodech a kanalizacích a vystavují se riziku sankčního postihu. 
- 
- 
- 
- 
-
-MÚBNLSB-OŽP-67607/2026-KRM 
-2 
- 
-Odůvodnění 
-Dne 13. 4. 2026 požádal navrhovatel, tj. město Úvaly, IČO: 00240931, Arnošta z Pardubic 95, 
-250 82 Úvaly o vydání opatření obecné povahy na dočasné omezení užívání pitné vody z vodovodu 
-pro veřejnou potřebu ve městě Úvaly.  
-Dle sdělení navrhovatele je důvodem požadovaného omezení současná nedostatečná kapacita pitné 
-vody pro potřeby obyvatel města Úvaly, obcí Horoušany, Jirny, Nové Jirny a vodovod Škvorecko. 
-Město Úvaly je nyní na možné hraně nasmlouvaného objemu pitné vody. V současné době nelze 
-technicky zajistit vyšší odběr vody a ani nelze navýšit množství dodávané pitné vody. Lidé využívají 
-pitnou vodu pro jiné účely než pro svou osobní potřebu nebo k pitným a hygienickým účelům. Zálivku 
-a další nadstandartní potřeby vody je nutné řešit z jiných zdrojů. 
-Původnímu návrhu Města Úvaly o omezení užívání pitné vody v termínu od 15. 6. 2026 do 30. 9. 2026 
-nelze vyhovět z důvodu ust. § 15 odst. 4 zákona č. 274/2001 Sb., kdy dočasné omezení užívání pitné 
-vody z vodovodu pro veřejnou potřebu může být vydáno nejdéle na dobu 3 měsíců. Vodoprávní úřad 
-navrhl nový termín omezení užívání pitné vody, a to od 15. 6. 2026 do 15. 9. 2026. 
-Vodoprávní úřad v souladu s ustanovením § 15 odst. 6 zákona o vodovodech a kanalizacích vyzval 
-opatřením ze dne 20. 4. 2026 dotčené osoby, aby k návrhu opatření obecné povahy podaly písemné 
-připomínky do 5 pracovních dnů ode dne zveřejnění návrhu opatření obecné povahy. Během 
-stanovené lhůty pro podání připomínek vodoprávní úřad neobdržel žádné připomínky.   
-Opatření obecné povahy nabývá účinnosti zveřejněním na úřední desce vodoprávního úřadu dle § 15 
-odst. 5 zák. č. 274/2001 Sb., o vodovodech a kanalizacích pro veřejnou potřebu a o změně některých 
-zákonů (zákon o vodovodech a kanalizacích). 
- 
-Poučení 
-Proti opatření obecné povahy nelze v souladu s ust. § 173 odst. 2 správního řádu podat opravný 
-prostředek. Soulad opatření obecné povahy s právními předpisy lze posoudit v přezkumném řízení.  
- 
- 
- 
- 
-otisk úředního razítka 
- 
- 
-Mgr. Michaela Krajíčková 
-referentka odboru životního prostředí 
-oprávněná úřední osoba 
- 
- 
-Obdrží na doručenku: 
-1. Město Úvaly, Arnošta z Pardubic 95, 250 82 Úvaly 
-2. Technické služby města Úvaly, p. o., Riegerova 12, 250 82, Úvaly 
- 
- 
-Toto opatření obecné povahy bude doručeno „veřejnou vyhláškou“, která bude vyvěšena v souladu 
-s ustanovením § 25 odst. 2 správního řádu po dobu 15 dnů ode dne následujícím po dni vyvěšení na 
-úředních deskách (včetně elektronických s dálkovým přístupem) těchto úřadů: MěÚ Brandýs 
-
-MÚBNLSB-OŽP-67607/2026-KRM 
-3 
- 
-nad Labem – Stará Boleslav, MěÚ Úvaly. Vývěsní lhůta začíná den následující po dni vyvěšení. Sejmutí 
-vyhlášky je možno následující pracovní den po posledním (15.) dni vyvěšení lhůty. Po uplynutí lhůty a 
-vyznačení údajů musí být vyhláška neprodleně vrácena zpět odboru životního prostředí. Zároveň 
-žádáme o zveřejnění písemností způsobem umožňujícím dálkový přístup a o potvrzení této 
-skutečnosti. 
- 
-Úřední deska MěÚ Úvaly 
-Vyvěšeno dne: 
-Sejmuto dne: 
-Razítko, podpis orgánu, který potvrzuje vyvěšení a sejmutí 
- 
- 
- 
- 
-MěÚ Brandýs nad Labem – Stará Boleslav: 
-Vyvěšeno dne: 
-Sejmuto dne: 
-Razítko, podpis orgánu, který potvrzuje vyvěšení a sejmutí 
- 
- 
- 
- 
- 
- 
- 
- 
-
-</pre><br><button onclick="toggle('text-1043-25520613')">Zpět</button></td></tr>
-<tr style="font-weight:bold" data-created-at="2026-05-19 02:11:17 +0200" data-relevance="false" data-text="vv_ omezení užívání pitné vody oop 
-městský úřad brandýs nad labem-stará boleslav    
-masarykovo náměstí 1/6 
-250 01 brandýs nad labem-stará boleslav 
- 
- 
- 
-www.brandysko.cz 
-epodatelna@brandysko.cz  
-id datové schránky: c5hb7xy 
-odbor životního prostředí 
- 
-váš dopis čj.: 
- 
-- 
-ze dne: 
-naše čj.: 
-13.04.2026 
-múbnlsb-ožp-67607/2026-krm 
- 
-město úvaly    ič 00240931 
-arnošta z pardubic č. p. 95 
-250 82  úvaly 
-naše sp. zn.: 
-ožp-10736/2026-krm 
- 
- 
-vyřizuje: 
-mgr. michaela krajíčková 
-tel.: 
-          
-e-mail: 
-michaela.krajickova@brandysko.cz 
- 
- 
-datum: 
-18.05.2026 
- 
-v e ř e j n á   v y h l á š k a 
-opatření obecné povahy 
- 
-dočasné omezení užívání pitné vody z vodovodu pro veřejnou potřebu ve městě 
-úvaly. 
- 
-odbor životního prostředí městského úřadu brandýs nad labem- stará boleslav, jako vodoprávní 
-úřad příslušný podle § 104 odst. 2 písm. c) a § 106 odst. 1 zákona č. 254/2001 sb., o vodách 
-a o změně některých zákonů (vodní zákon), ve znění pozdějších předpisů (dále jen „vodní zákon“), 
-v souladu s ustanovením § 25 a § 172, § 173 zákona č. 500/2004 sb., správní řád, v platném znění 
-(dále jen správní řád), v souladu s ustanovením § 15 odst. 4 zákona č. 274/2001 sb., o vodovodech 
-a kanalizacích, na základě návrhu města úvaly, ičo: 00240931, arnošta z pardubic 95, 250 82 úvaly 
-jako vlastníka vodovodu pro veřejnou potřebu:  
- 
-omezuje užívání pitné vody z vodovodu ve městě úvaly  
-od 15. 6. 2026 do 15. 9. 2026. 
- 
-je zakázáno:  
- 
-zalévání zahrádek, mytí aut, napouštění bazénů a ostatních činností souvisejících s odběrem pitné 
-vody z veřejného vodovodu nesloužících k pitným a hygienickým účelům. 
- 
-vodu z veřejného vodovodu je možné užívat pouze pro osobní potřebu k pitným a hygienickým 
-účelům.  
- 
-v případě nedodržení tohoto opatření se fyzické a právnické osoby dopouštění přestupku dle zákona 
-č. 274/2001 sb., o vodovodech a kanalizacích a vystavují se riziku sankčního postihu. 
- 
- 
- 
- 
-
-múbnlsb-ožp-67607/2026-krm 
-2 
- 
-odůvodnění 
-dne 13. 4. 2026 požádal navrhovatel, tj. město úvaly, ičo: 00240931, arnošta z pardubic 95, 
-250 82 úvaly o vydání opatření obecné povahy na dočasné omezení užívání pitné vody z vodovodu 
-pro veřejnou potřebu ve městě úvaly.  
-dle sdělení navrhovatele je důvodem požadovaného omezení současná nedostatečná kapacita pitné 
-vody pro potřeby obyvatel města úvaly, obcí horoušany, jirny, nové jirny a vodovod škvorecko. 
-město úvaly je nyní na možné hraně nasmlouvaného objemu pitné vody. v současné době nelze 
-technicky zajistit vyšší odběr vody a ani nelze navýšit množství dodávané pitné vody. lidé využívají 
-pitnou vodu pro jiné účely než pro svou osobní potřebu nebo k pitným a hygienickým účelům. zálivku 
-a další nadstandartní potřeby vody je nutné řešit z jiných zdrojů. 
-původnímu návrhu města úvaly o omezení užívání pitné vody v termínu od 15. 6. 2026 do 30. 9. 2026 
-nelze vyhovět z důvodu ust. § 15 odst. 4 zákona č. 274/2001 sb., kdy dočasné omezení užívání pitné 
-vody z vodovodu pro veřejnou potřebu může být vydáno nejdéle na dobu 3 měsíců. vodoprávní úřad 
-navrhl nový termín omezení užívání pitné vody, a to od 15. 6. 2026 do 15. 9. 2026. 
-vodoprávní úřad v souladu s ustanovením § 15 odst. 6 zákona o vodovodech a kanalizacích vyzval 
-opatřením ze dne 20. 4. 2026 dotčené osoby, aby k návrhu opatření obecné povahy podaly písemné 
-připomínky do 5 pracovních dnů ode dne zveřejnění návrhu opatření obecné povahy. během 
-stanovené lhůty pro podání připomínek vodoprávní úřad neobdržel žádné připomínky.   
-opatření obecné povahy nabývá účinnosti zveřejněním na úřední desce vodoprávního úřadu dle § 15 
-odst. 5 zák. č. 274/2001 sb., o vodovodech a kanalizacích pro veřejnou potřebu a o změně některých 
-zákonů (zákon o vodovodech a kanalizacích). 
- 
-poučení 
-proti opatření obecné povahy nelze v souladu s ust. § 173 odst. 2 správního řádu podat opravný 
-prostředek. soulad opatření obecné povahy s právními předpisy lze posoudit v přezkumném řízení.  
- 
- 
- 
- 
-otisk úředního razítka 
- 
- 
-mgr. michaela krajíčková 
-referentka odboru životního prostředí 
-oprávněná úřední osoba 
- 
- 
-obdrží na doručenku: 
-1. město úvaly, arnošta z pardubic 95, 250 82 úvaly 
-2. technické služby města úvaly, p. o., riegerova 12, 250 82, úvaly 
- 
- 
-toto opatření obecné povahy bude doručeno „veřejnou vyhláškou“, která bude vyvěšena v souladu 
-s ustanovením § 25 odst. 2 správního řádu po dobu 15 dnů ode dne následujícím po dni vyvěšení na 
-úředních deskách (včetně elektronických s dálkovým přístupem) těchto úřadů: měú brandýs 
-
-múbnlsb-ožp-67607/2026-krm 
-3 
- 
-nad labem – stará boleslav, měú úvaly. vývěsní lhůta začíná den následující po dni vyvěšení. sejmutí 
-vyhlášky je možno následující pracovní den po posledním (15.) dni vyvěšení lhůty. po uplynutí lhůty a 
-vyznačení údajů musí být vyhláška neprodleně vrácena zpět odboru životního prostředí. zároveň 
-žádáme o zveřejnění písemností způsobem umožňujícím dálkový přístup a o potvrzení této 
-skutečnosti. 
- 
-úřední deska měú úvaly 
-vyvěšeno dne: 
-sejmuto dne: 
-razítko, podpis orgánu, který potvrzuje vyvěšení a sejmutí 
- 
- 
- 
- 
-měú brandýs nad labem – stará boleslav: 
-vyvěšeno dne: 
-sejmuto dne: 
-razítko, podpis orgánu, který potvrzuje vyvěšení a sejmutí 
- 
- 
- 
- 
- 
- 
- 
- 
-
-" data-title="VV_ omezení užívání pitné vody OOP" data-keywords="oop" data-attachment="67607_OOP_VV.pdf" data-text-row-id="text-1043-25533570"><td>2026-05-19 02:11:17 +0200</td><td>25533570</td><td>VV_ omezení užívání pitné vody OOP<span class='recent-badge'>Nedávno</span></td><td>oop</td><td>false</td><td></td><td>67607_OOP_VV.pdf</td><td><button onclick="toggle('text-1043-25533570')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/25533570">odkaz</a></td></tr>
-<tr id="text-1043-25533570" class="text-row" style="display:none"><td colspan="9"><pre>
-Městský úřad Brandýs nad Labem-Stará Boleslav    
-Masarykovo náměstí 1/6 
-250 01 Brandýs nad Labem-Stará Boleslav 
- 
- 
- 
-www.brandysko.cz 
-epodatelna@brandysko.cz  
-ID datové schránky: c5hb7xy 
-Odbor životního prostředí 
- 
-Váš dopis čj.: 
- 
-- 
-Ze dne: 
-Naše čj.: 
-13.04.2026 
-MÚBNLSB-OŽP-67607/2026-KRM 
- 
-Město Úvaly    IČ 00240931 
-Arnošta z Pardubic č. p. 95 
-250 82  ÚVALY 
-Naše sp. zn.: 
-OŽP-10736/2026-KRM 
- 
- 
-Vyřizuje: 
-Mgr. Michaela Krajíčková 
-Tel.: 
-          
-E-mail: 
-michaela.krajickova@brandysko.cz 
- 
- 
-Datum: 
-18.05.2026 
- 
-V E Ř E J N Á   V Y H L Á Š K A 
-OPATŘENÍ OBECNÉ POVAHY 
- 
-DOČASNÉ OMEZENÍ UŽÍVÁNÍ PITNÉ VODY Z VODOVODU PRO VEŘEJNOU POTŘEBU VE MĚSTĚ 
-ÚVALY. 
- 
-Odbor životního prostředí Městského úřadu Brandýs nad Labem- Stará Boleslav, jako vodoprávní 
-úřad příslušný podle § 104 odst. 2 písm. c) a § 106 odst. 1 zákona č. 254/2001 Sb., o vodách 
-a o změně některých zákonů (vodní zákon), ve znění pozdějších předpisů (dále jen „vodní zákon“), 
-v souladu s ustanovením § 25 a § 172, § 173 zákona č. 500/2004 Sb., správní řád, v platném znění 
-(dále jen správní řád), v souladu s ustanovením § 15 odst. 4 zákona č. 274/2001 Sb., o vodovodech 
-a kanalizacích, na základě návrhu Města Úvaly, IČO: 00240931, Arnošta z Pardubic 95, 250 82 Úvaly 
-jako vlastníka vodovodu pro veřejnou potřebu:  
- 
-OMEZUJE UŽÍVÁNÍ PITNÉ VODY Z VODOVODU VE MĚSTĚ ÚVALY  
-od 15. 6. 2026 do 15. 9. 2026. 
- 
-Je zakázáno:  
- 
-Zalévání zahrádek, mytí aut, napouštění bazénů a ostatních činností souvisejících s odběrem pitné 
-vody z veřejného vodovodu nesloužících k pitným a hygienickým účelům. 
- 
-Vodu z veřejného vodovodu je možné užívat pouze pro osobní potřebu k pitným a hygienickým 
-účelům.  
- 
-V případě nedodržení tohoto opatření se fyzické a právnické osoby dopouštění přestupku dle zákona 
-č. 274/2001 Sb., o vodovodech a kanalizacích a vystavují se riziku sankčního postihu. 
- 
- 
- 
- 
-
-MÚBNLSB-OŽP-67607/2026-KRM 
-2 
- 
-Odůvodnění 
-Dne 13. 4. 2026 požádal navrhovatel, tj. město Úvaly, IČO: 00240931, Arnošta z Pardubic 95, 
-250 82 Úvaly o vydání opatření obecné povahy na dočasné omezení užívání pitné vody z vodovodu 
-pro veřejnou potřebu ve městě Úvaly.  
-Dle sdělení navrhovatele je důvodem požadovaného omezení současná nedostatečná kapacita pitné 
-vody pro potřeby obyvatel města Úvaly, obcí Horoušany, Jirny, Nové Jirny a vodovod Škvorecko. 
-Město Úvaly je nyní na možné hraně nasmlouvaného objemu pitné vody. V současné době nelze 
-technicky zajistit vyšší odběr vody a ani nelze navýšit množství dodávané pitné vody. Lidé využívají 
-pitnou vodu pro jiné účely než pro svou osobní potřebu nebo k pitným a hygienickým účelům. Zálivku 
-a další nadstandartní potřeby vody je nutné řešit z jiných zdrojů. 
-Původnímu návrhu Města Úvaly o omezení užívání pitné vody v termínu od 15. 6. 2026 do 30. 9. 2026 
-nelze vyhovět z důvodu ust. § 15 odst. 4 zákona č. 274/2001 Sb., kdy dočasné omezení užívání pitné 
-vody z vodovodu pro veřejnou potřebu může být vydáno nejdéle na dobu 3 měsíců. Vodoprávní úřad 
-navrhl nový termín omezení užívání pitné vody, a to od 15. 6. 2026 do 15. 9. 2026. 
-Vodoprávní úřad v souladu s ustanovením § 15 odst. 6 zákona o vodovodech a kanalizacích vyzval 
-opatřením ze dne 20. 4. 2026 dotčené osoby, aby k návrhu opatření obecné povahy podaly písemné 
-připomínky do 5 pracovních dnů ode dne zveřejnění návrhu opatření obecné povahy. Během 
-stanovené lhůty pro podání připomínek vodoprávní úřad neobdržel žádné připomínky.   
-Opatření obecné povahy nabývá účinnosti zveřejněním na úřední desce vodoprávního úřadu dle § 15 
-odst. 5 zák. č. 274/2001 Sb., o vodovodech a kanalizacích pro veřejnou potřebu a o změně některých 
-zákonů (zákon o vodovodech a kanalizacích). 
- 
-Poučení 
-Proti opatření obecné povahy nelze v souladu s ust. § 173 odst. 2 správního řádu podat opravný 
-prostředek. Soulad opatření obecné povahy s právními předpisy lze posoudit v přezkumném řízení.  
- 
- 
- 
- 
-otisk úředního razítka 
- 
- 
-Mgr. Michaela Krajíčková 
-referentka odboru životního prostředí 
-oprávněná úřední osoba 
- 
- 
-Obdrží na doručenku: 
-1. Město Úvaly, Arnošta z Pardubic 95, 250 82 Úvaly 
-2. Technické služby města Úvaly, p. o., Riegerova 12, 250 82, Úvaly 
- 
- 
-Toto opatření obecné povahy bude doručeno „veřejnou vyhláškou“, která bude vyvěšena v souladu 
-s ustanovením § 25 odst. 2 správního řádu po dobu 15 dnů ode dne následujícím po dni vyvěšení na 
-úředních deskách (včetně elektronických s dálkovým přístupem) těchto úřadů: MěÚ Brandýs 
-
-MÚBNLSB-OŽP-67607/2026-KRM 
-3 
- 
-nad Labem – Stará Boleslav, MěÚ Úvaly. Vývěsní lhůta začíná den následující po dni vyvěšení. Sejmutí 
-vyhlášky je možno následující pracovní den po posledním (15.) dni vyvěšení lhůty. Po uplynutí lhůty a 
-vyznačení údajů musí být vyhláška neprodleně vrácena zpět odboru životního prostředí. Zároveň 
-žádáme o zveřejnění písemností způsobem umožňujícím dálkový přístup a o potvrzení této 
-skutečnosti. 
- 
-Úřední deska MěÚ Úvaly 
-Vyvěšeno dne: 
-Sejmuto dne: 
-Razítko, podpis orgánu, který potvrzuje vyvěšení a sejmutí 
- 
- 
- 
- 
-MěÚ Brandýs nad Labem – Stará Boleslav: 
-Vyvěšeno dne: 
-Sejmuto dne: 
-Razítko, podpis orgánu, který potvrzuje vyvěšení a sejmutí 
- 
- 
- 
- 
- 
- 
- 
- 
-
-</pre><br><button onclick="toggle('text-1043-25533570')">Zpět</button></td></tr>
-<tr style="font-weight:bold" data-created-at="2026-05-19 02:11:17 +0200" data-relevance="false" data-text="oop   omezení užívání pitné vody 
-městský úřad brandýs nad labem-stará boleslav    
-masarykovo náměstí 1/6 
-250 01 brandýs nad labem-stará boleslav 
- 
- 
- 
-www.brandysko.cz 
-epodatelna@brandysko.cz  
-id datové schránky: c5hb7xy 
-odbor životního prostředí 
- 
-váš dopis čj.: 
- 
-- 
-ze dne: 
-naše čj.: 
-13.04.2026 
-múbnlsb-ožp-67607/2026-krm 
- 
-město úvaly    ič 00240931 
-arnošta z pardubic č. p. 95 
-250 82  úvaly 
-naše sp. zn.: 
-ožp-10736/2026-krm 
- 
- 
-vyřizuje: 
-mgr. michaela krajíčková 
-tel.: 
-          
-e-mail: 
-michaela.krajickova@brandysko.cz 
- 
- 
-datum: 
-18.05.2026 
- 
-opatření obecné povahy 
- 
-dočasné omezení užívání pitné vody z vodovodu pro veřejnou potřebu ve městě 
-úvaly. 
- 
-odbor životního prostředí městského úřadu brandýs nad labem- stará boleslav, jako vodoprávní 
-úřad příslušný podle § 104 odst. 2 písm. c) a § 106 odst. 1 zákona č. 254/2001 sb., o vodách 
-a o změně některých zákonů (vodní zákon), ve znění pozdějších předpisů (dále jen „vodní zákon“), 
-v souladu s ustanovením § 25 a § 172, § 173 zákona č. 500/2004 sb., správní řád, v platném znění 
-(dále jen správní řád), v souladu s ustanovením § 15 odst. 4 zákona č. 274/2001 sb., o vodovodech 
-a kanalizacích, na základě návrhu města úvaly, ičo: 00240931, arnošta z pardubic 95, 250 82 úvaly 
-jako vlastníka vodovodu pro veřejnou potřebu:  
- 
-omezuje užívání pitné vody z vodovodu ve městě úvaly  
-od 15. 6. 2026 do 15. 9. 2026. 
- 
-je zakázáno:  
- 
-zalévání zahrádek, mytí aut, napouštění bazénů a ostatních činností souvisejících s odběrem pitné 
-vody z veřejného vodovodu nesloužících k pitným a hygienickým účelům. 
- 
-vodu z veřejného vodovodu je možné užívat pouze pro osobní potřebu k pitným a hygienickým 
-účelům.  
- 
-v případě nedodržení tohoto opatření se fyzické a právnické osoby dopouštění přestupku dle zákona 
-č. 274/2001 sb., o vodovodech a kanalizacích a vystavují se riziku sankčního postihu. 
- 
- 
- 
- 
-
-múbnlsb-ožp-67607/2026-krm 
-2 
- 
-odůvodnění 
-dne 13. 4. 2026 požádal navrhovatel, tj. město úvaly, ičo: 00240931, arnošta z pardubic 95, 
-250 82 úvaly o vydání opatření obecné povahy na dočasné omezení užívání pitné vody z vodovodu 
-pro veřejnou potřebu ve městě úvaly.  
-dle sdělení navrhovatele je důvodem požadovaného omezení současná nedostatečná kapacita pitné 
-vody pro potřeby obyvatel města úvaly, obcí horoušany, jirny, nové jirny a vodovod škvorecko. 
-město úvaly je nyní na možné hraně nasmlouvaného objemu pitné vody. v současné době nelze 
-technicky zajistit vyšší odběr vody a ani nelze navýšit množství dodávané pitné vody. lidé využívají 
-pitnou vodu pro jiné účely než pro svou osobní potřebu nebo k pitným a hygienickým účelům. zálivku 
-a další nadstandartní potřeby vody je nutné řešit z jiných zdrojů. 
-původnímu návrhu města úvaly o omezení užívání pitné vody v termínu od 15. 6. 2026 do 30. 9. 2026 
-nelze vyhovět z důvodu ust. § 15 odst. 4 zákona č. 274/2001 sb., kdy dočasné omezení užívání pitné 
-vody z vodovodu pro veřejnou potřebu může být vydáno nejdéle na dobu 3 měsíců. vodoprávní úřad 
-navrhl nový termín omezení užívání pitné vody, a to od 15. 6. 2026 do 15. 9. 2026. 
-vodoprávní úřad v souladu s ustanovením § 15 odst. 6 zákona o vodovodech a kanalizacích vyzval 
-opatřením ze dne 20. 4. 2026 dotčené osoby, aby k návrhu opatření obecné povahy podaly písemné 
-připomínky do 5 pracovních dnů ode dne zveřejnění návrhu opatření obecné povahy. během 
-stanovené lhůty pro podání připomínek vodoprávní úřad neobdržel žádné připomínky.   
-opatření obecné povahy nabývá účinnosti zveřejněním na úřední desce vodoprávního úřadu dle § 15 
-odst. 5 zák. č. 274/2001 sb., o vodovodech a kanalizacích pro veřejnou potřebu a o změně některých 
-zákonů (zákon o vodovodech a kanalizacích). 
- 
-poučení 
-proti opatření obecné povahy nelze v souladu s ust. § 173 odst. 2 správního řádu podat opravný 
-prostředek. soulad opatření obecné povahy s právními předpisy lze posoudit v přezkumném řízení.  
- 
- 
- 
- 
-otisk úředního razítka 
- 
- 
-mgr. michaela krajíčková 
-referentka odboru životního prostředí 
-oprávněná úřední osoba 
- 
- 
-obdrží na doručenku: 
-1. město úvaly, arnošta z pardubic 95, 250 82 úvaly 
-2. technické služby města úvaly, p. o., riegerova 12, 250 82, úvaly 
-doručuje se veřejnou vyhláškou vyvěšenou po dobu 15 dnů na úředních deskách městského úřadu 
-brandýs nad labem – stará boleslav a městského úřadu úvaly. 
- 
- 
-
-" data-title="OOP   Omezení užívání pitné vody" data-keywords="oop" data-attachment="67607_OOP_.pdf" data-text-row-id="text-1043-25533569"><td>2026-05-19 02:11:17 +0200</td><td>25533569</td><td>OOP   Omezení užívání pitné vody<span class='recent-badge'>Nedávno</span></td><td>oop</td><td>false</td><td></td><td>67607_OOP_.pdf</td><td><button onclick="toggle('text-1043-25533569')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/25533569">odkaz</a></td></tr>
-<tr id="text-1043-25533569" class="text-row" style="display:none"><td colspan="9"><pre>
-Městský úřad Brandýs nad Labem-Stará Boleslav    
-Masarykovo náměstí 1/6 
-250 01 Brandýs nad Labem-Stará Boleslav 
- 
- 
- 
-www.brandysko.cz 
-epodatelna@brandysko.cz  
-ID datové schránky: c5hb7xy 
-Odbor životního prostředí 
- 
-Váš dopis čj.: 
- 
-- 
-Ze dne: 
-Naše čj.: 
-13.04.2026 
-MÚBNLSB-OŽP-67607/2026-KRM 
- 
-Město Úvaly    IČ 00240931 
-Arnošta z Pardubic č. p. 95 
-250 82  ÚVALY 
-Naše sp. zn.: 
-OŽP-10736/2026-KRM 
- 
- 
-Vyřizuje: 
-Mgr. Michaela Krajíčková 
-Tel.: 
-          
-E-mail: 
-michaela.krajickova@brandysko.cz 
- 
- 
-Datum: 
-18.05.2026 
- 
-OPATŘENÍ OBECNÉ POVAHY 
- 
-DOČASNÉ OMEZENÍ UŽÍVÁNÍ PITNÉ VODY Z VODOVODU PRO VEŘEJNOU POTŘEBU VE MĚSTĚ 
-ÚVALY. 
- 
-Odbor životního prostředí Městského úřadu Brandýs nad Labem- Stará Boleslav, jako vodoprávní 
-úřad příslušný podle § 104 odst. 2 písm. c) a § 106 odst. 1 zákona č. 254/2001 Sb., o vodách 
-a o změně některých zákonů (vodní zákon), ve znění pozdějších předpisů (dále jen „vodní zákon“), 
-v souladu s ustanovením § 25 a § 172, § 173 zákona č. 500/2004 Sb., správní řád, v platném znění 
-(dále jen správní řád), v souladu s ustanovením § 15 odst. 4 zákona č. 274/2001 Sb., o vodovodech 
-a kanalizacích, na základě návrhu Města Úvaly, IČO: 00240931, Arnošta z Pardubic 95, 250 82 Úvaly 
-jako vlastníka vodovodu pro veřejnou potřebu:  
- 
-OMEZUJE UŽÍVÁNÍ PITNÉ VODY Z VODOVODU VE MĚSTĚ ÚVALY  
-od 15. 6. 2026 do 15. 9. 2026. 
- 
-Je zakázáno:  
- 
-Zalévání zahrádek, mytí aut, napouštění bazénů a ostatních činností souvisejících s odběrem pitné 
-vody z veřejného vodovodu nesloužících k pitným a hygienickým účelům. 
- 
-Vodu z veřejného vodovodu je možné užívat pouze pro osobní potřebu k pitným a hygienickým 
-účelům.  
- 
-V případě nedodržení tohoto opatření se fyzické a právnické osoby dopouštění přestupku dle zákona 
-č. 274/2001 Sb., o vodovodech a kanalizacích a vystavují se riziku sankčního postihu. 
- 
- 
- 
- 
-
-MÚBNLSB-OŽP-67607/2026-KRM 
-2 
- 
-Odůvodnění 
-Dne 13. 4. 2026 požádal navrhovatel, tj. město Úvaly, IČO: 00240931, Arnošta z Pardubic 95, 
-250 82 Úvaly o vydání opatření obecné povahy na dočasné omezení užívání pitné vody z vodovodu 
-pro veřejnou potřebu ve městě Úvaly.  
-Dle sdělení navrhovatele je důvodem požadovaného omezení současná nedostatečná kapacita pitné 
-vody pro potřeby obyvatel města Úvaly, obcí Horoušany, Jirny, Nové Jirny a vodovod Škvorecko. 
-Město Úvaly je nyní na možné hraně nasmlouvaného objemu pitné vody. V současné době nelze 
-technicky zajistit vyšší odběr vody a ani nelze navýšit množství dodávané pitné vody. Lidé využívají 
-pitnou vodu pro jiné účely než pro svou osobní potřebu nebo k pitným a hygienickým účelům. Zálivku 
-a další nadstandartní potřeby vody je nutné řešit z jiných zdrojů. 
-Původnímu návrhu Města Úvaly o omezení užívání pitné vody v termínu od 15. 6. 2026 do 30. 9. 2026 
-nelze vyhovět z důvodu ust. § 15 odst. 4 zákona č. 274/2001 Sb., kdy dočasné omezení užívání pitné 
-vody z vodovodu pro veřejnou potřebu může být vydáno nejdéle na dobu 3 měsíců. Vodoprávní úřad 
-navrhl nový termín omezení užívání pitné vody, a to od 15. 6. 2026 do 15. 9. 2026. 
-Vodoprávní úřad v souladu s ustanovením § 15 odst. 6 zákona o vodovodech a kanalizacích vyzval 
-opatřením ze dne 20. 4. 2026 dotčené osoby, aby k návrhu opatření obecné povahy podaly písemné 
-připomínky do 5 pracovních dnů ode dne zveřejnění návrhu opatření obecné povahy. Během 
-stanovené lhůty pro podání připomínek vodoprávní úřad neobdržel žádné připomínky.   
-Opatření obecné povahy nabývá účinnosti zveřejněním na úřední desce vodoprávního úřadu dle § 15 
-odst. 5 zák. č. 274/2001 Sb., o vodovodech a kanalizacích pro veřejnou potřebu a o změně některých 
-zákonů (zákon o vodovodech a kanalizacích). 
- 
-Poučení 
-Proti opatření obecné povahy nelze v souladu s ust. § 173 odst. 2 správního řádu podat opravný 
-prostředek. Soulad opatření obecné povahy s právními předpisy lze posoudit v přezkumném řízení.  
- 
- 
- 
- 
-otisk úředního razítka 
- 
- 
-Mgr. Michaela Krajíčková 
-referentka odboru životního prostředí 
-oprávněná úřední osoba 
- 
- 
-Obdrží na doručenku: 
-1. Město Úvaly, Arnošta z Pardubic 95, 250 82 Úvaly 
-2. Technické služby města Úvaly, p. o., Riegerova 12, 250 82, Úvaly 
-Doručuje se veřejnou vyhláškou vyvěšenou po dobu 15 dnů na úředních deskách Městského úřadu 
-Brandýs nad Labem – Stará Boleslav a Městského úřadu Úvaly. 
- 
- 
-
-</pre><br><button onclick="toggle('text-1043-25533569')">Zpět</button></td></tr>
 <tr style="font-weight:bold" data-created-at="2026-05-19 02:53:59 +0200" data-relevance="false" data-text="veřejná vyhláška – oop přechodná úprava provozu na místních komunikacích ul. dlouhá, ul. k návsi a ul. na hrázi v k.ú. bašť 
 .a=““
 :/jfs/
@@ -1877661,6 +1876539,1902 @@ Obec Zvánovice
 Strana5z5
 
 </pre><br><button onclick="toggle('text-1043-42905497')">Zpět</button></td></tr>
+<tr style="font-weight:bold" data-created-at="2026-12-30 16:07:56 +0100" data-relevance="false" data-text="kusk – oop – stanovení pup obecnými schématy na silnicích i.třídy pro rok 2027.pdf 
+zborovská 11, 150 21praha 5, tel.: 257 280 488, fax: 257 280 150, brychtova@kr-s.cz, www.stredoceskykraj.cz
+číslo jednací:
+           /kusk-dop/bry
+spisová značka:
+sz_170800/2026/kusk/3
+značka:
+dop/bry
+oprávněná úřední osoba: ing. martina brychtová
+praha: 
+22.12.2026
+ředitelství silnic a dálnic s. p.
+správa praha
+čerčanská 2023/12
+140 00  praha 4 - krč
+ičo: 65993390
+opatření obecné povahy
+stanovení přechodné úpravy provozu obecnými schématy na silnicích i. třídy pro rok 2027
+krajský úřad středočeského kraje, odbor dopravy, jako příslušný orgán státní správy ve věcech provozu 
+na pozemních  komunikacích  dle  ust.  §  124  odst.  4  písm.  b)  zákona  č.  361/2000  sb.,  o provozu 
+na pozemních  komunikacích  a  o  změnách  některých  zákonů  (zákon  o  silničním  provozu),  ve  znění 
+pozdějších  předpisů,  dále  jen  „zákon  o  silničním  provozu“,  na  základě  podnětu  ředitelství  silnic 
+a dálnic  s.  p.,  správa  praha,  se  sídlem  čerčanská  2023/12,  140  00    praha  4  -  krč,  ičo: 65993390, 
+za použití  ust.  §  171  a 173  zákona  č. 500/2004  sb.,  správní  řád,  v platném  znění,  (dále  jen  „správní 
+řád“)  a  podle  ust.  §  61  odst.  4  a  77  odst.  1  písm.  b)  zákona  o silničním  provozu  stanoví  na  silnicích 
+i. třídy  ve správním  obvodu  středočeského  kraje  pro  vybrané  nebo  opakované  činnosti  spojené 
+se správou, údržbou, měřením a opravami pozemních komunikací (dále viz podmínky stanovení)
+přechodnou úpravu provozu na silnicích i. třídy a užití zařízení pro provozní informace schématy 
+uvedenými v příručce „označení pracovních míst na silnicích i. třídy“ pro údržbu silami ředitelství 
+silnic a dálnic s. p.
+1.
+podmínky stanovení přechodné úprav provozu: 
+i.
+platnost stanovení od 04.01.2027 do 31.12.2027.
+ii.
+správce pozemní komunikace, resp. prováděcí firma, musí ohlásit krajskému úřadu 
+středočeského kraje, odboru dopravy, na e-mail: gp@kr-s.cz s minimálním předstihem 
+3 pracovních dní zahájení činnosti vykonávané podle tohoto stanovení. v oznámení bude 
+uveden
+ 
+termín provádění činnosti,
+ 
+specifikace činnosti, která bude na silnici prováděna,
+ 
+místo použití schématu (číslo silnice, kilometráž a katastrální území obce),
+ 
+identifikační  údaje  osoby,  která  bude  činnost  na  silnici  provádět  (název,  sídlo,  ičo, 
+jméno, příjmení a telefon osoby odpovědné za provedení konkrétní činnosti),
+ 
+identifikační údaje osoby (název, sídlo, ičo, jméno, příjmení a telefon kontaktní osoby) 
+odpovědné za instalaci a údržbu přechodné úpravy provozu,
+a k oznámení bude připojena
+ 
+situace s vyznačením místa použitého stanovení,
+ 
+grafická podoba schématu včetně případných úprav dle místních a klimatických 
+podmínek,
+iii.
+toto  stanovení  přechodné  úpravy  provozu  lze  využít  pouze,  pokud  bude  krajským  úřadem 
+středočeského kraje, odborem dopravy, vysloven souhlas s jeho použitím.
+iv.
+správce pozemní komunikace, resp. prováděcí firma, musí omezení provozu a jeho skutečnou 
+dobu  po  vyslovení  souhlasu  krajského  úřadu  zadat  do  aplikace  http://jsu.jsdi.cz  národního 
+dopravního  informačního  centra,  se  sídlem:  hornopolní  3308,  702 00  ostrava.  správce  resp. 
+prováděcí  firma  musí  být  před  osazením  přechodné  úpravy  provozu  schopna  prokázat,  že 
+prostřednictvím aplikace zveřejnil omezení provozu. (v případě potřeby konzultace při 
+registraci do http://jsu.jsdi.cz je možné kontaktovat na tel.:          -554).
+
+č. j.:            /kusk-dop/bry                                                                                 strana 2 / 5
+v.
+ohlášená činnost musí být započata a ukončena v průběhu jednoho kalendářního dne.
+vi.
+toto stanovení lez využít pro provádění vybraných nebo opakovaných činností správce pozemní 
+komunikace, není-li dále stanoveno jinak. specifikace těchto činností je uvedena v příloze č. 5 
+a příloze č. 7 vyhlášky ministerstva dopravy a spojů č. 104/1997 sb., kterou se provádí zákon 
+o pozemních komunikacích, ve znění pozdějších předpisů. 
+vii.
+právní  účinky  tohoto  stanovení  nelze  použít  pro  označení  přechodné  úpravy  provozu  při 
+provádění prací vyžadujících povolení stavebního úřadu ve spojení s ustanovením § 16 zákona 
+č. 13/1997 sb., zákon o pozemních komunikacích a § 14 vyhlášky ministerstva dopravy a spojů 
+č. 104/1997 sb., kterou se provádí zákon o pozemních komunikacích.
+viii.
+schéma  vyznačující  částečné  uzavření  provozu  silnice  i.  třídy  lze  použít,  budou-li  zároveň 
+splněny následující podmínky:
+a) ohlášená činnost bude ve stejném úseku prováděna max. 2 po sobě jdoucí dny, dopravní 
+značení a zařízení musí být umístěno v souladu s podmínkou iv. tohoto stanovení,
+b) délka uzavřeného úseku nepřesáhne 100 m,
+c)
+nesmí být znemožněna obsluha autobusové zastávky, 
+d) nesmí být znemožněno právo využívání sjezdu na sousední nemovitosti či nesmí být 
+uzavřena křižovatka,
+e)
+musí zůstat volný alespoň jeden jízdní pruh,
+f)
+nedojde k odklonu dopravy na jinou pozemní komunikaci. 
+ix.
+pokud  bude  v uzavřeném  úseku  autobusová  zastávka,  musí  být  včas  autobusová  zastávka 
+po dohodě  s přepravcem  přemístěna,  aby  mohla  být  řádně  obsluhována.  případně  musí  být 
+splněny další podmínky směřující k zajištění bezpečnosti silničního provozu, který vysloví 
+dopravce či dopravní úřad.
+x.
+v případě, že práce budou pokračovat i následující den, budou schémata doplněna dopravním 
+značením ip 22 s textem „projíždíte stavbou“.
+xi.
+označení pracovních míst bude prováděno útvary řízenými řsd s. p., případně osobami, které 
+mají pro shora uvedené práce nebo označování pracovních míst smluvní vztah s řsd s.p.
+xii.
+užití dopravních značek, světelných signálů a dopravních zařízení musí být v souladu 
+s příslušnými  ustanoveními  zákona  o  silničním  provozu  a  vyhlášky  č.  294/2015  sb.,  kterou 
+se provádějí pravidla provozu na pozemních komunikacích, v platném znění.
+xiii.
+povinností  správce  pozemní  komunikace,  respektive  toho,  kdo  umístil  přechodné  dopravné 
+značení na základě tohoto stanovení, je rovněž kontrola a údržba dopravního značení po celé 
+období jeho užití a zjednání případných náprav.
+xiv.
+situace v provozu bude označena jen dopravním značení, zařízení a světelnými signály 
+použitými v daném schématu. 
+xv.
+přechodná úprava provozu smí být umístěna jen po dobu nezbytně nutnou k zajištění 
+bezpečnosti silničního provozu a v termínu uvedeném v ohlášení. po skončení činností musí být 
+ihned obnovena místní úprava provozu.
+xvi.
+místní úprava provozu, která je v rozporu s přechodnou, bude zakryta nikoliv přelepena škrtací 
+páskou.
+xvii.
+toto  stanovení  lze  použít  samostatně  také  v případech  vyjmenovaných  v  §  24  odst.  8  zákona 
+o pozemních komunikacích, tj. v případě nebezpečí z prodlení způsobeného živelnou 
+pohromou, dopravní nehodou nebo v případě hrozícího zřícení nebo poškození objektů 
+na dotčenou pozemní komunikaci. o uzavření komunikace a provizorním označení bude zdejší 
+správní  orgán  neprodleně  –  nejpozději  do  3  dnů  od  doby  umístění  přechodného  dopravního 
+značení a zařízení, informován.
+xviii.
+o  plánovaném  dopravním  opatření  bude  dopředu  informován  taktéž  příslušný  dopravní 
+inspektorát policie čr.
+odůvodnění
+krajský úřad středočeského kraje, odbor dopravy, obdržel 27.11.2026 podnět majetkového správce 
+silnic i. třídy, kterým je ředitelství silnic a dálnic s. p., se sídlem čerčanská 2023/12, 140 00  praha 4 
+-  krč,  ičo: 65993390,  ke stanovení  přechodné  úpravy  provozu  na  silnicích  i.  třídy  ve správním 
+
+č. j.:            /kusk-dop/bry                                                                                 strana 3 / 5
+obvodě středočeského kraje za účelem označení pracovního místa na silnicích i. třídy při realizaci 
+vybraných nebo opakovaných činností spojených se správou, údržbou, měřením a opravami 
+pozemních komunikací i. třídy v roce 2027, které jsou prováděny silami ředitelství silnic a dálnic s. 
+p.  na  jeho  účet.  označení  pracovních  míst  na  silnicích  i.  třídy  bude  realizováno  podle  schémat 
+uvedených v příslušných dílech dokumentu „příručka pro označování pracovních míst na dálnicích 
+a silnicích“, dále jen „příručka“.
+k návrhu na stanovení přechodné úpravy provozu se souhlasně vyjádřil dotčený orgán – policie čr, 
+krajské ředitelství policie středočeského kraje, odbor služby dopravní policie, 09.12.2026 
+pod č. j.: krps-331806-2/čj-2026-0100dp. 
+odbor dopravy konstatuje, že v příručka byla schválena ministerstvem dopravy pod čj. md-
+39682/2023-930/3 ze dne 24. listopadu 2023 a standardním způsobem jsou zde vyznačena pracovní 
+místa tak, aby bylo umožněno bezpečně provádět práce a zároveň byla situace v provozu vyznačena 
+takovým způsobem, aby byla zajištěna i bezpečnost uživatelů pozemní komunikace.
+odbor  dopravy  uzavírá,  že  podnět  majetkového  správce  shledal  důvodným  a přechodnou  úpravu 
+provozu obecnými schématy stanovil, neboť neshledal žádné důvody podnětu nevyhovět. možnost 
+využití obecných schémat výrazně zkrátí dobu odstraňování závad ve sjízdnosti silnic i. třídy aniž by 
+byl dotčen veřejný zájem. místní a klimatické podmínky přitom budou zohledněny tak, že 
+o příslušné  dopravní  značení  budou  schémata  doplněna  a  odbor  dopravy  jejich  opodstatněnost 
+posoudí a případně schválí udělením souhlasu, který je předpokladem pro využití tohoto stanovení 
+a následné osazení dopravního opatření.
+krajský úřad středočeského kraje, odbor dopravy, v souladu s ust. § 77 odst. 5 zákona o silničním 
+provozu nedoručoval návrh opatření obecné povahy a nevyzýval dotčené osoby k podávání 
+připomínek  nebo  námitek.  krajský  úřad  středočeského  kraje,  odbor  dopravy,  na základě  výše 
+uvedeného oznamuje veřejnou vyhláškou opatření obecné povahy ve věci stanovení obecné 
+přechodného úpravy provozu na silnicích i. třídy.
+poučení
+proti opatření obecné povahy nelze dle ust. § 173 odst. 2 správního řádu podat opravný prostředek. 
+opatření obecné povahy nabývá dle § 77 odst. 5 zákona o silničním provozu účinnosti pátým dnem 
+vyvěšení veřejné vyhlášky. právní účinky doručení má výhradně doručení veřejnou vyhláškou 
+prostřednictvím úřední desky krajského úřadu středočeského kraje. 
+ing. martina brychtová
+odborná referentka silničního hospodářství
+toto opatření obecné povahy musí být vyvěšeno na úřední desce a na elektronické úřední desce 
+po dobu 15 dnů.
+vyvěšeno:                                                                                                     sejmuto:
+razítko a podpis orgánu, který potvrzuje vyvěšení a sejmutí opatření obecné povahy.
+
+č. j.:            /kusk-dop/bry                                                                                 strana 4 / 5
+odkaz na příručku:
+https://www.rsd.cz/web/guest/technicke-dokumenty/ppk-a-dopravni-znaceni#zalozka-
+prechodneznaceni
+obdrží:
+ ředitelství silnic a dálnic s. p., správa praha, čerčanská 2023/12, 140 00 praha 4, ds: zjq4rhz
+ policie čr, krajské ředitelství policie středočeského kraje, odbor služby dopravní policie, 
+na baních 1535, 156 00 praha 5 – zbraslav, ds: 2dtai5u
+ policie čr, krajská ředitelství policie středočeského kraje, dopravní inspektoráty, ds: 2dtai5u
+ krajský úřad středočeského kraje, zborovská 11, 150 21 praha 5 - smíchov, pro zveřejnění
+ obce pro zveřejnění
+
+č. j.:            /kusk-dop/bry                                                                                 strana 5 / 5
+s žádostí o zveřejnění dokumentu na úřední desce a způsobem umožňující dálkový přístup 
+a o zpětné zaslání dokumentu s vyznačením data vyvěšení a sejmutí se doručuje následujícím 
+obcím
+ město 
+bělá 
+pod 
+bezdězem
+ město benešov
+ město březnice
+ město čáslav
+ město dobrovice
+ město jesenice
+ město kolín
+ město kosmonosy
+ město kutná hora
+ město liběchov
+ město mělník
+ město miličín
+ město neratovice
+ město nymburk
+ město poděbrady
+ město příbram
+ město 
+rožmitál 
+pod 
+třemšínem
+ město říčany
+ město sedlčany
+ město slaný
+ město úvaly
+ město velvary
+ město zásmuky
+ městys bezno
+ městys loučeň 
+ městys mšec
+ městys nové dvory
+ městys suchdol
+ obec bečváry
+ obec bernardov
+ obec bohutín
+ obec břežany i
+ obec byšice
+ obec církvice
+ obec drásov
+ obec drobovice
+ obec dubenec
+ obec dublovice
+ obec dubno
+ obec horky
+ obec hořesedly
+ obec hořovičky
+ obec chotěšice
+ obec chraštice
+ obec jíloviště
+ obec jizbice
+ obec jizerní vtelno
+ obec kly
+ obec kněžičky
+ obec kobylnice
+ obec kojetice
+ obec kosova hora
+ obec kovanice
+ obec kozojedy
+ obec krchleby
+ obec krupá
+ obec krušovice
+ obec libiš
+ obec liblice
+ obec louňovice
+ obec luštěnice
+ obec malé přítočno
+ obec malíkovice
+ obec malotice
+ obec malý újezd
+ obec medonosy
+ obec mělnické vtelno
+ obec mirošovice
+ obec miskovice
+ obec mukařov
+ obec nová ves i
+ obec obory
+ obec obrubce
+ obec okřínek
+ obec olbramovice
+ obec oleška
+ obec oseček
+ obec pavlov
+ obec písková lhota
+ obec plazy
+ obec pňov – předhrádí
+ obec počaply
+ obec přistoupim
+ obec rostoklaty
+ obec řevničov
+ obec sedlice
+ obec senice
+ obec senohraby
+ obec smilovice
+ obec sukorady
+ obec svatý mikuláš
+ obec tehovec
+ obec tupadly
+ obec tuřany
+ obec velká dobrá
+ obec velké přítočno
+ obec velký borek
+ obec věšín
+ obec višňová
+ obec vlkava
+ obec vranovice
+ obec vrbčany
+ obec vrdy
+ obec všechlapy
+ obec vyžlovka
+ obec ždánice
+ obec žďár
+ obec želízy
+ obec židněves
+ obec žižice
+ statutární město kladno
+ statutární město mladá 
+boleslav
+                 
+  
+
+" data-title="KUSK – OOP – stanovení PUP obecnými schématy na silnicích I.třídy pro rok 2027.pdf" data-keywords="oop" data-attachment="KUSK – OOP – stanovení PUP obecnými schématy na silnicích I.třídy pro rok 2027.pdf" data-text-row-id="text-1043-42938221"><td>2026-12-30 16:07:56 +0100</td><td>42938221</td><td>KUSK – OOP – stanovení PUP obecnými schématy na silnicích I.třídy pro rok 2027.pdf<span class='recent-badge'>Nedávno</span></td><td>oop</td><td>false</td><td></td><td>KUSK – OOP – stanovení PUP obecnými schématy na silnicích I.třídy pro rok 2027.pdf</td><td><button onclick="toggle('text-1043-42938221')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/42938221">odkaz</a></td></tr>
+<tr id="text-1043-42938221" class="text-row" style="display:none"><td colspan="9"><pre>
+Zborovská 11, 150 21Praha 5, tel.: 257 280 488, fax: 257 280 150, brychtova@kr-s.cz, www.stredoceskykraj.cz
+Číslo jednací:
+           /KUSK-DOP/Bry
+Spisová značka:
+SZ_170800/2026/KUSK/3
+Značka:
+DOP/Bry
+Oprávněná úřední osoba: Ing. Martina Brychtová
+Praha: 
+22.12.2026
+Ředitelství silnic a dálnic s. p.
+Správa Praha
+Čerčanská 2023/12
+140 00  Praha 4 - Krč
+IČO: 65993390
+Opatření obecné povahy
+Stanovení přechodné úpravy provozu obecnými schématy na silnicích I. třídy pro rok 2027
+Krajský úřad Středočeského kraje, odbor dopravy, jako příslušný orgán státní správy ve věcech provozu 
+na pozemních  komunikacích  dle  ust.  §  124  odst.  4  písm.  b)  zákona  č.  361/2000  Sb.,  o provozu 
+na pozemních  komunikacích  a  o  změnách  některých  zákonů  (zákon  o  silničním  provozu),  ve  znění 
+pozdějších  předpisů,  dále  jen  „zákon  o  silničním  provozu“,  na  základě  podnětu  Ředitelství  silnic 
+a dálnic  s.  p.,  Správa  Praha,  se  sídlem  Čerčanská  2023/12,  140  00    Praha  4  -  Krč,  IČO: 65993390, 
+za použití  ust.  §  171  a 173  zákona  č. 500/2004  Sb.,  správní  řád,  v platném  znění,  (dále  jen  „správní 
+řád“)  a  podle  ust.  §  61  odst.  4  a  77  odst.  1  písm.  b)  zákona  o silničním  provozu  stanoví  na  silnicích 
+I. třídy  ve správním  obvodu  Středočeského  kraje  pro  vybrané  nebo  opakované  činnosti  spojené 
+se správou, údržbou, měřením a opravami pozemních komunikací (dále viz podmínky stanovení)
+přechodnou úpravu provozu na silnicích I. třídy a užití zařízení pro provozní informace schématy 
+uvedenými v příručce „Označení pracovních míst na silnicích I. třídy“ pro údržbu silami Ředitelství 
+silnic a dálnic s. p.
+1.
+Podmínky stanovení přechodné úprav provozu: 
+I.
+Platnost stanovení od 04.01.2027 do 31.12.2027.
+II.
+Správce pozemní komunikace, resp. prováděcí firma, musí ohlásit Krajskému úřadu 
+Středočeského kraje, odboru dopravy, na e-mail: gp@kr-s.cz s minimálním předstihem 
+3 pracovních dní zahájení činnosti vykonávané podle tohoto stanovení. V oznámení bude 
+uveden
+ 
+termín provádění činnosti,
+ 
+specifikace činnosti, která bude na silnici prováděna,
+ 
+místo použití schématu (číslo silnice, kilometráž a katastrální území obce),
+ 
+identifikační  údaje  osoby,  která  bude  činnost  na  silnici  provádět  (název,  sídlo,  IČO, 
+jméno, příjmení a telefon osoby odpovědné za provedení konkrétní činnosti),
+ 
+identifikační údaje osoby (název, sídlo, IČO, jméno, příjmení a telefon kontaktní osoby) 
+odpovědné za instalaci a údržbu přechodné úpravy provozu,
+a k oznámení bude připojena
+ 
+situace s vyznačením místa použitého stanovení,
+ 
+grafická podoba schématu včetně případných úprav dle místních a klimatických 
+podmínek,
+III.
+Toto  stanovení  přechodné  úpravy  provozu  lze  využít  pouze,  pokud  bude  Krajským  úřadem 
+Středočeského kraje, odborem dopravy, vysloven souhlas s jeho použitím.
+IV.
+Správce pozemní komunikace, resp. prováděcí firma, musí omezení provozu a jeho skutečnou 
+dobu  po  vyslovení  souhlasu  krajského  úřadu  zadat  do  aplikace  http://jsu.jsdi.cz  Národního 
+dopravního  informačního  centra,  se  sídlem:  Hornopolní  3308,  702 00  Ostrava.  Správce  resp. 
+prováděcí  firma  musí  být  před  osazením  přechodné  úpravy  provozu  schopna  prokázat,  že 
+prostřednictvím aplikace zveřejnil omezení provozu. (V případě potřeby konzultace při 
+registraci do http://jsu.jsdi.cz je možné kontaktovat na tel.:          -554).
+
+Č. j.:            /KUSK-DOP/Bry                                                                                 strana 2 / 5
+V.
+Ohlášená činnost musí být započata a ukončena v průběhu jednoho kalendářního dne.
+VI.
+Toto stanovení lez využít pro provádění vybraných nebo opakovaných činností správce pozemní 
+komunikace, není-li dále stanoveno jinak. Specifikace těchto činností je uvedena v Příloze č. 5 
+a Příloze č. 7 vyhlášky Ministerstva dopravy a spojů č. 104/1997 Sb., kterou se provádí zákon 
+o pozemních komunikacích, ve znění pozdějších předpisů. 
+VII.
+Právní  účinky  tohoto  stanovení  nelze  použít  pro  označení  přechodné  úpravy  provozu  při 
+provádění prací vyžadujících povolení stavebního úřadu ve spojení s ustanovením § 16 zákona 
+č. 13/1997 Sb., zákon o pozemních komunikacích a § 14 vyhlášky Ministerstva dopravy a spojů 
+č. 104/1997 Sb., kterou se provádí zákon o pozemních komunikacích.
+VIII.
+Schéma  vyznačující  částečné  uzavření  provozu  silnice  I.  třídy  lze  použít,  budou-li  zároveň 
+splněny následující podmínky:
+A) ohlášená činnost bude ve stejném úseku prováděna max. 2 po sobě jdoucí dny, dopravní 
+značení a zařízení musí být umístěno v souladu s podmínkou IV. tohoto stanovení,
+B) délka uzavřeného úseku nepřesáhne 100 m,
+C)
+nesmí být znemožněna obsluha autobusové zastávky, 
+D) nesmí být znemožněno právo využívání sjezdu na sousední nemovitosti či nesmí být 
+uzavřena křižovatka,
+E)
+musí zůstat volný alespoň jeden jízdní pruh,
+F)
+nedojde k odklonu dopravy na jinou pozemní komunikaci. 
+IX.
+Pokud  bude  v uzavřeném  úseku  autobusová  zastávka,  musí  být  včas  autobusová  zastávka 
+po dohodě  s přepravcem  přemístěna,  aby  mohla  být  řádně  obsluhována.  Případně  musí  být 
+splněny další podmínky směřující k zajištění bezpečnosti silničního provozu, který vysloví 
+dopravce či dopravní úřad.
+X.
+V případě, že práce budou pokračovat i následující den, budou schémata doplněna dopravním 
+značením IP 22 s textem „projíždíte stavbou“.
+XI.
+Označení pracovních míst bude prováděno útvary řízenými ŘSD s. p., případně osobami, které 
+mají pro shora uvedené práce nebo označování pracovních míst smluvní vztah s ŘSD s.p.
+XII.
+Užití dopravních značek, světelných signálů a dopravních zařízení musí být v souladu 
+s příslušnými  ustanoveními  zákona  o  silničním  provozu  a  vyhlášky  č.  294/2015  Sb.,  kterou 
+se provádějí pravidla provozu na pozemních komunikacích, v platném znění.
+XIII.
+Povinností  správce  pozemní  komunikace,  respektive  toho,  kdo  umístil  přechodné  dopravné 
+značení na základě tohoto stanovení, je rovněž kontrola a údržba dopravního značení po celé 
+období jeho užití a zjednání případných náprav.
+XIV.
+Situace v provozu bude označena jen dopravním značení, zařízení a světelnými signály 
+použitými v daném schématu. 
+XV.
+Přechodná úprava provozu smí být umístěna jen po dobu nezbytně nutnou k zajištění 
+bezpečnosti silničního provozu a v termínu uvedeném v ohlášení. Po skončení činností musí být 
+ihned obnovena místní úprava provozu.
+XVI.
+Místní úprava provozu, která je v rozporu s přechodnou, bude zakryta nikoliv přelepena škrtací 
+páskou.
+XVII.
+Toto  stanovení  lze  použít  samostatně  také  v případech  vyjmenovaných  v  §  24  odst.  8  zákona 
+o pozemních komunikacích, tj. v případě nebezpečí z prodlení způsobeného živelnou 
+pohromou, dopravní nehodou nebo v případě hrozícího zřícení nebo poškození objektů 
+na dotčenou pozemní komunikaci. O uzavření komunikace a provizorním označení bude zdejší 
+správní  orgán  neprodleně  –  nejpozději  do  3  dnů  od  doby  umístění  přechodného  dopravního 
+značení a zařízení, informován.
+XVIII.
+O  plánovaném  dopravním  opatření  bude  dopředu  informován  taktéž  příslušný  dopravní 
+inspektorát Policie ČR.
+Odůvodnění
+Krajský úřad Středočeského kraje, Odbor dopravy, obdržel 27.11.2026 podnět majetkového správce 
+silnic I. třídy, kterým je Ředitelství silnic a dálnic s. p., se sídlem Čerčanská 2023/12, 140 00  Praha 4 
+-  Krč,  IČO: 65993390,  ke stanovení  přechodné  úpravy  provozu  na  silnicích  I.  třídy  ve správním 
+
+Č. j.:            /KUSK-DOP/Bry                                                                                 strana 3 / 5
+obvodě Středočeského kraje za účelem označení pracovního místa na silnicích I. třídy při realizaci 
+vybraných nebo opakovaných činností spojených se správou, údržbou, měřením a opravami 
+pozemních komunikací I. třídy v roce 2027, které jsou prováděny silami Ředitelství silnic a dálnic s. 
+p.  na  jeho  účet.  Označení  pracovních  míst  na  silnicích  I.  třídy  bude  realizováno  podle  schémat 
+uvedených v příslušných dílech dokumentu „Příručka pro označování pracovních míst na dálnicích 
+a silnicích“, dále jen „příručka“.
+K návrhu na stanovení přechodné úpravy provozu se souhlasně vyjádřil dotčený orgán – Policie ČR, 
+Krajské ředitelství policie Středočeského kraje, odbor služby dopravní policie, 09.12.2026 
+pod č. j.: KRPS-331806-2/ČJ-2026-0100DP. 
+Odbor dopravy konstatuje, že v příručka byla schválena Ministerstvem dopravy pod čj. MD-
+39682/2023-930/3 ze dne 24. listopadu 2023 a standardním způsobem jsou zde vyznačena pracovní 
+místa tak, aby bylo umožněno bezpečně provádět práce a zároveň byla situace v provozu vyznačena 
+takovým způsobem, aby byla zajištěna i bezpečnost uživatelů pozemní komunikace.
+Odbor  dopravy  uzavírá,  že  podnět  majetkového  správce  shledal  důvodným  a přechodnou  úpravu 
+provozu obecnými schématy stanovil, neboť neshledal žádné důvody podnětu nevyhovět. Možnost 
+využití obecných schémat výrazně zkrátí dobu odstraňování závad ve sjízdnosti silnic I. třídy aniž by 
+byl dotčen veřejný zájem. Místní a klimatické podmínky přitom budou zohledněny tak, že 
+o příslušné  dopravní  značení  budou  schémata  doplněna  a  odbor  dopravy  jejich  opodstatněnost 
+posoudí a případně schválí udělením souhlasu, který je předpokladem pro využití tohoto stanovení 
+a následné osazení dopravního opatření.
+Krajský úřad Středočeského kraje, Odbor dopravy, v souladu s ust. § 77 odst. 5 zákona o silničním 
+provozu nedoručoval návrh opatření obecné povahy a nevyzýval dotčené osoby k podávání 
+připomínek  nebo  námitek.  Krajský  úřad  Středočeského  kraje,  Odbor  dopravy,  na základě  výše 
+uvedeného oznamuje veřejnou vyhláškou opatření obecné povahy ve věci stanovení obecné 
+přechodného úpravy provozu na silnicích I. třídy.
+Poučení
+Proti opatření obecné povahy nelze dle ust. § 173 odst. 2 správního řádu podat opravný prostředek. 
+Opatření obecné povahy nabývá dle § 77 odst. 5 zákona o silničním provozu účinnosti pátým dnem 
+vyvěšení veřejné vyhlášky. Právní účinky doručení má výhradně doručení veřejnou vyhláškou 
+prostřednictvím úřední desky Krajského úřadu Středočeského kraje. 
+Ing. Martina Brychtová
+odborná referentka silničního hospodářství
+Toto opatření obecné povahy musí být vyvěšeno na úřední desce a na elektronické úřední desce 
+po dobu 15 dnů.
+Vyvěšeno:                                                                                                     Sejmuto:
+Razítko a podpis orgánu, který potvrzuje vyvěšení a sejmutí opatření obecné povahy.
+
+Č. j.:            /KUSK-DOP/Bry                                                                                 strana 4 / 5
+Odkaz na příručku:
+https://www.rsd.cz/web/guest/technicke-dokumenty/ppk-a-dopravni-znaceni#zalozka-
+prechodneznaceni
+Obdrží:
+ Ředitelství silnic a dálnic s. p., Správa Praha, Čerčanská 2023/12, 140 00 Praha 4, DS: zjq4rhz
+ Policie ČR, Krajské ředitelství policie Středočeského kraje, odbor služby dopravní policie, 
+Na Baních 1535, 156 00 Praha 5 – Zbraslav, DS: 2dtai5u
+ Policie ČR, Krajská ředitelství policie Středočeského kraje, dopravní inspektoráty, DS: 2dtai5u
+ Krajský úřad Středočeského kraje, Zborovská 11, 150 21 Praha 5 - Smíchov, pro zveřejnění
+ obce pro zveřejnění
+
+Č. j.:            /KUSK-DOP/Bry                                                                                 strana 5 / 5
+S žádostí o zveřejnění dokumentu na úřední desce a způsobem umožňující dálkový přístup 
+a o zpětné zaslání dokumentu s vyznačením data vyvěšení a sejmutí se doručuje následujícím 
+obcím
+ Město 
+Bělá 
+pod 
+Bezdězem
+ Město Benešov
+ Město Březnice
+ Město Čáslav
+ Město Dobrovice
+ Město Jesenice
+ Město Kolín
+ Město Kosmonosy
+ Město Kutná Hora
+ Město Liběchov
+ Město Mělník
+ Město Miličín
+ Město Neratovice
+ Město Nymburk
+ Město Poděbrady
+ Město Příbram
+ Město 
+Rožmitál 
+pod 
+Třemšínem
+ Město Říčany
+ Město Sedlčany
+ Město Slaný
+ Město Úvaly
+ Město Velvary
+ Město Zásmuky
+ Městys Bezno
+ Městys Loučeň 
+ Městys Mšec
+ Městys Nové Dvory
+ Městys Suchdol
+ Obec Bečváry
+ Obec Bernardov
+ Obec Bohutín
+ Obec Břežany I
+ Obec Byšice
+ Obec Církvice
+ Obec Drásov
+ Obec Drobovice
+ Obec Dubenec
+ Obec Dublovice
+ Obec Dubno
+ Obec Horky
+ Obec Hořesedly
+ Obec Hořovičky
+ Obec Chotěšice
+ Obec Chraštice
+ Obec Jíloviště
+ Obec Jizbice
+ Obec Jizerní Vtelno
+ Obec Kly
+ Obec Kněžičky
+ Obec Kobylnice
+ Obec Kojetice
+ Obec Kosova Hora
+ Obec Kovanice
+ Obec Kozojedy
+ Obec Krchleby
+ Obec Krupá
+ Obec Krušovice
+ Obec Libiš
+ Obec Liblice
+ Obec Louňovice
+ Obec Luštěnice
+ Obec Malé Přítočno
+ Obec Malíkovice
+ Obec Malotice
+ Obec Malý Újezd
+ Obec Medonosy
+ Obec Mělnické Vtelno
+ Obec Mirošovice
+ Obec Miskovice
+ Obec Mukařov
+ Obec Nová Ves I
+ Obec Obory
+ Obec Obrubce
+ Obec Okřínek
+ Obec Olbramovice
+ Obec Oleška
+ Obec Oseček
+ Obec Pavlov
+ Obec Písková Lhota
+ Obec Plazy
+ Obec Pňov – Předhrádí
+ Obec Počaply
+ Obec Přistoupim
+ Obec Rostoklaty
+ Obec Řevničov
+ Obec Sedlice
+ Obec Senice
+ Obec Senohraby
+ Obec Smilovice
+ Obec Sukorady
+ Obec Svatý Mikuláš
+ Obec Tehovec
+ Obec Tupadly
+ Obec Tuřany
+ Obec Velká Dobrá
+ Obec Velké Přítočno
+ Obec Velký Borek
+ Obec Věšín
+ Obec Višňová
+ Obec Vlkava
+ Obec Vranovice
+ Obec Vrbčany
+ Obec Vrdy
+ Obec Všechlapy
+ Obec Vyžlovka
+ Obec Ždánice
+ Obec Žďár
+ Obec Želízy
+ Obec Židněves
+ Obec Žižice
+ Statutární město Kladno
+ Statutární město Mladá 
+Boleslav
+                 
+  
+
+</pre><br><button onclick="toggle('text-1043-42938221')">Zpět</button></td></tr>
+<tr style="font-weight:bold" data-created-at="2026-12-30 20:53:13 +0100" data-relevance="false" data-text="oop-stanovení přechodné úpravy provozu pro r.2027. 
+zborovská 11, 150 21praha 5, tel.: 257 280 488, fax: 257 280 150, brychtova@kr-s.cz, www.stredoceskykraj.cz
+číslo jednací:
+           /kusk-dop/bry
+spisová značka:
+sz_170800/2026/kusk/3
+značka:
+dop/bry
+oprávněná úřední osoba: ing. martina brychtová
+praha: 
+22.12.2026
+ředitelství silnic a dálnic s. p.
+správa praha
+čerčanská 2023/12
+140 00  praha 4 - krč
+ičo: 65993390
+opatření obecné povahy
+stanovení přechodné úpravy provozu obecnými schématy na silnicích i. třídy pro rok 2027
+krajský úřad středočeského kraje, odbor dopravy, jako příslušný orgán státní správy ve věcech provozu 
+na pozemních  komunikacích  dle  ust.  §  124  odst.  4  písm.  b)  zákona  č.  361/2000  sb.,  o provozu 
+na pozemních  komunikacích  a  o  změnách  některých  zákonů  (zákon  o  silničním  provozu),  ve  znění 
+pozdějších  předpisů,  dále  jen  „zákon  o  silničním  provozu“,  na  základě  podnětu  ředitelství  silnic 
+a dálnic  s.  p.,  správa  praha,  se  sídlem  čerčanská  2023/12,  140  00    praha  4  -  krč,  ičo: 65993390, 
+za použití  ust.  §  171  a 173  zákona  č. 500/2004  sb.,  správní  řád,  v platném  znění,  (dále  jen  „správní 
+řád“)  a  podle  ust.  §  61  odst.  4  a  77  odst.  1  písm.  b)  zákona  o silničním  provozu  stanoví  na  silnicích 
+i. třídy  ve správním  obvodu  středočeského  kraje  pro  vybrané  nebo  opakované  činnosti  spojené 
+se správou, údržbou, měřením a opravami pozemních komunikací (dále viz podmínky stanovení)
+přechodnou úpravu provozu na silnicích i. třídy a užití zařízení pro provozní informace schématy 
+uvedenými v příručce „označení pracovních míst na silnicích i. třídy“ pro údržbu silami ředitelství 
+silnic a dálnic s. p.
+1.
+podmínky stanovení přechodné úprav provozu: 
+i.
+platnost stanovení od 04.01.2027 do 31.12.2027.
+ii.
+správce pozemní komunikace, resp. prováděcí firma, musí ohlásit krajskému úřadu 
+středočeského kraje, odboru dopravy, na e-mail: gp@kr-s.cz s minimálním předstihem 
+3 pracovních dní zahájení činnosti vykonávané podle tohoto stanovení. v oznámení bude 
+uveden
+ 
+termín provádění činnosti,
+ 
+specifikace činnosti, která bude na silnici prováděna,
+ 
+místo použití schématu (číslo silnice, kilometráž a katastrální území obce),
+ 
+identifikační  údaje  osoby,  která  bude  činnost  na  silnici  provádět  (název,  sídlo,  ičo, 
+jméno, příjmení a telefon osoby odpovědné za provedení konkrétní činnosti),
+ 
+identifikační údaje osoby (název, sídlo, ičo, jméno, příjmení a telefon kontaktní osoby) 
+odpovědné za instalaci a údržbu přechodné úpravy provozu,
+a k oznámení bude připojena
+ 
+situace s vyznačením místa použitého stanovení,
+ 
+grafická podoba schématu včetně případných úprav dle místních a klimatických 
+podmínek,
+iii.
+toto  stanovení  přechodné  úpravy  provozu  lze  využít  pouze,  pokud  bude  krajským  úřadem 
+středočeského kraje, odborem dopravy, vysloven souhlas s jeho použitím.
+iv.
+správce pozemní komunikace, resp. prováděcí firma, musí omezení provozu a jeho skutečnou 
+dobu  po  vyslovení  souhlasu  krajského  úřadu  zadat  do  aplikace  http://jsu.jsdi.cz  národního 
+dopravního  informačního  centra,  se  sídlem:  hornopolní  3308,  702 00  ostrava.  správce  resp. 
+prováděcí  firma  musí  být  před  osazením  přechodné  úpravy  provozu  schopna  prokázat,  že 
+prostřednictvím aplikace zveřejnil omezení provozu. (v případě potřeby konzultace při 
+registraci do http://jsu.jsdi.cz je možné kontaktovat na tel.:          -554).
+
+č. j.:            /kusk-dop/bry                                                                                 strana 2 / 5
+v.
+ohlášená činnost musí být započata a ukončena v průběhu jednoho kalendářního dne.
+vi.
+toto stanovení lez využít pro provádění vybraných nebo opakovaných činností správce pozemní 
+komunikace, není-li dále stanoveno jinak. specifikace těchto činností je uvedena v příloze č. 5 
+a příloze č. 7 vyhlášky ministerstva dopravy a spojů č. 104/1997 sb., kterou se provádí zákon 
+o pozemních komunikacích, ve znění pozdějších předpisů. 
+vii.
+právní  účinky  tohoto  stanovení  nelze  použít  pro  označení  přechodné  úpravy  provozu  při 
+provádění prací vyžadujících povolení stavebního úřadu ve spojení s ustanovením § 16 zákona 
+č. 13/1997 sb., zákon o pozemních komunikacích a § 14 vyhlášky ministerstva dopravy a spojů 
+č. 104/1997 sb., kterou se provádí zákon o pozemních komunikacích.
+viii.
+schéma  vyznačující  částečné  uzavření  provozu  silnice  i.  třídy  lze  použít,  budou-li  zároveň 
+splněny následující podmínky:
+a) ohlášená činnost bude ve stejném úseku prováděna max. 2 po sobě jdoucí dny, dopravní 
+značení a zařízení musí být umístěno v souladu s podmínkou iv. tohoto stanovení,
+b) délka uzavřeného úseku nepřesáhne 100 m,
+c)
+nesmí být znemožněna obsluha autobusové zastávky, 
+d) nesmí být znemožněno právo využívání sjezdu na sousední nemovitosti či nesmí být 
+uzavřena křižovatka,
+e)
+musí zůstat volný alespoň jeden jízdní pruh,
+f)
+nedojde k odklonu dopravy na jinou pozemní komunikaci. 
+ix.
+pokud  bude  v uzavřeném  úseku  autobusová  zastávka,  musí  být  včas  autobusová  zastávka 
+po dohodě  s přepravcem  přemístěna,  aby  mohla  být  řádně  obsluhována.  případně  musí  být 
+splněny další podmínky směřující k zajištění bezpečnosti silničního provozu, který vysloví 
+dopravce či dopravní úřad.
+x.
+v případě, že práce budou pokračovat i následující den, budou schémata doplněna dopravním 
+značením ip 22 s textem „projíždíte stavbou“.
+xi.
+označení pracovních míst bude prováděno útvary řízenými řsd s. p., případně osobami, které 
+mají pro shora uvedené práce nebo označování pracovních míst smluvní vztah s řsd s.p.
+xii.
+užití dopravních značek, světelných signálů a dopravních zařízení musí být v souladu 
+s příslušnými  ustanoveními  zákona  o  silničním  provozu  a  vyhlášky  č.  294/2015  sb.,  kterou 
+se provádějí pravidla provozu na pozemních komunikacích, v platném znění.
+xiii.
+povinností  správce  pozemní  komunikace,  respektive  toho,  kdo  umístil  přechodné  dopravné 
+značení na základě tohoto stanovení, je rovněž kontrola a údržba dopravního značení po celé 
+období jeho užití a zjednání případných náprav.
+xiv.
+situace v provozu bude označena jen dopravním značení, zařízení a světelnými signály 
+použitými v daném schématu. 
+xv.
+přechodná úprava provozu smí být umístěna jen po dobu nezbytně nutnou k zajištění 
+bezpečnosti silničního provozu a v termínu uvedeném v ohlášení. po skončení činností musí být 
+ihned obnovena místní úprava provozu.
+xvi.
+místní úprava provozu, která je v rozporu s přechodnou, bude zakryta nikoliv přelepena škrtací 
+páskou.
+xvii.
+toto  stanovení  lze  použít  samostatně  také  v případech  vyjmenovaných  v  §  24  odst.  8  zákona 
+o pozemních komunikacích, tj. v případě nebezpečí z prodlení způsobeného živelnou 
+pohromou, dopravní nehodou nebo v případě hrozícího zřícení nebo poškození objektů 
+na dotčenou pozemní komunikaci. o uzavření komunikace a provizorním označení bude zdejší 
+správní  orgán  neprodleně  –  nejpozději  do  3  dnů  od  doby  umístění  přechodného  dopravního 
+značení a zařízení, informován.
+xviii.
+o  plánovaném  dopravním  opatření  bude  dopředu  informován  taktéž  příslušný  dopravní 
+inspektorát policie čr.
+odůvodnění
+krajský úřad středočeského kraje, odbor dopravy, obdržel 27.11.2026 podnět majetkového správce 
+silnic i. třídy, kterým je ředitelství silnic a dálnic s. p., se sídlem čerčanská 2023/12, 140 00  praha 4 
+-  krč,  ičo: 65993390,  ke stanovení  přechodné  úpravy  provozu  na  silnicích  i.  třídy  ve správním 
+
+č. j.:            /kusk-dop/bry                                                                                 strana 3 / 5
+obvodě středočeského kraje za účelem označení pracovního místa na silnicích i. třídy při realizaci 
+vybraných nebo opakovaných činností spojených se správou, údržbou, měřením a opravami 
+pozemních komunikací i. třídy v roce 2027, které jsou prováděny silami ředitelství silnic a dálnic s. 
+p.  na  jeho  účet.  označení  pracovních  míst  na  silnicích  i.  třídy  bude  realizováno  podle  schémat 
+uvedených v příslušných dílech dokumentu „příručka pro označování pracovních míst na dálnicích 
+a silnicích“, dále jen „příručka“.
+k návrhu na stanovení přechodné úpravy provozu se souhlasně vyjádřil dotčený orgán – policie čr, 
+krajské ředitelství policie středočeského kraje, odbor služby dopravní policie, 09.12.2026 
+pod č. j.: krps-331806-2/čj-2026-0100dp. 
+odbor dopravy konstatuje, že v příručka byla schválena ministerstvem dopravy pod čj. md-
+39682/2023-930/3 ze dne 24. listopadu 2023 a standardním způsobem jsou zde vyznačena pracovní 
+místa tak, aby bylo umožněno bezpečně provádět práce a zároveň byla situace v provozu vyznačena 
+takovým způsobem, aby byla zajištěna i bezpečnost uživatelů pozemní komunikace.
+odbor  dopravy  uzavírá,  že  podnět  majetkového  správce  shledal  důvodným  a přechodnou  úpravu 
+provozu obecnými schématy stanovil, neboť neshledal žádné důvody podnětu nevyhovět. možnost 
+využití obecných schémat výrazně zkrátí dobu odstraňování závad ve sjízdnosti silnic i. třídy aniž by 
+byl dotčen veřejný zájem. místní a klimatické podmínky přitom budou zohledněny tak, že 
+o příslušné  dopravní  značení  budou  schémata  doplněna  a  odbor  dopravy  jejich  opodstatněnost 
+posoudí a případně schválí udělením souhlasu, který je předpokladem pro využití tohoto stanovení 
+a následné osazení dopravního opatření.
+krajský úřad středočeského kraje, odbor dopravy, v souladu s ust. § 77 odst. 5 zákona o silničním 
+provozu nedoručoval návrh opatření obecné povahy a nevyzýval dotčené osoby k podávání 
+připomínek  nebo  námitek.  krajský  úřad  středočeského  kraje,  odbor  dopravy,  na základě  výše 
+uvedeného oznamuje veřejnou vyhláškou opatření obecné povahy ve věci stanovení obecné 
+přechodného úpravy provozu na silnicích i. třídy.
+poučení
+proti opatření obecné povahy nelze dle ust. § 173 odst. 2 správního řádu podat opravný prostředek. 
+opatření obecné povahy nabývá dle § 77 odst. 5 zákona o silničním provozu účinnosti pátým dnem 
+vyvěšení veřejné vyhlášky. právní účinky doručení má výhradně doručení veřejnou vyhláškou 
+prostřednictvím úřední desky krajského úřadu středočeského kraje. 
+ing. martina brychtová
+odborná referentka silničního hospodářství
+toto opatření obecné povahy musí být vyvěšeno na úřední desce a na elektronické úřední desce 
+po dobu 15 dnů.
+vyvěšeno:                                                                                                     sejmuto:
+razítko a podpis orgánu, který potvrzuje vyvěšení a sejmutí opatření obecné povahy.
+
+č. j.:            /kusk-dop/bry                                                                                 strana 4 / 5
+odkaz na příručku:
+https://www.rsd.cz/web/guest/technicke-dokumenty/ppk-a-dopravni-znaceni#zalozka-
+prechodneznaceni
+obdrží:
+ ředitelství silnic a dálnic s. p., správa praha, čerčanská 2023/12, 140 00 praha 4, ds: zjq4rhz
+ policie čr, krajské ředitelství policie středočeského kraje, odbor služby dopravní policie, 
+na baních 1535, 156 00 praha 5 – zbraslav, ds: 2dtai5u
+ policie čr, krajská ředitelství policie středočeského kraje, dopravní inspektoráty, ds: 2dtai5u
+ krajský úřad středočeského kraje, zborovská 11, 150 21 praha 5 - smíchov, pro zveřejnění
+ obce pro zveřejnění
+
+č. j.:            /kusk-dop/bry                                                                                 strana 5 / 5
+s žádostí o zveřejnění dokumentu na úřední desce a způsobem umožňující dálkový přístup 
+a o zpětné zaslání dokumentu s vyznačením data vyvěšení a sejmutí se doručuje následujícím 
+obcím
+ město 
+bělá 
+pod 
+bezdězem
+ město benešov
+ město březnice
+ město čáslav
+ město dobrovice
+ město jesenice
+ město kolín
+ město kosmonosy
+ město kutná hora
+ město liběchov
+ město mělník
+ město miličín
+ město neratovice
+ město nymburk
+ město poděbrady
+ město příbram
+ město 
+rožmitál 
+pod 
+třemšínem
+ město říčany
+ město sedlčany
+ město slaný
+ město úvaly
+ město velvary
+ město zásmuky
+ městys bezno
+ městys loučeň 
+ městys mšec
+ městys nové dvory
+ městys suchdol
+ obec bečváry
+ obec bernardov
+ obec bohutín
+ obec břežany i
+ obec byšice
+ obec církvice
+ obec drásov
+ obec drobovice
+ obec dubenec
+ obec dublovice
+ obec dubno
+ obec horky
+ obec hořesedly
+ obec hořovičky
+ obec chotěšice
+ obec chraštice
+ obec jíloviště
+ obec jizbice
+ obec jizerní vtelno
+ obec kly
+ obec kněžičky
+ obec kobylnice
+ obec kojetice
+ obec kosova hora
+ obec kovanice
+ obec kozojedy
+ obec krchleby
+ obec krupá
+ obec krušovice
+ obec libiš
+ obec liblice
+ obec louňovice
+ obec luštěnice
+ obec malé přítočno
+ obec malíkovice
+ obec malotice
+ obec malý újezd
+ obec medonosy
+ obec mělnické vtelno
+ obec mirošovice
+ obec miskovice
+ obec mukařov
+ obec nová ves i
+ obec obory
+ obec obrubce
+ obec okřínek
+ obec olbramovice
+ obec oleška
+ obec oseček
+ obec pavlov
+ obec písková lhota
+ obec plazy
+ obec pňov – předhrádí
+ obec počaply
+ obec přistoupim
+ obec rostoklaty
+ obec řevničov
+ obec sedlice
+ obec senice
+ obec senohraby
+ obec smilovice
+ obec sukorady
+ obec svatý mikuláš
+ obec tehovec
+ obec tupadly
+ obec tuřany
+ obec velká dobrá
+ obec velké přítočno
+ obec velký borek
+ obec věšín
+ obec višňová
+ obec vlkava
+ obec vranovice
+ obec vrbčany
+ obec vrdy
+ obec všechlapy
+ obec vyžlovka
+ obec ždánice
+ obec žďár
+ obec želízy
+ obec židněves
+ obec žižice
+ statutární město kladno
+ statutární město mladá 
+boleslav
+                 
+  
+
+" data-title="OOP-stanovení přechodné úpravy provozu pro r.2027." data-keywords="oop" data-attachment="stáhnout" data-text-row-id="text-1043-42949161"><td>2026-12-30 20:53:13 +0100</td><td>42949161</td><td>OOP-stanovení přechodné úpravy provozu pro r.2027.<span class='recent-badge'>Nedávno</span></td><td>oop</td><td>false</td><td></td><td>stáhnout</td><td><button onclick="toggle('text-1043-42949161')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/42949161">odkaz</a></td></tr>
+<tr id="text-1043-42949161" class="text-row" style="display:none"><td colspan="9"><pre>
+Zborovská 11, 150 21Praha 5, tel.: 257 280 488, fax: 257 280 150, brychtova@kr-s.cz, www.stredoceskykraj.cz
+Číslo jednací:
+           /KUSK-DOP/Bry
+Spisová značka:
+SZ_170800/2026/KUSK/3
+Značka:
+DOP/Bry
+Oprávněná úřední osoba: Ing. Martina Brychtová
+Praha: 
+22.12.2026
+Ředitelství silnic a dálnic s. p.
+Správa Praha
+Čerčanská 2023/12
+140 00  Praha 4 - Krč
+IČO: 65993390
+Opatření obecné povahy
+Stanovení přechodné úpravy provozu obecnými schématy na silnicích I. třídy pro rok 2027
+Krajský úřad Středočeského kraje, odbor dopravy, jako příslušný orgán státní správy ve věcech provozu 
+na pozemních  komunikacích  dle  ust.  §  124  odst.  4  písm.  b)  zákona  č.  361/2000  Sb.,  o provozu 
+na pozemních  komunikacích  a  o  změnách  některých  zákonů  (zákon  o  silničním  provozu),  ve  znění 
+pozdějších  předpisů,  dále  jen  „zákon  o  silničním  provozu“,  na  základě  podnětu  Ředitelství  silnic 
+a dálnic  s.  p.,  Správa  Praha,  se  sídlem  Čerčanská  2023/12,  140  00    Praha  4  -  Krč,  IČO: 65993390, 
+za použití  ust.  §  171  a 173  zákona  č. 500/2004  Sb.,  správní  řád,  v platném  znění,  (dále  jen  „správní 
+řád“)  a  podle  ust.  §  61  odst.  4  a  77  odst.  1  písm.  b)  zákona  o silničním  provozu  stanoví  na  silnicích 
+I. třídy  ve správním  obvodu  Středočeského  kraje  pro  vybrané  nebo  opakované  činnosti  spojené 
+se správou, údržbou, měřením a opravami pozemních komunikací (dále viz podmínky stanovení)
+přechodnou úpravu provozu na silnicích I. třídy a užití zařízení pro provozní informace schématy 
+uvedenými v příručce „Označení pracovních míst na silnicích I. třídy“ pro údržbu silami Ředitelství 
+silnic a dálnic s. p.
+1.
+Podmínky stanovení přechodné úprav provozu: 
+I.
+Platnost stanovení od 04.01.2027 do 31.12.2027.
+II.
+Správce pozemní komunikace, resp. prováděcí firma, musí ohlásit Krajskému úřadu 
+Středočeského kraje, odboru dopravy, na e-mail: gp@kr-s.cz s minimálním předstihem 
+3 pracovních dní zahájení činnosti vykonávané podle tohoto stanovení. V oznámení bude 
+uveden
+ 
+termín provádění činnosti,
+ 
+specifikace činnosti, která bude na silnici prováděna,
+ 
+místo použití schématu (číslo silnice, kilometráž a katastrální území obce),
+ 
+identifikační  údaje  osoby,  která  bude  činnost  na  silnici  provádět  (název,  sídlo,  IČO, 
+jméno, příjmení a telefon osoby odpovědné za provedení konkrétní činnosti),
+ 
+identifikační údaje osoby (název, sídlo, IČO, jméno, příjmení a telefon kontaktní osoby) 
+odpovědné za instalaci a údržbu přechodné úpravy provozu,
+a k oznámení bude připojena
+ 
+situace s vyznačením místa použitého stanovení,
+ 
+grafická podoba schématu včetně případných úprav dle místních a klimatických 
+podmínek,
+III.
+Toto  stanovení  přechodné  úpravy  provozu  lze  využít  pouze,  pokud  bude  Krajským  úřadem 
+Středočeského kraje, odborem dopravy, vysloven souhlas s jeho použitím.
+IV.
+Správce pozemní komunikace, resp. prováděcí firma, musí omezení provozu a jeho skutečnou 
+dobu  po  vyslovení  souhlasu  krajského  úřadu  zadat  do  aplikace  http://jsu.jsdi.cz  Národního 
+dopravního  informačního  centra,  se  sídlem:  Hornopolní  3308,  702 00  Ostrava.  Správce  resp. 
+prováděcí  firma  musí  být  před  osazením  přechodné  úpravy  provozu  schopna  prokázat,  že 
+prostřednictvím aplikace zveřejnil omezení provozu. (V případě potřeby konzultace při 
+registraci do http://jsu.jsdi.cz je možné kontaktovat na tel.:          -554).
+
+Č. j.:            /KUSK-DOP/Bry                                                                                 strana 2 / 5
+V.
+Ohlášená činnost musí být započata a ukončena v průběhu jednoho kalendářního dne.
+VI.
+Toto stanovení lez využít pro provádění vybraných nebo opakovaných činností správce pozemní 
+komunikace, není-li dále stanoveno jinak. Specifikace těchto činností je uvedena v Příloze č. 5 
+a Příloze č. 7 vyhlášky Ministerstva dopravy a spojů č. 104/1997 Sb., kterou se provádí zákon 
+o pozemních komunikacích, ve znění pozdějších předpisů. 
+VII.
+Právní  účinky  tohoto  stanovení  nelze  použít  pro  označení  přechodné  úpravy  provozu  při 
+provádění prací vyžadujících povolení stavebního úřadu ve spojení s ustanovením § 16 zákona 
+č. 13/1997 Sb., zákon o pozemních komunikacích a § 14 vyhlášky Ministerstva dopravy a spojů 
+č. 104/1997 Sb., kterou se provádí zákon o pozemních komunikacích.
+VIII.
+Schéma  vyznačující  částečné  uzavření  provozu  silnice  I.  třídy  lze  použít,  budou-li  zároveň 
+splněny následující podmínky:
+A) ohlášená činnost bude ve stejném úseku prováděna max. 2 po sobě jdoucí dny, dopravní 
+značení a zařízení musí být umístěno v souladu s podmínkou IV. tohoto stanovení,
+B) délka uzavřeného úseku nepřesáhne 100 m,
+C)
+nesmí být znemožněna obsluha autobusové zastávky, 
+D) nesmí být znemožněno právo využívání sjezdu na sousední nemovitosti či nesmí být 
+uzavřena křižovatka,
+E)
+musí zůstat volný alespoň jeden jízdní pruh,
+F)
+nedojde k odklonu dopravy na jinou pozemní komunikaci. 
+IX.
+Pokud  bude  v uzavřeném  úseku  autobusová  zastávka,  musí  být  včas  autobusová  zastávka 
+po dohodě  s přepravcem  přemístěna,  aby  mohla  být  řádně  obsluhována.  Případně  musí  být 
+splněny další podmínky směřující k zajištění bezpečnosti silničního provozu, který vysloví 
+dopravce či dopravní úřad.
+X.
+V případě, že práce budou pokračovat i následující den, budou schémata doplněna dopravním 
+značením IP 22 s textem „projíždíte stavbou“.
+XI.
+Označení pracovních míst bude prováděno útvary řízenými ŘSD s. p., případně osobami, které 
+mají pro shora uvedené práce nebo označování pracovních míst smluvní vztah s ŘSD s.p.
+XII.
+Užití dopravních značek, světelných signálů a dopravních zařízení musí být v souladu 
+s příslušnými  ustanoveními  zákona  o  silničním  provozu  a  vyhlášky  č.  294/2015  Sb.,  kterou 
+se provádějí pravidla provozu na pozemních komunikacích, v platném znění.
+XIII.
+Povinností  správce  pozemní  komunikace,  respektive  toho,  kdo  umístil  přechodné  dopravné 
+značení na základě tohoto stanovení, je rovněž kontrola a údržba dopravního značení po celé 
+období jeho užití a zjednání případných náprav.
+XIV.
+Situace v provozu bude označena jen dopravním značení, zařízení a světelnými signály 
+použitými v daném schématu. 
+XV.
+Přechodná úprava provozu smí být umístěna jen po dobu nezbytně nutnou k zajištění 
+bezpečnosti silničního provozu a v termínu uvedeném v ohlášení. Po skončení činností musí být 
+ihned obnovena místní úprava provozu.
+XVI.
+Místní úprava provozu, která je v rozporu s přechodnou, bude zakryta nikoliv přelepena škrtací 
+páskou.
+XVII.
+Toto  stanovení  lze  použít  samostatně  také  v případech  vyjmenovaných  v  §  24  odst.  8  zákona 
+o pozemních komunikacích, tj. v případě nebezpečí z prodlení způsobeného živelnou 
+pohromou, dopravní nehodou nebo v případě hrozícího zřícení nebo poškození objektů 
+na dotčenou pozemní komunikaci. O uzavření komunikace a provizorním označení bude zdejší 
+správní  orgán  neprodleně  –  nejpozději  do  3  dnů  od  doby  umístění  přechodného  dopravního 
+značení a zařízení, informován.
+XVIII.
+O  plánovaném  dopravním  opatření  bude  dopředu  informován  taktéž  příslušný  dopravní 
+inspektorát Policie ČR.
+Odůvodnění
+Krajský úřad Středočeského kraje, Odbor dopravy, obdržel 27.11.2026 podnět majetkového správce 
+silnic I. třídy, kterým je Ředitelství silnic a dálnic s. p., se sídlem Čerčanská 2023/12, 140 00  Praha 4 
+-  Krč,  IČO: 65993390,  ke stanovení  přechodné  úpravy  provozu  na  silnicích  I.  třídy  ve správním 
+
+Č. j.:            /KUSK-DOP/Bry                                                                                 strana 3 / 5
+obvodě Středočeského kraje za účelem označení pracovního místa na silnicích I. třídy při realizaci 
+vybraných nebo opakovaných činností spojených se správou, údržbou, měřením a opravami 
+pozemních komunikací I. třídy v roce 2027, které jsou prováděny silami Ředitelství silnic a dálnic s. 
+p.  na  jeho  účet.  Označení  pracovních  míst  na  silnicích  I.  třídy  bude  realizováno  podle  schémat 
+uvedených v příslušných dílech dokumentu „Příručka pro označování pracovních míst na dálnicích 
+a silnicích“, dále jen „příručka“.
+K návrhu na stanovení přechodné úpravy provozu se souhlasně vyjádřil dotčený orgán – Policie ČR, 
+Krajské ředitelství policie Středočeského kraje, odbor služby dopravní policie, 09.12.2026 
+pod č. j.: KRPS-331806-2/ČJ-2026-0100DP. 
+Odbor dopravy konstatuje, že v příručka byla schválena Ministerstvem dopravy pod čj. MD-
+39682/2023-930/3 ze dne 24. listopadu 2023 a standardním způsobem jsou zde vyznačena pracovní 
+místa tak, aby bylo umožněno bezpečně provádět práce a zároveň byla situace v provozu vyznačena 
+takovým způsobem, aby byla zajištěna i bezpečnost uživatelů pozemní komunikace.
+Odbor  dopravy  uzavírá,  že  podnět  majetkového  správce  shledal  důvodným  a přechodnou  úpravu 
+provozu obecnými schématy stanovil, neboť neshledal žádné důvody podnětu nevyhovět. Možnost 
+využití obecných schémat výrazně zkrátí dobu odstraňování závad ve sjízdnosti silnic I. třídy aniž by 
+byl dotčen veřejný zájem. Místní a klimatické podmínky přitom budou zohledněny tak, že 
+o příslušné  dopravní  značení  budou  schémata  doplněna  a  odbor  dopravy  jejich  opodstatněnost 
+posoudí a případně schválí udělením souhlasu, který je předpokladem pro využití tohoto stanovení 
+a následné osazení dopravního opatření.
+Krajský úřad Středočeského kraje, Odbor dopravy, v souladu s ust. § 77 odst. 5 zákona o silničním 
+provozu nedoručoval návrh opatření obecné povahy a nevyzýval dotčené osoby k podávání 
+připomínek  nebo  námitek.  Krajský  úřad  Středočeského  kraje,  Odbor  dopravy,  na základě  výše 
+uvedeného oznamuje veřejnou vyhláškou opatření obecné povahy ve věci stanovení obecné 
+přechodného úpravy provozu na silnicích I. třídy.
+Poučení
+Proti opatření obecné povahy nelze dle ust. § 173 odst. 2 správního řádu podat opravný prostředek. 
+Opatření obecné povahy nabývá dle § 77 odst. 5 zákona o silničním provozu účinnosti pátým dnem 
+vyvěšení veřejné vyhlášky. Právní účinky doručení má výhradně doručení veřejnou vyhláškou 
+prostřednictvím úřední desky Krajského úřadu Středočeského kraje. 
+Ing. Martina Brychtová
+odborná referentka silničního hospodářství
+Toto opatření obecné povahy musí být vyvěšeno na úřední desce a na elektronické úřední desce 
+po dobu 15 dnů.
+Vyvěšeno:                                                                                                     Sejmuto:
+Razítko a podpis orgánu, který potvrzuje vyvěšení a sejmutí opatření obecné povahy.
+
+Č. j.:            /KUSK-DOP/Bry                                                                                 strana 4 / 5
+Odkaz na příručku:
+https://www.rsd.cz/web/guest/technicke-dokumenty/ppk-a-dopravni-znaceni#zalozka-
+prechodneznaceni
+Obdrží:
+ Ředitelství silnic a dálnic s. p., Správa Praha, Čerčanská 2023/12, 140 00 Praha 4, DS: zjq4rhz
+ Policie ČR, Krajské ředitelství policie Středočeského kraje, odbor služby dopravní policie, 
+Na Baních 1535, 156 00 Praha 5 – Zbraslav, DS: 2dtai5u
+ Policie ČR, Krajská ředitelství policie Středočeského kraje, dopravní inspektoráty, DS: 2dtai5u
+ Krajský úřad Středočeského kraje, Zborovská 11, 150 21 Praha 5 - Smíchov, pro zveřejnění
+ obce pro zveřejnění
+
+Č. j.:            /KUSK-DOP/Bry                                                                                 strana 5 / 5
+S žádostí o zveřejnění dokumentu na úřední desce a způsobem umožňující dálkový přístup 
+a o zpětné zaslání dokumentu s vyznačením data vyvěšení a sejmutí se doručuje následujícím 
+obcím
+ Město 
+Bělá 
+pod 
+Bezdězem
+ Město Benešov
+ Město Březnice
+ Město Čáslav
+ Město Dobrovice
+ Město Jesenice
+ Město Kolín
+ Město Kosmonosy
+ Město Kutná Hora
+ Město Liběchov
+ Město Mělník
+ Město Miličín
+ Město Neratovice
+ Město Nymburk
+ Město Poděbrady
+ Město Příbram
+ Město 
+Rožmitál 
+pod 
+Třemšínem
+ Město Říčany
+ Město Sedlčany
+ Město Slaný
+ Město Úvaly
+ Město Velvary
+ Město Zásmuky
+ Městys Bezno
+ Městys Loučeň 
+ Městys Mšec
+ Městys Nové Dvory
+ Městys Suchdol
+ Obec Bečváry
+ Obec Bernardov
+ Obec Bohutín
+ Obec Břežany I
+ Obec Byšice
+ Obec Církvice
+ Obec Drásov
+ Obec Drobovice
+ Obec Dubenec
+ Obec Dublovice
+ Obec Dubno
+ Obec Horky
+ Obec Hořesedly
+ Obec Hořovičky
+ Obec Chotěšice
+ Obec Chraštice
+ Obec Jíloviště
+ Obec Jizbice
+ Obec Jizerní Vtelno
+ Obec Kly
+ Obec Kněžičky
+ Obec Kobylnice
+ Obec Kojetice
+ Obec Kosova Hora
+ Obec Kovanice
+ Obec Kozojedy
+ Obec Krchleby
+ Obec Krupá
+ Obec Krušovice
+ Obec Libiš
+ Obec Liblice
+ Obec Louňovice
+ Obec Luštěnice
+ Obec Malé Přítočno
+ Obec Malíkovice
+ Obec Malotice
+ Obec Malý Újezd
+ Obec Medonosy
+ Obec Mělnické Vtelno
+ Obec Mirošovice
+ Obec Miskovice
+ Obec Mukařov
+ Obec Nová Ves I
+ Obec Obory
+ Obec Obrubce
+ Obec Okřínek
+ Obec Olbramovice
+ Obec Oleška
+ Obec Oseček
+ Obec Pavlov
+ Obec Písková Lhota
+ Obec Plazy
+ Obec Pňov – Předhrádí
+ Obec Počaply
+ Obec Přistoupim
+ Obec Rostoklaty
+ Obec Řevničov
+ Obec Sedlice
+ Obec Senice
+ Obec Senohraby
+ Obec Smilovice
+ Obec Sukorady
+ Obec Svatý Mikuláš
+ Obec Tehovec
+ Obec Tupadly
+ Obec Tuřany
+ Obec Velká Dobrá
+ Obec Velké Přítočno
+ Obec Velký Borek
+ Obec Věšín
+ Obec Višňová
+ Obec Vlkava
+ Obec Vranovice
+ Obec Vrbčany
+ Obec Vrdy
+ Obec Všechlapy
+ Obec Vyžlovka
+ Obec Ždánice
+ Obec Žďár
+ Obec Želízy
+ Obec Židněves
+ Obec Žižice
+ Statutární město Kladno
+ Statutární město Mladá 
+Boleslav
+                 
+  
+
+</pre><br><button onclick="toggle('text-1043-42949161')">Zpět</button></td></tr>
+<tr style="font-weight:bold" data-created-at="2026-12-31 02:05:29 +0100" data-relevance="false" data-text="oop stanovení přechodné úpravy provozu na silnicích i. třídy obecnými schématy pro rok 2027 
+zborovská 11, 150 21praha 5, tel.: 257 280 488, fax: 257 280 150, brychtova@kr-s.cz, www.stredoceskykraj.cz
+číslo jednací:
+           /kusk-dop/bry
+spisová značka:
+sz_170800/2026/kusk/3
+značka:
+dop/bry
+oprávněná úřední osoba: ing. martina brychtová
+praha: 
+22.12.2026
+ředitelství silnic a dálnic s. p.
+správa praha
+čerčanská 2023/12
+140 00  praha 4 - krč
+ičo: 65993390
+opatření obecné povahy
+stanovení přechodné úpravy provozu obecnými schématy na silnicích i. třídy pro rok 2027
+krajský úřad středočeského kraje, odbor dopravy, jako příslušný orgán státní správy ve věcech provozu 
+na pozemních  komunikacích  dle  ust.  §  124  odst.  4  písm.  b)  zákona  č.  361/2000  sb.,  o provozu 
+na pozemních  komunikacích  a  o  změnách  některých  zákonů  (zákon  o  silničním  provozu),  ve  znění 
+pozdějších  předpisů,  dále  jen  „zákon  o  silničním  provozu“,  na  základě  podnětu  ředitelství  silnic 
+a dálnic  s.  p.,  správa  praha,  se  sídlem  čerčanská  2023/12,  140  00    praha  4  -  krč,  ičo: 65993390, 
+za použití  ust.  §  171  a 173  zákona  č. 500/2004  sb.,  správní  řád,  v platném  znění,  (dále  jen  „správní 
+řád“)  a  podle  ust.  §  61  odst.  4  a  77  odst.  1  písm.  b)  zákona  o silničním  provozu  stanoví  na  silnicích 
+i. třídy  ve správním  obvodu  středočeského  kraje  pro  vybrané  nebo  opakované  činnosti  spojené 
+se správou, údržbou, měřením a opravami pozemních komunikací (dále viz podmínky stanovení)
+přechodnou úpravu provozu na silnicích i. třídy a užití zařízení pro provozní informace schématy 
+uvedenými v příručce „označení pracovních míst na silnicích i. třídy“ pro údržbu silami ředitelství 
+silnic a dálnic s. p.
+1.
+podmínky stanovení přechodné úprav provozu: 
+i.
+platnost stanovení od 04.01.2027 do 31.12.2027.
+ii.
+správce pozemní komunikace, resp. prováděcí firma, musí ohlásit krajskému úřadu 
+středočeského kraje, odboru dopravy, na e-mail: gp@kr-s.cz s minimálním předstihem 
+3 pracovních dní zahájení činnosti vykonávané podle tohoto stanovení. v oznámení bude 
+uveden
+ 
+termín provádění činnosti,
+ 
+specifikace činnosti, která bude na silnici prováděna,
+ 
+místo použití schématu (číslo silnice, kilometráž a katastrální území obce),
+ 
+identifikační  údaje  osoby,  která  bude  činnost  na  silnici  provádět  (název,  sídlo,  ičo, 
+jméno, příjmení a telefon osoby odpovědné za provedení konkrétní činnosti),
+ 
+identifikační údaje osoby (název, sídlo, ičo, jméno, příjmení a telefon kontaktní osoby) 
+odpovědné za instalaci a údržbu přechodné úpravy provozu,
+a k oznámení bude připojena
+ 
+situace s vyznačením místa použitého stanovení,
+ 
+grafická podoba schématu včetně případných úprav dle místních a klimatických 
+podmínek,
+iii.
+toto  stanovení  přechodné  úpravy  provozu  lze  využít  pouze,  pokud  bude  krajským  úřadem 
+středočeského kraje, odborem dopravy, vysloven souhlas s jeho použitím.
+iv.
+správce pozemní komunikace, resp. prováděcí firma, musí omezení provozu a jeho skutečnou 
+dobu  po  vyslovení  souhlasu  krajského  úřadu  zadat  do  aplikace  http://jsu.jsdi.cz  národního 
+dopravního  informačního  centra,  se  sídlem:  hornopolní  3308,  702 00  ostrava.  správce  resp. 
+prováděcí  firma  musí  být  před  osazením  přechodné  úpravy  provozu  schopna  prokázat,  že 
+prostřednictvím aplikace zveřejnil omezení provozu. (v případě potřeby konzultace při 
+registraci do http://jsu.jsdi.cz je možné kontaktovat na tel.:          -554).
+
+č. j.:            /kusk-dop/bry                                                                                 strana 2 / 5
+v.
+ohlášená činnost musí být započata a ukončena v průběhu jednoho kalendářního dne.
+vi.
+toto stanovení lez využít pro provádění vybraných nebo opakovaných činností správce pozemní 
+komunikace, není-li dále stanoveno jinak. specifikace těchto činností je uvedena v příloze č. 5 
+a příloze č. 7 vyhlášky ministerstva dopravy a spojů č. 104/1997 sb., kterou se provádí zákon 
+o pozemních komunikacích, ve znění pozdějších předpisů. 
+vii.
+právní  účinky  tohoto  stanovení  nelze  použít  pro  označení  přechodné  úpravy  provozu  při 
+provádění prací vyžadujících povolení stavebního úřadu ve spojení s ustanovením § 16 zákona 
+č. 13/1997 sb., zákon o pozemních komunikacích a § 14 vyhlášky ministerstva dopravy a spojů 
+č. 104/1997 sb., kterou se provádí zákon o pozemních komunikacích.
+viii.
+schéma  vyznačující  částečné  uzavření  provozu  silnice  i.  třídy  lze  použít,  budou-li  zároveň 
+splněny následující podmínky:
+a) ohlášená činnost bude ve stejném úseku prováděna max. 2 po sobě jdoucí dny, dopravní 
+značení a zařízení musí být umístěno v souladu s podmínkou iv. tohoto stanovení,
+b) délka uzavřeného úseku nepřesáhne 100 m,
+c)
+nesmí být znemožněna obsluha autobusové zastávky, 
+d) nesmí být znemožněno právo využívání sjezdu na sousední nemovitosti či nesmí být 
+uzavřena křižovatka,
+e)
+musí zůstat volný alespoň jeden jízdní pruh,
+f)
+nedojde k odklonu dopravy na jinou pozemní komunikaci. 
+ix.
+pokud  bude  v uzavřeném  úseku  autobusová  zastávka,  musí  být  včas  autobusová  zastávka 
+po dohodě  s přepravcem  přemístěna,  aby  mohla  být  řádně  obsluhována.  případně  musí  být 
+splněny další podmínky směřující k zajištění bezpečnosti silničního provozu, který vysloví 
+dopravce či dopravní úřad.
+x.
+v případě, že práce budou pokračovat i následující den, budou schémata doplněna dopravním 
+značením ip 22 s textem „projíždíte stavbou“.
+xi.
+označení pracovních míst bude prováděno útvary řízenými řsd s. p., případně osobami, které 
+mají pro shora uvedené práce nebo označování pracovních míst smluvní vztah s řsd s.p.
+xii.
+užití dopravních značek, světelných signálů a dopravních zařízení musí být v souladu 
+s příslušnými  ustanoveními  zákona  o  silničním  provozu  a  vyhlášky  č.  294/2015  sb.,  kterou 
+se provádějí pravidla provozu na pozemních komunikacích, v platném znění.
+xiii.
+povinností  správce  pozemní  komunikace,  respektive  toho,  kdo  umístil  přechodné  dopravné 
+značení na základě tohoto stanovení, je rovněž kontrola a údržba dopravního značení po celé 
+období jeho užití a zjednání případných náprav.
+xiv.
+situace v provozu bude označena jen dopravním značení, zařízení a světelnými signály 
+použitými v daném schématu. 
+xv.
+přechodná úprava provozu smí být umístěna jen po dobu nezbytně nutnou k zajištění 
+bezpečnosti silničního provozu a v termínu uvedeném v ohlášení. po skončení činností musí být 
+ihned obnovena místní úprava provozu.
+xvi.
+místní úprava provozu, která je v rozporu s přechodnou, bude zakryta nikoliv přelepena škrtací 
+páskou.
+xvii.
+toto  stanovení  lze  použít  samostatně  také  v případech  vyjmenovaných  v  §  24  odst.  8  zákona 
+o pozemních komunikacích, tj. v případě nebezpečí z prodlení způsobeného živelnou 
+pohromou, dopravní nehodou nebo v případě hrozícího zřícení nebo poškození objektů 
+na dotčenou pozemní komunikaci. o uzavření komunikace a provizorním označení bude zdejší 
+správní  orgán  neprodleně  –  nejpozději  do  3  dnů  od  doby  umístění  přechodného  dopravního 
+značení a zařízení, informován.
+xviii.
+o  plánovaném  dopravním  opatření  bude  dopředu  informován  taktéž  příslušný  dopravní 
+inspektorát policie čr.
+odůvodnění
+krajský úřad středočeského kraje, odbor dopravy, obdržel 27.11.2026 podnět majetkového správce 
+silnic i. třídy, kterým je ředitelství silnic a dálnic s. p., se sídlem čerčanská 2023/12, 140 00  praha 4 
+-  krč,  ičo: 65993390,  ke stanovení  přechodné  úpravy  provozu  na  silnicích  i.  třídy  ve správním 
+
+č. j.:            /kusk-dop/bry                                                                                 strana 3 / 5
+obvodě středočeského kraje za účelem označení pracovního místa na silnicích i. třídy při realizaci 
+vybraných nebo opakovaných činností spojených se správou, údržbou, měřením a opravami 
+pozemních komunikací i. třídy v roce 2027, které jsou prováděny silami ředitelství silnic a dálnic s. 
+p.  na  jeho  účet.  označení  pracovních  míst  na  silnicích  i.  třídy  bude  realizováno  podle  schémat 
+uvedených v příslušných dílech dokumentu „příručka pro označování pracovních míst na dálnicích 
+a silnicích“, dále jen „příručka“.
+k návrhu na stanovení přechodné úpravy provozu se souhlasně vyjádřil dotčený orgán – policie čr, 
+krajské ředitelství policie středočeského kraje, odbor služby dopravní policie, 09.12.2026 
+pod č. j.: krps-331806-2/čj-2026-0100dp. 
+odbor dopravy konstatuje, že v příručka byla schválena ministerstvem dopravy pod čj. md-
+39682/2023-930/3 ze dne 24. listopadu 2023 a standardním způsobem jsou zde vyznačena pracovní 
+místa tak, aby bylo umožněno bezpečně provádět práce a zároveň byla situace v provozu vyznačena 
+takovým způsobem, aby byla zajištěna i bezpečnost uživatelů pozemní komunikace.
+odbor  dopravy  uzavírá,  že  podnět  majetkového  správce  shledal  důvodným  a přechodnou  úpravu 
+provozu obecnými schématy stanovil, neboť neshledal žádné důvody podnětu nevyhovět. možnost 
+využití obecných schémat výrazně zkrátí dobu odstraňování závad ve sjízdnosti silnic i. třídy aniž by 
+byl dotčen veřejný zájem. místní a klimatické podmínky přitom budou zohledněny tak, že 
+o příslušné  dopravní  značení  budou  schémata  doplněna  a  odbor  dopravy  jejich  opodstatněnost 
+posoudí a případně schválí udělením souhlasu, který je předpokladem pro využití tohoto stanovení 
+a následné osazení dopravního opatření.
+krajský úřad středočeského kraje, odbor dopravy, v souladu s ust. § 77 odst. 5 zákona o silničním 
+provozu nedoručoval návrh opatření obecné povahy a nevyzýval dotčené osoby k podávání 
+připomínek  nebo  námitek.  krajský  úřad  středočeského  kraje,  odbor  dopravy,  na základě  výše 
+uvedeného oznamuje veřejnou vyhláškou opatření obecné povahy ve věci stanovení obecné 
+přechodného úpravy provozu na silnicích i. třídy.
+poučení
+proti opatření obecné povahy nelze dle ust. § 173 odst. 2 správního řádu podat opravný prostředek. 
+opatření obecné povahy nabývá dle § 77 odst. 5 zákona o silničním provozu účinnosti pátým dnem 
+vyvěšení veřejné vyhlášky. právní účinky doručení má výhradně doručení veřejnou vyhláškou 
+prostřednictvím úřední desky krajského úřadu středočeského kraje. 
+ing. martina brychtová
+odborná referentka silničního hospodářství
+toto opatření obecné povahy musí být vyvěšeno na úřední desce a na elektronické úřední desce 
+po dobu 15 dnů.
+vyvěšeno:                                                                                                     sejmuto:
+razítko a podpis orgánu, který potvrzuje vyvěšení a sejmutí opatření obecné povahy.
+
+č. j.:            /kusk-dop/bry                                                                                 strana 4 / 5
+odkaz na příručku:
+https://www.rsd.cz/web/guest/technicke-dokumenty/ppk-a-dopravni-znaceni#zalozka-
+prechodneznaceni
+obdrží:
+ ředitelství silnic a dálnic s. p., správa praha, čerčanská 2023/12, 140 00 praha 4, ds: zjq4rhz
+ policie čr, krajské ředitelství policie středočeského kraje, odbor služby dopravní policie, 
+na baních 1535, 156 00 praha 5 – zbraslav, ds: 2dtai5u
+ policie čr, krajská ředitelství policie středočeského kraje, dopravní inspektoráty, ds: 2dtai5u
+ krajský úřad středočeského kraje, zborovská 11, 150 21 praha 5 - smíchov, pro zveřejnění
+ obce pro zveřejnění
+
+č. j.:            /kusk-dop/bry                                                                                 strana 5 / 5
+s žádostí o zveřejnění dokumentu na úřední desce a způsobem umožňující dálkový přístup 
+a o zpětné zaslání dokumentu s vyznačením data vyvěšení a sejmutí se doručuje následujícím 
+obcím
+ město 
+bělá 
+pod 
+bezdězem
+ město benešov
+ město březnice
+ město čáslav
+ město dobrovice
+ město jesenice
+ město kolín
+ město kosmonosy
+ město kutná hora
+ město liběchov
+ město mělník
+ město miličín
+ město neratovice
+ město nymburk
+ město poděbrady
+ město příbram
+ město 
+rožmitál 
+pod 
+třemšínem
+ město říčany
+ město sedlčany
+ město slaný
+ město úvaly
+ město velvary
+ město zásmuky
+ městys bezno
+ městys loučeň 
+ městys mšec
+ městys nové dvory
+ městys suchdol
+ obec bečváry
+ obec bernardov
+ obec bohutín
+ obec břežany i
+ obec byšice
+ obec církvice
+ obec drásov
+ obec drobovice
+ obec dubenec
+ obec dublovice
+ obec dubno
+ obec horky
+ obec hořesedly
+ obec hořovičky
+ obec chotěšice
+ obec chraštice
+ obec jíloviště
+ obec jizbice
+ obec jizerní vtelno
+ obec kly
+ obec kněžičky
+ obec kobylnice
+ obec kojetice
+ obec kosova hora
+ obec kovanice
+ obec kozojedy
+ obec krchleby
+ obec krupá
+ obec krušovice
+ obec libiš
+ obec liblice
+ obec louňovice
+ obec luštěnice
+ obec malé přítočno
+ obec malíkovice
+ obec malotice
+ obec malý újezd
+ obec medonosy
+ obec mělnické vtelno
+ obec mirošovice
+ obec miskovice
+ obec mukařov
+ obec nová ves i
+ obec obory
+ obec obrubce
+ obec okřínek
+ obec olbramovice
+ obec oleška
+ obec oseček
+ obec pavlov
+ obec písková lhota
+ obec plazy
+ obec pňov – předhrádí
+ obec počaply
+ obec přistoupim
+ obec rostoklaty
+ obec řevničov
+ obec sedlice
+ obec senice
+ obec senohraby
+ obec smilovice
+ obec sukorady
+ obec svatý mikuláš
+ obec tehovec
+ obec tupadly
+ obec tuřany
+ obec velká dobrá
+ obec velké přítočno
+ obec velký borek
+ obec věšín
+ obec višňová
+ obec vlkava
+ obec vranovice
+ obec vrbčany
+ obec vrdy
+ obec všechlapy
+ obec vyžlovka
+ obec ždánice
+ obec žďár
+ obec želízy
+ obec židněves
+ obec žižice
+ statutární město kladno
+ statutární město mladá 
+boleslav
+                 
+  
+
+" data-title="OOP stanovení přechodné úpravy provozu na silnicích I. třídy obecnými schématy pro rok 2027" data-keywords="oop" data-attachment="Prechodna_uprava_provozu_na_silnicich_I._tridy_stanovena_obecnymi_schematy_pro_rok_2027.pdf" data-text-row-id="text-1043-42961226"><td>2026-12-31 02:05:29 +0100</td><td>42961226</td><td>OOP stanovení přechodné úpravy provozu na silnicích I. třídy obecnými schématy pro rok 2027<span class='recent-badge'>Nedávno</span></td><td>oop</td><td>false</td><td></td><td>Prechodna_uprava_provozu_na_silnicich_I._tridy_stanovena_obecnymi_schematy_pro_rok_2027.pdf</td><td><button onclick="toggle('text-1043-42961226')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/42961226">odkaz</a></td></tr>
+<tr id="text-1043-42961226" class="text-row" style="display:none"><td colspan="9"><pre>
+Zborovská 11, 150 21Praha 5, tel.: 257 280 488, fax: 257 280 150, brychtova@kr-s.cz, www.stredoceskykraj.cz
+Číslo jednací:
+           /KUSK-DOP/Bry
+Spisová značka:
+SZ_170800/2026/KUSK/3
+Značka:
+DOP/Bry
+Oprávněná úřední osoba: Ing. Martina Brychtová
+Praha: 
+22.12.2026
+Ředitelství silnic a dálnic s. p.
+Správa Praha
+Čerčanská 2023/12
+140 00  Praha 4 - Krč
+IČO: 65993390
+Opatření obecné povahy
+Stanovení přechodné úpravy provozu obecnými schématy na silnicích I. třídy pro rok 2027
+Krajský úřad Středočeského kraje, odbor dopravy, jako příslušný orgán státní správy ve věcech provozu 
+na pozemních  komunikacích  dle  ust.  §  124  odst.  4  písm.  b)  zákona  č.  361/2000  Sb.,  o provozu 
+na pozemních  komunikacích  a  o  změnách  některých  zákonů  (zákon  o  silničním  provozu),  ve  znění 
+pozdějších  předpisů,  dále  jen  „zákon  o  silničním  provozu“,  na  základě  podnětu  Ředitelství  silnic 
+a dálnic  s.  p.,  Správa  Praha,  se  sídlem  Čerčanská  2023/12,  140  00    Praha  4  -  Krč,  IČO: 65993390, 
+za použití  ust.  §  171  a 173  zákona  č. 500/2004  Sb.,  správní  řád,  v platném  znění,  (dále  jen  „správní 
+řád“)  a  podle  ust.  §  61  odst.  4  a  77  odst.  1  písm.  b)  zákona  o silničním  provozu  stanoví  na  silnicích 
+I. třídy  ve správním  obvodu  Středočeského  kraje  pro  vybrané  nebo  opakované  činnosti  spojené 
+se správou, údržbou, měřením a opravami pozemních komunikací (dále viz podmínky stanovení)
+přechodnou úpravu provozu na silnicích I. třídy a užití zařízení pro provozní informace schématy 
+uvedenými v příručce „Označení pracovních míst na silnicích I. třídy“ pro údržbu silami Ředitelství 
+silnic a dálnic s. p.
+1.
+Podmínky stanovení přechodné úprav provozu: 
+I.
+Platnost stanovení od 04.01.2027 do 31.12.2027.
+II.
+Správce pozemní komunikace, resp. prováděcí firma, musí ohlásit Krajskému úřadu 
+Středočeského kraje, odboru dopravy, na e-mail: gp@kr-s.cz s minimálním předstihem 
+3 pracovních dní zahájení činnosti vykonávané podle tohoto stanovení. V oznámení bude 
+uveden
+ 
+termín provádění činnosti,
+ 
+specifikace činnosti, která bude na silnici prováděna,
+ 
+místo použití schématu (číslo silnice, kilometráž a katastrální území obce),
+ 
+identifikační  údaje  osoby,  která  bude  činnost  na  silnici  provádět  (název,  sídlo,  IČO, 
+jméno, příjmení a telefon osoby odpovědné za provedení konkrétní činnosti),
+ 
+identifikační údaje osoby (název, sídlo, IČO, jméno, příjmení a telefon kontaktní osoby) 
+odpovědné za instalaci a údržbu přechodné úpravy provozu,
+a k oznámení bude připojena
+ 
+situace s vyznačením místa použitého stanovení,
+ 
+grafická podoba schématu včetně případných úprav dle místních a klimatických 
+podmínek,
+III.
+Toto  stanovení  přechodné  úpravy  provozu  lze  využít  pouze,  pokud  bude  Krajským  úřadem 
+Středočeského kraje, odborem dopravy, vysloven souhlas s jeho použitím.
+IV.
+Správce pozemní komunikace, resp. prováděcí firma, musí omezení provozu a jeho skutečnou 
+dobu  po  vyslovení  souhlasu  krajského  úřadu  zadat  do  aplikace  http://jsu.jsdi.cz  Národního 
+dopravního  informačního  centra,  se  sídlem:  Hornopolní  3308,  702 00  Ostrava.  Správce  resp. 
+prováděcí  firma  musí  být  před  osazením  přechodné  úpravy  provozu  schopna  prokázat,  že 
+prostřednictvím aplikace zveřejnil omezení provozu. (V případě potřeby konzultace při 
+registraci do http://jsu.jsdi.cz je možné kontaktovat na tel.:          -554).
+
+Č. j.:            /KUSK-DOP/Bry                                                                                 strana 2 / 5
+V.
+Ohlášená činnost musí být započata a ukončena v průběhu jednoho kalendářního dne.
+VI.
+Toto stanovení lez využít pro provádění vybraných nebo opakovaných činností správce pozemní 
+komunikace, není-li dále stanoveno jinak. Specifikace těchto činností je uvedena v Příloze č. 5 
+a Příloze č. 7 vyhlášky Ministerstva dopravy a spojů č. 104/1997 Sb., kterou se provádí zákon 
+o pozemních komunikacích, ve znění pozdějších předpisů. 
+VII.
+Právní  účinky  tohoto  stanovení  nelze  použít  pro  označení  přechodné  úpravy  provozu  při 
+provádění prací vyžadujících povolení stavebního úřadu ve spojení s ustanovením § 16 zákona 
+č. 13/1997 Sb., zákon o pozemních komunikacích a § 14 vyhlášky Ministerstva dopravy a spojů 
+č. 104/1997 Sb., kterou se provádí zákon o pozemních komunikacích.
+VIII.
+Schéma  vyznačující  částečné  uzavření  provozu  silnice  I.  třídy  lze  použít,  budou-li  zároveň 
+splněny následující podmínky:
+A) ohlášená činnost bude ve stejném úseku prováděna max. 2 po sobě jdoucí dny, dopravní 
+značení a zařízení musí být umístěno v souladu s podmínkou IV. tohoto stanovení,
+B) délka uzavřeného úseku nepřesáhne 100 m,
+C)
+nesmí být znemožněna obsluha autobusové zastávky, 
+D) nesmí být znemožněno právo využívání sjezdu na sousední nemovitosti či nesmí být 
+uzavřena křižovatka,
+E)
+musí zůstat volný alespoň jeden jízdní pruh,
+F)
+nedojde k odklonu dopravy na jinou pozemní komunikaci. 
+IX.
+Pokud  bude  v uzavřeném  úseku  autobusová  zastávka,  musí  být  včas  autobusová  zastávka 
+po dohodě  s přepravcem  přemístěna,  aby  mohla  být  řádně  obsluhována.  Případně  musí  být 
+splněny další podmínky směřující k zajištění bezpečnosti silničního provozu, který vysloví 
+dopravce či dopravní úřad.
+X.
+V případě, že práce budou pokračovat i následující den, budou schémata doplněna dopravním 
+značením IP 22 s textem „projíždíte stavbou“.
+XI.
+Označení pracovních míst bude prováděno útvary řízenými ŘSD s. p., případně osobami, které 
+mají pro shora uvedené práce nebo označování pracovních míst smluvní vztah s ŘSD s.p.
+XII.
+Užití dopravních značek, světelných signálů a dopravních zařízení musí být v souladu 
+s příslušnými  ustanoveními  zákona  o  silničním  provozu  a  vyhlášky  č.  294/2015  Sb.,  kterou 
+se provádějí pravidla provozu na pozemních komunikacích, v platném znění.
+XIII.
+Povinností  správce  pozemní  komunikace,  respektive  toho,  kdo  umístil  přechodné  dopravné 
+značení na základě tohoto stanovení, je rovněž kontrola a údržba dopravního značení po celé 
+období jeho užití a zjednání případných náprav.
+XIV.
+Situace v provozu bude označena jen dopravním značení, zařízení a světelnými signály 
+použitými v daném schématu. 
+XV.
+Přechodná úprava provozu smí být umístěna jen po dobu nezbytně nutnou k zajištění 
+bezpečnosti silničního provozu a v termínu uvedeném v ohlášení. Po skončení činností musí být 
+ihned obnovena místní úprava provozu.
+XVI.
+Místní úprava provozu, která je v rozporu s přechodnou, bude zakryta nikoliv přelepena škrtací 
+páskou.
+XVII.
+Toto  stanovení  lze  použít  samostatně  také  v případech  vyjmenovaných  v  §  24  odst.  8  zákona 
+o pozemních komunikacích, tj. v případě nebezpečí z prodlení způsobeného živelnou 
+pohromou, dopravní nehodou nebo v případě hrozícího zřícení nebo poškození objektů 
+na dotčenou pozemní komunikaci. O uzavření komunikace a provizorním označení bude zdejší 
+správní  orgán  neprodleně  –  nejpozději  do  3  dnů  od  doby  umístění  přechodného  dopravního 
+značení a zařízení, informován.
+XVIII.
+O  plánovaném  dopravním  opatření  bude  dopředu  informován  taktéž  příslušný  dopravní 
+inspektorát Policie ČR.
+Odůvodnění
+Krajský úřad Středočeského kraje, Odbor dopravy, obdržel 27.11.2026 podnět majetkového správce 
+silnic I. třídy, kterým je Ředitelství silnic a dálnic s. p., se sídlem Čerčanská 2023/12, 140 00  Praha 4 
+-  Krč,  IČO: 65993390,  ke stanovení  přechodné  úpravy  provozu  na  silnicích  I.  třídy  ve správním 
+
+Č. j.:            /KUSK-DOP/Bry                                                                                 strana 3 / 5
+obvodě Středočeského kraje za účelem označení pracovního místa na silnicích I. třídy při realizaci 
+vybraných nebo opakovaných činností spojených se správou, údržbou, měřením a opravami 
+pozemních komunikací I. třídy v roce 2027, které jsou prováděny silami Ředitelství silnic a dálnic s. 
+p.  na  jeho  účet.  Označení  pracovních  míst  na  silnicích  I.  třídy  bude  realizováno  podle  schémat 
+uvedených v příslušných dílech dokumentu „Příručka pro označování pracovních míst na dálnicích 
+a silnicích“, dále jen „příručka“.
+K návrhu na stanovení přechodné úpravy provozu se souhlasně vyjádřil dotčený orgán – Policie ČR, 
+Krajské ředitelství policie Středočeského kraje, odbor služby dopravní policie, 09.12.2026 
+pod č. j.: KRPS-331806-2/ČJ-2026-0100DP. 
+Odbor dopravy konstatuje, že v příručka byla schválena Ministerstvem dopravy pod čj. MD-
+39682/2023-930/3 ze dne 24. listopadu 2023 a standardním způsobem jsou zde vyznačena pracovní 
+místa tak, aby bylo umožněno bezpečně provádět práce a zároveň byla situace v provozu vyznačena 
+takovým způsobem, aby byla zajištěna i bezpečnost uživatelů pozemní komunikace.
+Odbor  dopravy  uzavírá,  že  podnět  majetkového  správce  shledal  důvodným  a přechodnou  úpravu 
+provozu obecnými schématy stanovil, neboť neshledal žádné důvody podnětu nevyhovět. Možnost 
+využití obecných schémat výrazně zkrátí dobu odstraňování závad ve sjízdnosti silnic I. třídy aniž by 
+byl dotčen veřejný zájem. Místní a klimatické podmínky přitom budou zohledněny tak, že 
+o příslušné  dopravní  značení  budou  schémata  doplněna  a  odbor  dopravy  jejich  opodstatněnost 
+posoudí a případně schválí udělením souhlasu, který je předpokladem pro využití tohoto stanovení 
+a následné osazení dopravního opatření.
+Krajský úřad Středočeského kraje, Odbor dopravy, v souladu s ust. § 77 odst. 5 zákona o silničním 
+provozu nedoručoval návrh opatření obecné povahy a nevyzýval dotčené osoby k podávání 
+připomínek  nebo  námitek.  Krajský  úřad  Středočeského  kraje,  Odbor  dopravy,  na základě  výše 
+uvedeného oznamuje veřejnou vyhláškou opatření obecné povahy ve věci stanovení obecné 
+přechodného úpravy provozu na silnicích I. třídy.
+Poučení
+Proti opatření obecné povahy nelze dle ust. § 173 odst. 2 správního řádu podat opravný prostředek. 
+Opatření obecné povahy nabývá dle § 77 odst. 5 zákona o silničním provozu účinnosti pátým dnem 
+vyvěšení veřejné vyhlášky. Právní účinky doručení má výhradně doručení veřejnou vyhláškou 
+prostřednictvím úřední desky Krajského úřadu Středočeského kraje. 
+Ing. Martina Brychtová
+odborná referentka silničního hospodářství
+Toto opatření obecné povahy musí být vyvěšeno na úřední desce a na elektronické úřední desce 
+po dobu 15 dnů.
+Vyvěšeno:                                                                                                     Sejmuto:
+Razítko a podpis orgánu, který potvrzuje vyvěšení a sejmutí opatření obecné povahy.
+
+Č. j.:            /KUSK-DOP/Bry                                                                                 strana 4 / 5
+Odkaz na příručku:
+https://www.rsd.cz/web/guest/technicke-dokumenty/ppk-a-dopravni-znaceni#zalozka-
+prechodneznaceni
+Obdrží:
+ Ředitelství silnic a dálnic s. p., Správa Praha, Čerčanská 2023/12, 140 00 Praha 4, DS: zjq4rhz
+ Policie ČR, Krajské ředitelství policie Středočeského kraje, odbor služby dopravní policie, 
+Na Baních 1535, 156 00 Praha 5 – Zbraslav, DS: 2dtai5u
+ Policie ČR, Krajská ředitelství policie Středočeského kraje, dopravní inspektoráty, DS: 2dtai5u
+ Krajský úřad Středočeského kraje, Zborovská 11, 150 21 Praha 5 - Smíchov, pro zveřejnění
+ obce pro zveřejnění
+
+Č. j.:            /KUSK-DOP/Bry                                                                                 strana 5 / 5
+S žádostí o zveřejnění dokumentu na úřední desce a způsobem umožňující dálkový přístup 
+a o zpětné zaslání dokumentu s vyznačením data vyvěšení a sejmutí se doručuje následujícím 
+obcím
+ Město 
+Bělá 
+pod 
+Bezdězem
+ Město Benešov
+ Město Březnice
+ Město Čáslav
+ Město Dobrovice
+ Město Jesenice
+ Město Kolín
+ Město Kosmonosy
+ Město Kutná Hora
+ Město Liběchov
+ Město Mělník
+ Město Miličín
+ Město Neratovice
+ Město Nymburk
+ Město Poděbrady
+ Město Příbram
+ Město 
+Rožmitál 
+pod 
+Třemšínem
+ Město Říčany
+ Město Sedlčany
+ Město Slaný
+ Město Úvaly
+ Město Velvary
+ Město Zásmuky
+ Městys Bezno
+ Městys Loučeň 
+ Městys Mšec
+ Městys Nové Dvory
+ Městys Suchdol
+ Obec Bečváry
+ Obec Bernardov
+ Obec Bohutín
+ Obec Břežany I
+ Obec Byšice
+ Obec Církvice
+ Obec Drásov
+ Obec Drobovice
+ Obec Dubenec
+ Obec Dublovice
+ Obec Dubno
+ Obec Horky
+ Obec Hořesedly
+ Obec Hořovičky
+ Obec Chotěšice
+ Obec Chraštice
+ Obec Jíloviště
+ Obec Jizbice
+ Obec Jizerní Vtelno
+ Obec Kly
+ Obec Kněžičky
+ Obec Kobylnice
+ Obec Kojetice
+ Obec Kosova Hora
+ Obec Kovanice
+ Obec Kozojedy
+ Obec Krchleby
+ Obec Krupá
+ Obec Krušovice
+ Obec Libiš
+ Obec Liblice
+ Obec Louňovice
+ Obec Luštěnice
+ Obec Malé Přítočno
+ Obec Malíkovice
+ Obec Malotice
+ Obec Malý Újezd
+ Obec Medonosy
+ Obec Mělnické Vtelno
+ Obec Mirošovice
+ Obec Miskovice
+ Obec Mukařov
+ Obec Nová Ves I
+ Obec Obory
+ Obec Obrubce
+ Obec Okřínek
+ Obec Olbramovice
+ Obec Oleška
+ Obec Oseček
+ Obec Pavlov
+ Obec Písková Lhota
+ Obec Plazy
+ Obec Pňov – Předhrádí
+ Obec Počaply
+ Obec Přistoupim
+ Obec Rostoklaty
+ Obec Řevničov
+ Obec Sedlice
+ Obec Senice
+ Obec Senohraby
+ Obec Smilovice
+ Obec Sukorady
+ Obec Svatý Mikuláš
+ Obec Tehovec
+ Obec Tupadly
+ Obec Tuřany
+ Obec Velká Dobrá
+ Obec Velké Přítočno
+ Obec Velký Borek
+ Obec Věšín
+ Obec Višňová
+ Obec Vlkava
+ Obec Vranovice
+ Obec Vrbčany
+ Obec Vrdy
+ Obec Všechlapy
+ Obec Vyžlovka
+ Obec Ždánice
+ Obec Žďár
+ Obec Želízy
+ Obec Židněves
+ Obec Žižice
+ Statutární město Kladno
+ Statutární město Mladá 
+Boleslav
+                 
+  
+
+</pre><br><button onclick="toggle('text-1043-42961226')">Zpět</button></td></tr>
 </table>
 <h2>Dashboard 1044 Okres Praha-západ</h2>
 <table id="table-1044" class="sortable" data-asc="false" border=1 cellpadding=6>
@@ -2024732,378 +2025506,6 @@ sídlo: Zborovská č. p. 13, 150 00 Praha 5
 
 </pre><br><button onclick="toggle('text-1044-39221658')">Zpět</button></td></tr>
 <tr style="font-weight:bold" data-created-at="2026-11-15 00:05:34 +0100" data-relevance="false" data-text="úřad pro civilní letectví - návrh oop - ochranné pásmo leteckého radiového zaměřovače vdf pa100 letiště praha (lkpr) " data-title="Úřad pro civilní letectví - Návrh OOP - Ochranné pásmo Leteckého radiového zaměřovače VDF PA100 Letiště Praha (LKPR)" data-keywords="oop" data-attachment="" data-text-row-id=""><td>2026-11-15 00:05:34 +0100</td><td>39391750</td><td>Úřad pro civilní letectví - Návrh OOP - Ochranné pásmo Leteckého radiového zaměřovače VDF PA100 Letiště Praha (LKPR)<span class='recent-badge'>Nedávno</span></td><td>oop</td><td>false</td><td></td><td></td><td></td><td><a href="https://edesky.cz/dokument/39391750">odkaz</a></td></tr>
-<tr style="font-weight:bold" data-created-at="2026-11-17 02:43:13 +0100" data-relevance="false" data-text="veřejná vyhláška oznámení o návrhu opatření obecné povahy pro stanovení místní úpravy provozu a výzva 
- 
- 
- 
- 
- 
- 
- 
-městský úřad černošice  
-odbor stavební úřad – oddělení dopravy a správy komunikací 
-podskalská 19 
-120 00 praha 2 
- 
-spis. zn. 
-s-muce            /osu/bal 
-v praze dne 16. 11. 2026 
-č.j.: 
-muce             osu 
- 
-vyřizuje: 
-tel./e-mail: 
-jana balejová, kancelář č.dv.110 
-722 974 977 / jana.balejova@mestocernosice.cz 
-veřejná vyhláška 
-oznámení o návrhu opatření obecné povahy  
-pro stanovení místní úpravy provozu a výzva 
-městský  úřad černošice,  osú  –  oddělení  dopravy  a  správy  komunikací  (dále  jen  &amp;quot;správní 
-orgán&amp;quot;)  příslušný  podle  §  124  odst.  6  zákona č.  361/2000  sb.,  o  provozu  na  pozemních 
-komunikacích 
-a 
-o 
-změnách 
-některých 
-zákonů 
-(zákon 
-o 
-silničním 
-provozu), 
-zahájil dne 11. 11. 2026 řízení o návrhu opatření obecné povahy podle ust. § 171 a násl. § 173 
-zákona č.  500/2004  sb.,  správní řád,  ve  znění  pozdějších  předpisů  (dále  jen  „správní řád“) 
-a podle § 77 odst. 1 písm. c), § 77 odst. 5 zákona o silničním provozu č. 361/2000 sb., ve znění 
-pozdějších předpisů a vyhlášky č. 294/2015 sb., kterou se provádí zákon o silni čním provozu, 
-předkládá upravený návrh opatření obecné povahy, který dne 11. 11. 2026 podala společnost  
-obec jinočany, ič 00241342, náměstí 5. května 19, 252 25 jinočany 
-ve věci 
-stanovení místní úpravy provozu na pozemní komunikaci,  
-na silnici č. iii/0057 v jinočanech, 
-spočívající v osazení a odstranění svislého dopravního značení (dále sdz), vyznačení 
-a odstranění  vodorovného  dopravního  značení  (dále  vdz)  a  osazení  dopravního  zařízení  – 
-ssz (dále dz). 
- 
-komunikace:  
- 
-silnice č. iii/0057 
-odstranit sdz: 
-„ip6“ přechod pro chodce – 2x 
-odstranit vdz: 
-„v18“ optická psychologická brzda – 2x 
- 
-„v12c“ bílá klikatá čára – 2x 
-vyznačit vdz: 
- 
-„v1a“ podélná čára souvislá  
- 
- 
- 
- 
-„v2b“ podélná čára přerušovaná  
- 
- 
- 
- 
-„v5“ příčná čára souvislá – 2x  
-osadit sdz:  
- 
-„ip6“ přechod pro chodce – 2x 
- „a10a“ světelné signály  
-osadit dz: 
- 
- 
-„s1“ tříbarevná soustava s plnými signály – 2x 
-v úseku: 
- 
- 
-km staničení cca 0,097 – 0,180, dle návrhu  
- 
- 
-osazení, odstranění, vyznačení dopravního značení a osazení dopravního zařízení 
-bude realizováno dle schválené situace dopravního značení, kterou vypracoval ing. petr liutov, 
-číslo zakázky            v srpnu 2026, která je přílohou a nedílnou součástí tohoto návrhu. 
-
-č.j. muce             osu 
-str. 2 
- 
-odůvodnění 
-městský úřad černošice, osú – odd ělení dopravy a správy komunikací obdržel výše uvedený 
-návrh žadatele, obec  jinočany, ič 00241342, náměstí 5. května 19, 252 25 jinočany, 
-ve věci stanovení místní úpravy silničního provozu dne 11. 11. 2026.  
-vzhledem k vysoké intenzitě silničního provozu v obci jinočany se zřizuje světelné signalizační 
-zařízení  (ssz)  na  stávajícím  přechodu  pro  chodce  na  silnici č.  iii/0057  ulice  karlštejnská 
-z důvodu zvýšení bezpečnosti chodců, kteří přecházejí z jedné části obce do druhé. 
-žadatel k žádosti doložil situaci dopravního značení, kterou vypracoval ing. petr liutov, 
-číslo zakázky            v srpnu 2026, souhlasné stanovisko policie české republiky, 
-krajského ředitelství policie středočeského  kraje,  územní odbor  praha  venkov  –  západ,  di 
-ze dne  4.  11.  2026 č. j. krps-286200-3/čj-2026-011606-kl  spolu  s odsouhlasenou  situací 
-dopravního  značení  a  souhlasné  vyjádření  správce  komunikací  ii.  a  iii.  třídy  krajské  správy 
-a údržby silnic středočeského kraje, p.o. ze dne 22. 10. 2026 č. j. 7416/26/ksus/klt/schep. 
-v souladu s ust. § 172 odst. 4 správního řádu může kdokoliv k návrhu opatření obecné povahy 
-uplatnit  písemné  připomínky,  jestliže  se  domnívá,  že  jeho  práva  a  povinnosti  mohou  být 
-tímto opatřením dotčeny.   
-do podkladů opatření obecné povahy lze nahlížet na: 
-městském  úřadě černošice,  osú  –  oddělení  dopravy  a  správy  komunikací,  podskalská  19, 
-120 00 praha  2,  kancelář č.  110  v 1.  patře,  úřední  dny  pondělí  od  8:00  do  11:30  a  středa 
-od 12:30 do 17:00  hod.,  v ostatní  dny  na  základ ě  předchozí  vzájemné  telefonické  dohody 
-s odpovědným referentem. 
-městský úřad černošice, osú – odd ělení dopravy a správy komunikací jako p říslušný správní 
-orgán podle ust. § 172 odst. 1 správního řádu  
-v y z ý v á 
-dotčené osoby, aby k návrhu opatření obecné povahy podávaly připomínky a námitky  
-a to ve lhůtě do 30 dnů ode dne zveřejnění tohoto návrhu na úřední desce města černošice. 
- 
- 
- 
- 
- 
- 
- 
- 
-jana balejová 
-referent oddělení dopravy 
- a správy komunikací osu 
- městský úřad černošice 
-&amp;quot;otisk úředního razítka&amp;quot; 
- 
- 
- 
- 
- 
- 
- 
-příloha:  
-schválená situace dopravního značení, kterou vypracoval ing. petr liutov, číslo zakázky 
-           v srpnu 2026 
- 
- 
-
-č.j. muce             osu 
-str. 3 
- 
-s žádostí  o  zveřejnění  dokumentu  na  úřední  desce  a  zaslání  s potvrzením  o  vyvěšení  zpět 
-na měú černošice. 
-toto  oznámení  musí  být  vyvěšeno  po  dobu  30  dnů  na  úřední  desce:  měú černošice, 
-oú jinočany 
- 
- 
- 
-vyvěšeno dne: ..............................  
- 
-sejmuto dne: .................................... 
- 
- 
- 
-razítko, podpis orgánu, který potvrzuje vyvěšení a sejmutí oznámení. 
- 
- 
- 
- 
- 
-obdrží: 
-účastníci (dodejky): 
-obec jinočany, idds: nntbdsf 
- 
-sídlo: náměstí 5. května č.p. 19, 252 25 jinočany 
-krajská správa a údržba silnic středočeského kraje, příspěvková organizace, idds: a6ejgmx 
- 
-sídlo: zborovská č.p. 81/11, 150 00 praha 5 - smíchov 
-dotčené správní úřady: 
-krajské ředitelství policie středočeského kraje, územní odbor praha – venkov západ, di, 
-idds: 2dtai5u 
- 
-sídlo: zborovská č.p. 13, 150 00 praha 5 
- 
- 
- 
-
-" data-title="Veřejná vyhláška oznámení o návrhu opatření obecné povahy pro stanovení místní úpravy provozu a výzva" data-keywords="navrh" data-attachment="Veřejná vyhláška oznámení o návrhu opatření obecné povahy pro stanovení místní úpravy provozu a výzva.pdf" data-text-row-id="text-1044-39591783"><td>2026-11-17 02:43:13 +0100</td><td>39591783</td><td>Veřejná vyhláška oznámení o návrhu opatření obecné povahy pro stanovení místní úpravy provozu a výzva<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td>Veřejná vyhláška oznámení o návrhu opatření obecné povahy pro stanovení místní úpravy provozu a výzva.pdf</td><td><button onclick="toggle('text-1044-39591783')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/39591783">odkaz</a></td></tr>
-<tr id="text-1044-39591783" class="text-row" style="display:none"><td colspan="9"><pre>
- 
- 
- 
- 
- 
- 
- 
-Městský úřad Černošice  
-Odbor stavební úřad – oddělení dopravy a správy komunikací 
-Podskalská 19 
-120 00 Praha 2 
- 
-Spis. ZN. 
-S-MUCE            /OSU/Bal 
-V Praze dne 16. 11. 2026 
-Č.j.: 
-MUCE             OSU 
- 
-vyřizuje: 
-tel./e-mail: 
-Jana Balejová, kancelář č.dv.110 
-722 974 977 / jana.balejova@mestocernosice.cz 
-VEŘEJNÁ VYHLÁŠKA 
-OZNÁMENÍ O NÁVRHU OPATŘENÍ OBECNÉ POVAHY  
-PRO STANOVENÍ MÍSTNÍ ÚPRAVY PROVOZU A VÝZVA 
-Městský  úřad Černošice,  OSÚ  –  oddělení  dopravy  a  správy  komunikací  (dále  jen  &amp;quot;správní 
-orgán&amp;quot;)  příslušný  podle  §  124  odst.  6  zákona č.  361/2000  Sb.,  o  provozu  na  pozemních 
-komunikacích 
-a 
-o 
-změnách 
-některých 
-zákonů 
-(zákon 
-o 
-silničním 
-provozu), 
-zahájil dne 11. 11. 2026 řízení o návrhu opatření obecné povahy podle ust. § 171 a násl. § 173 
-zákona č.  500/2004  Sb.,  správní řád,  ve  znění  pozdějších  předpisů  (dále  jen  „správní řád“) 
-a podle § 77 odst. 1 písm. c), § 77 odst. 5 zákona o silničním provozu č. 361/2000 Sb., ve znění 
-pozdějších předpisů a vyhlášky č. 294/2015 Sb., kterou se provádí zákon o silni čním provozu, 
-předkládá upravený návrh opatření obecné povahy, který dne 11. 11. 2026 podala společnost  
-Obec Jinočany, IČ 00241342, Náměstí 5. května 19, 252 25 Jinočany 
-ve věci 
-stanovení místní úpravy provozu na pozemní komunikaci,  
-na silnici č. III/0057 v Jinočanech, 
-spočívající v osazení a odstranění svislého dopravního značení (dále SDZ), vyznačení 
-a odstranění  vodorovného  dopravního  značení  (dále  VDZ)  a  osazení  dopravního  zařízení  – 
-SSZ (dále DZ). 
- 
-Komunikace:  
- 
-silnice č. III/0057 
-Odstranit SDZ: 
-„IP6“ Přechod pro chodce – 2x 
-Odstranit VDZ: 
-„V18“ Optická psychologická brzda – 2x 
- 
-„V12c“ Bílá klikatá čára – 2x 
-Vyznačit VDZ: 
- 
-„V1a“ Podélná čára souvislá  
- 
- 
- 
- 
-„V2b“ Podélná čára přerušovaná  
- 
- 
- 
- 
-„V5“ příčná čára souvislá – 2x  
-Osadit SDZ:  
- 
-„IP6“ Přechod pro chodce – 2x 
- „A10a“ Světelné signály  
-Osadit DZ: 
- 
- 
-„S1“ Tříbarevná soustava s plnými signály – 2x 
-V úseku: 
- 
- 
-km staničení cca 0,097 – 0,180, dle návrhu  
- 
- 
-Osazení, odstranění, vyznačení dopravního značení a osazení dopravního zařízení 
-bude realizováno dle schválené situace dopravního značení, kterou vypracoval Ing. Petr Liutov, 
-číslo zakázky            v srpnu 2026, která je přílohou a nedílnou součástí tohoto návrhu. 
-
-Č.j. MUCE             OSU 
-str. 2 
- 
-Odůvodnění 
-Městský úřad Černošice, OSÚ – odd ělení dopravy a správy komunikací obdržel výše uvedený 
-návrh žadatele, Obec  Jinočany, IČ 00241342, Náměstí 5. května 19, 252 25 Jinočany, 
-ve věci stanovení místní úpravy silničního provozu dne 11. 11. 2026.  
-Vzhledem k vysoké intenzitě silničního provozu v obci Jinočany se zřizuje světelné signalizační 
-zařízení  (SSZ)  na  stávajícím  přechodu  pro  chodce  na  silnici č.  III/0057  ulice  Karlštejnská 
-z důvodu zvýšení bezpečnosti chodců, kteří přecházejí z jedné části obce do druhé. 
-Žadatel k žádosti doložil situaci dopravního značení, kterou vypracoval Ing. Petr Liutov, 
-číslo zakázky            v srpnu 2026, souhlasné stanovisko Policie České republiky, 
-Krajského ředitelství policie Středočeského  kraje,  Územní odbor  Praha  venkov  –  ZÁPAD,  DI 
-ze dne  4.  11.  2026 č. j. KRPS-286200-3/ČJ-2026-011606-Kl  spolu  s odsouhlasenou  situací 
-dopravního  značení  a  souhlasné  vyjádření  správce  komunikací  II.  a  III.  třídy  Krajské  správy 
-a údržby silnic Středočeského kraje, p.o. ze dne 22. 10. 2026 č. j. 7416/26/KSUS/KLT/SCHEP. 
-V souladu s ust. § 172 odst. 4 správního řádu může kdokoliv k návrhu opatření obecné povahy 
-uplatnit  písemné  připomínky,  jestliže  se  domnívá,  že  jeho  práva  a  povinnosti  mohou  být 
-tímto opatřením dotčeny.   
-Do podkladů opatření obecné povahy lze nahlížet na: 
-Městském  úřadě Černošice,  OSÚ  –  oddělení  dopravy  a  správy  komunikací,  Podskalská  19, 
-120 00 Praha  2,  kancelář č.  110  v 1.  patře,  úřední  dny  pondělí  od  8:00  do  11:30  a  středa 
-od 12:30 do 17:00  hod.,  v ostatní  dny  na  základ ě  předchozí  vzájemné  telefonické  dohody 
-s odpovědným referentem. 
-Městský úřad Černošice, OSÚ – odd ělení dopravy a správy komunikací jako p říslušný správní 
-orgán podle ust. § 172 odst. 1 správního řádu  
-V Y Z Ý V Á 
-dotčené osoby, aby k návrhu opatření obecné povahy podávaly připomínky a námitky  
-a to ve lhůtě do 30 dnů ode dne zveřejnění tohoto návrhu na úřední desce města Černošice. 
- 
- 
- 
- 
- 
- 
- 
- 
-Jana Balejová 
-referent oddělení dopravy 
- a správy komunikací OSU 
- Městský úřad Černošice 
-&amp;quot;otisk úředního razítka&amp;quot; 
- 
- 
- 
- 
- 
- 
- 
-Příloha:  
-schválená situace dopravního značení, kterou vypracoval Ing. Petr Liutov, číslo zakázky 
-           v srpnu 2026 
- 
- 
-
-Č.j. MUCE             OSU 
-str. 3 
- 
-S žádostí  o  zveřejnění  dokumentu  na  úřední  desce  a  zaslání  s potvrzením  o  vyvěšení  zpět 
-na MěÚ Černošice. 
-Toto  oznámení  musí  být  vyvěšeno  po  dobu  30  dnů  na  úřední  desce:  MěÚ Černošice, 
-OÚ Jinočany 
- 
- 
- 
-Vyvěšeno dne: ..............................  
- 
-Sejmuto dne: .................................... 
- 
- 
- 
-Razítko, podpis orgánu, který potvrzuje vyvěšení a sejmutí oznámení. 
- 
- 
- 
- 
- 
-Obdrží: 
-účastníci (dodejky): 
-Obec Jinočany, IDDS: nntbdsf 
- 
-sídlo: Náměstí 5. května č.p. 19, 252 25 Jinočany 
-Krajská správa a údržba silnic Středočeského kraje, příspěvková organizace, IDDS: a6ejgmx 
- 
-sídlo: Zborovská č.p. 81/11, 150 00 Praha 5 - Smíchov 
-dotčené správní úřady: 
-Krajské ředitelství policie Středočeského kraje, územní odbor Praha – venkov ZÁPAD, DI, 
-IDDS: 2dtai5u 
- 
-sídlo: Zborovská č.p. 13, 150 00 Praha 5 
- 
- 
- 
-
-</pre><br><button onclick="toggle('text-1044-39591783')">Zpět</button></td></tr>
 <tr style="font-weight:bold" data-created-at="2026-11-18 17:32:14 +0100" data-relevance="false" data-text="návrh rozpočtového výhledu obce na období 2027-2030 
 rozpočtový výhled 2027-2030 - návrh
 předpokládané příjmy
@@ -2103212,6 +2103614,290 @@ sídlo: Zborovská č.p. 13, 150 00 Praha 5
  
 
 </pre><br><button onclick="toggle('text-1044-42912542')">Zpět</button></td></tr>
+<tr style="font-weight:bold" data-created-at="2026-12-31 06:20:20 +0100" data-relevance="false" data-text="dso "škola jílovska" - návrh rozpočtu na rok 2027 a návrh střednědobého výhledu na roky 2028 - 2029 
+dso škola jílovska 
+komenského 365 
+jílové u prahy, 25401 
+ič: 19435924 
+ 
+ 
+strana 1 (celkem 3) 
+ 
+ 
+ 
+ 
+ 
+ 
+návrh střednědobého výhledu rozpočtu           2028 - 2029 
+ 
+ 
+počet stran:  2 
+ 
+dso škola jílovska 
+komenského 365 
+254 01 jílové u prahy 
+   
+zpracovala: 
+                 
+ecovis facta a.s., simona fialová 
+ 
+ 
+schválil: 
+ing. vladimír vošický, ph.d.                
+předseda 
+ 
+projednáno: 
+bude projednán na členské schůzi 
+ 
+vyvěšeno: 20.11.2026 
+ 
+sejmuto: do zveřejnění schváleného střednědobého 
+výhledu rozpočtu 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  
+návrh střednědobého výhledu rozpočtu na roky  
+2028 - 2029 
+  
+
+ 
+ 
+strana 2 (celkem 3) 
+ 
+ příjmy 
+ 
+2028 
+2029 
+daňové příjmy – třída 1  
+0,-  
+0,- 
+nedaňové příjmy – třída 2  
+500,-  
+500,- 
+kapitálové příjmy – třída 3  
+0,-  
+0,- 
+přijaté transfery – třída 4  
+32 400,-  
+32 400,- 
+celkem  
+32 900,-  
+32 900,- 
+financování – třída 8 
+0,- 
+0,- 
+ 
+údaje v tis. kč 
+ 
+ 
+výdaje 
+ 
+ 
+ 
+ 
+ 
+údaje v tis. kč 
+ 
+ 
+rozpočtový výhled představuje souhrnné údaje o příjmech a výdajích dso škola jílovska.  
+ 
+příjmy:  
+ 
+− 
+třída 1 daňové příjmy včetně správních a místních poplatků  
+− 
+třída 2 nedaňové příjmy z vlastní činnosti, ze sankcí, splátky půjček, úroky  
+− 
+třída 3 kapitálové příjmy z prodeje dlouhodobého majetku, darů a příspěvků  
+− 
+třída 4 přijaté transfery (investiční a neinvestiční)  
+− 
+třída 8 financování 
+ 
+ 
+výdaje:  
+ 
+− 
+třída 5 běžné výdaje obecné (provozní výdaje, vedení účetnictví, právní služby)  
+− 
+třída 6 kapitálové výdaje (výstavba školy)  
+ 
+ 
+ 
+ 
+……………………………………………………………………. 
+ing. vladimír vošický, ph.d., předseda dso 
+ 
+ 
+2028 
+2029 
+běžné výdaje – třída 5 
+1 400,-  
+1 400,- 
+kapitálové výdaje – třída 6 
+31 500,-  
+31 500,- 
+celkem  
+32 900,-  
+32 900,- 
+
+ 
+ 
+strana 3 (celkem 3) 
+ 
+připomínky k návrhu střednědobého výhledu dso škola jílovska mohou občané členských obcí 
+uplatnit písemně ve lhůtě do 04.12.2026 na městském úřadě jílové u prahy, nebo ústně při zasedání 
+členské schůze dso škola jílovska dne 8.12.2026. 
+ 
+
+" data-title="DSO "Škola Jílovska" - Návrh rozpočtu na rok 2027 a Návrh střednědobého výhledu na roky 2028 - 2029" data-keywords="navrh" data-attachment="Návrh střednědobého výhledu 2028-2029.pdf pdf 331 kB" data-text-row-id="text-1044-42973775"><td>2026-12-31 06:20:20 +0100</td><td>42973775</td><td>DSO "Škola Jílovska" - Návrh rozpočtu na rok 2027 a Návrh střednědobého výhledu na roky 2028 - 2029<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td>Návrh střednědobého výhledu 2028-2029.pdf pdf 331 kB</td><td><button onclick="toggle('text-1044-42973775')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/42973775">odkaz</a></td></tr>
+<tr id="text-1044-42973775" class="text-row" style="display:none"><td colspan="9"><pre>
+DSO Škola Jílovska 
+Komenského 365 
+Jílové u Prahy, 25401 
+IČ: 19435924 
+ 
+ 
+Strana 1 (celkem 3) 
+ 
+ 
+ 
+ 
+ 
+ 
+Návrh střednědobého výhledu rozpočtu           2028 - 2029 
+ 
+ 
+Počet stran:  2 
+ 
+DSO Škola Jílovska 
+Komenského 365 
+254 01 Jílové u Prahy 
+   
+Zpracovala: 
+                 
+ECOVIS FACTA a.s., Simona Fialová 
+ 
+ 
+Schválil: 
+Ing. Vladimír Vošický, Ph.D.                
+předseda 
+ 
+Projednáno: 
+Bude projednán na členské schůzi 
+ 
+Vyvěšeno: 20.11.2026 
+ 
+Sejmuto: do zveřejnění schváleného střednědobého 
+výhledu rozpočtu 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  
+NÁVRH STŘEDNĚDOBÉHO VÝHLEDU ROZPOČTU NA ROKY  
+2028 - 2029 
+  
+
+ 
+ 
+Strana 2 (celkem 3) 
+ 
+ PŘÍJMY 
+ 
+2028 
+2029 
+Daňové příjmy – třída 1  
+0,-  
+0,- 
+Nedaňové příjmy – třída 2  
+500,-  
+500,- 
+Kapitálové příjmy – třída 3  
+0,-  
+0,- 
+Přijaté transfery – třída 4  
+32 400,-  
+32 400,- 
+Celkem  
+32 900,-  
+32 900,- 
+Financování – třída 8 
+0,- 
+0,- 
+ 
+Údaje v tis. Kč 
+ 
+ 
+VÝDAJE 
+ 
+ 
+ 
+ 
+ 
+Údaje v tis. Kč 
+ 
+ 
+Rozpočtový výhled představuje souhrnné údaje o příjmech a výdajích DSO Škola Jílovska.  
+ 
+Příjmy:  
+ 
+− 
+třída 1 daňové příjmy včetně správních a místních poplatků  
+− 
+třída 2 nedaňové příjmy z vlastní činnosti, ze sankcí, splátky půjček, úroky  
+− 
+třída 3 kapitálové příjmy z prodeje dlouhodobého majetku, darů a příspěvků  
+− 
+třída 4 přijaté transfery (investiční a neinvestiční)  
+− 
+třída 8 financování 
+ 
+ 
+Výdaje:  
+ 
+− 
+třída 5 běžné výdaje obecné (provozní výdaje, vedení účetnictví, právní služby)  
+− 
+třída 6 kapitálové výdaje (výstavba školy)  
+ 
+ 
+ 
+ 
+……………………………………………………………………. 
+Ing. Vladimír Vošický, Ph.D., předseda DSO 
+ 
+ 
+2028 
+2029 
+Běžné výdaje – třída 5 
+1 400,-  
+1 400,- 
+Kapitálové výdaje – třída 6 
+31 500,-  
+31 500,- 
+Celkem  
+32 900,-  
+32 900,- 
+
+ 
+ 
+Strana 3 (celkem 3) 
+ 
+Připomínky k Návrhu střednědobého výhledu DSO Škola Jílovska mohou občané členských obcí 
+uplatnit písemně ve lhůtě do 04.12.2026 na Městském úřadě Jílové u Prahy, nebo ústně při zasedání 
+členské schůze DSO Škola Jílovska dne 8.12.2026. 
+ 
+
+</pre><br><button onclick="toggle('text-1044-42973775')">Zpět</button></td></tr>
 </table>
 <h2>Dashboard 1186 MČ Praha - Čakovice</h2>
 <table id="table-1186" class="sortable" data-asc="false" border=1 cellpadding=6>
