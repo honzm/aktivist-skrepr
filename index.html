@@ -1,5 +1,5 @@
 <!doctype html>
-<html><head><meta charset='utf-8'><title>Edesky results (cyklo, navrh, oop)</title><script>function parseCreatedDate(value){if(!value){return null;}var d=new Date(value);if(Number.isNaN(d.getTime())){var iso = value.trim(); if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) { d = new Date(iso + 'T00:00:00Z'); } else if (/^\d{4}-\d{2}-\d{2}T/.test(iso)) { d = new Date(iso); } else { return null;}}return d;}function ageInDays(value, now){var created=parseCreatedDate(value); if(!created || Number.isNaN(created.getTime())) return null; var diff = now.getTime() - created.getTime(); return Math.max(0, Math.floor(diff / 86400000));}function toggle(id){var e=document.getElementById(id);if(e.style.display=='none'){e.style.display='table-row';}else{e.style.display='none';}}function sortTable(tableId,col){var table=document.getElementById(tableId);var tbody=table.tBodies[0];var rows=Array.from(tbody.rows).filter(r=>!r.classList.contains('hidden-text')&&!r.classList.contains('text-row'));var asc=table.dataset.asc==='true'?false:true;rows.sort((a,b)=>{var x=(a.dataset.valueForSort||a.cells[col]?.innerText||'').trim().toLowerCase();var y=(b.dataset.valueForSort||b.cells[col]?.innerText||'').trim().toLowerCase();var xn=parseFloat(x.replace(/[^0-9\.]/g,''));var yn=parseFloat(y.replace(/[^0-9\.]/g,''));if(!isNaN(xn)&&!isNaN(yn)){x=xn;y=yn;}if(x<y)return asc?-1:1; if(x>y)return asc?1:-1; return 0;});rows.forEach(r=>tbody.appendChild(r));table.dataset.asc=asc;};function refreshRecentBadges(){var now=new Date();document.querySelectorAll('tr[data-created-at]').forEach(function(row){var value=row.dataset.createdAt || row.getAttribute('data-created-at');var days=ageInDays(value, now);var badge=row.querySelector('.recent-badge');if(!badge) return;var recent = days !== null && days <= 30;var rel=(row.dataset.relevance||'').toLowerCase();badge.textContent = recent ? 'Nedávno (' + days + 'd)' : 'Starší (' + (days===null ? '—' : days + 'd') + ')';badge.classList.toggle('recent-badge', recent);badge.classList.toggle('stale-badge', !recent);row.classList.toggle('recent-row', recent && rel === 'true');});}function filterTables(){var q=document.getElementById('filter-q').value.toLowerCase();var rsel=document.getElementById('filter-relevance').value;var recentOnly=document.getElementById('filter-recent').checked;var tables=document.querySelectorAll('table.sortable');tables.forEach(table=>{Array.from(table.tBodies[0].rows).forEach(row=>{if(row.classList.contains('hidden-text')||row.classList.contains('text-row')) return;var text=(row.dataset.title||'')+' '+(row.dataset.text||'')+' '+(row.dataset.keywords||'')+' '+(row.dataset.attachment||'');var rel=(row.dataset.relevance||'').toLowerCase();var createdAt=row.dataset.createdAt || row.getAttribute('data-created-at');var days=ageInDays(createdAt, new Date());var recent = days !== null && days <= 30;var ok=true; if(q && text.toLowerCase().indexOf(q)===-1) ok=false; if(rsel==='true'&&rel!=='true') ok=false; if(rsel==='false'&&rel!=='false') ok=false; if(recentOnly && !recent) ok=false; row.style.display=ok?'':'none';var textRowId=row.dataset.textRowId;if(textRowId){var textRow=document.getElementById(textRowId);if(textRow){textRow.style.display='none';}}});});}document.addEventListener('DOMContentLoaded', function(){refreshRecentBadges(); filterTables();});</script><style>body{font-family:Segoe UI,Arial,sans-serif;background:#f4f6fa;color:#1f1f1f;margin:0;padding:20px;}h1,h2{font-family:Inter,Segoe UI,Arial,sans-serif;}table{width:100%;border-collapse:collapse;margin-bottom:20px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,0.08);}th,td{border:1px solid #d6dde6;padding:8px;text-align:left;}th{background:#1f497d;color:#fff;cursor:pointer;position:relative;}th:hover{background:#16406b;}tr:nth-child(even){background:#f9fbff;}tr.recent-row[data-relevance='true']{background:#ebfff5;border-left:4px solid #1fa76b;}button{background:#1f4e79;color:#fff;border:none;border-radius:4px;padding:5px 9px;cursor:pointer;}button:hover{background:#12325a;} .controls{margin:0 0 10px;display:flex;gap:8px;flex-wrap:wrap;} .controls input,.controls select{padding:6px 8px;border-radius:4px;border:1px solid #ccc;} .recent-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dff7ea;color:#0f6b42;margin-left:8px;} .stale-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#eef1f6;color:#53637d;margin-left:8px;}pre{background:#eef3ff;border:1px solid #cdd5e8;padding:10px;border-radius:5px;white-space:pre-wrap;word-break:break-word;}</style></head><body><h1>Edesky results (cyklo, navrh, oop) — generated 2027-01-01T14:50:54.007256+00:00Z</h1>
+<html><head><meta charset='utf-8'><title>Edesky results (cyklo, navrh, oop)</title><script>function parseCreatedDate(value){if(!value){return null;}var d=new Date(value);if(Number.isNaN(d.getTime())){var iso = value.trim(); if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) { d = new Date(iso + 'T00:00:00Z'); } else if (/^\d{4}-\d{2}-\d{2}T/.test(iso)) { d = new Date(iso); } else { return null;}}return d;}function ageInDays(value, now){var created=parseCreatedDate(value); if(!created || Number.isNaN(created.getTime())) return null; var diff = now.getTime() - created.getTime(); return Math.max(0, Math.floor(diff / 86400000));}function toggle(id){var e=document.getElementById(id);if(e.style.display=='none'){e.style.display='table-row';}else{e.style.display='none';}}function sortTable(tableId,col){var table=document.getElementById(tableId);var tbody=table.tBodies[0];var rows=Array.from(tbody.rows).filter(r=>!r.classList.contains('hidden-text')&&!r.classList.contains('text-row'));var asc=table.dataset.asc==='true'?false:true;rows.sort((a,b)=>{var x=(a.dataset.valueForSort||a.cells[col]?.innerText||'').trim().toLowerCase();var y=(b.dataset.valueForSort||b.cells[col]?.innerText||'').trim().toLowerCase();var xn=parseFloat(x.replace(/[^0-9\.]/g,''));var yn=parseFloat(y.replace(/[^0-9\.]/g,''));if(!isNaN(xn)&&!isNaN(yn)){x=xn;y=yn;}if(x<y)return asc?-1:1; if(x>y)return asc?1:-1; return 0;});rows.forEach(r=>tbody.appendChild(r));table.dataset.asc=asc;};function refreshRecentBadges(){var now=new Date();document.querySelectorAll('tr[data-created-at]').forEach(function(row){var value=row.dataset.createdAt || row.getAttribute('data-created-at');var days=ageInDays(value, now);var badge=row.querySelector('.recent-badge');if(!badge) return;var recent = days !== null && days <= 30;var rel=(row.dataset.relevance||'').toLowerCase();badge.textContent = recent ? 'Nedávno (' + days + 'd)' : 'Starší (' + (days===null ? '—' : days + 'd') + ')';badge.classList.toggle('recent-badge', recent);badge.classList.toggle('stale-badge', !recent);row.classList.toggle('recent-row', recent && rel === 'true');});}function filterTables(){var q=document.getElementById('filter-q').value.toLowerCase();var rsel=document.getElementById('filter-relevance').value;var recentOnly=document.getElementById('filter-recent').checked;var tables=document.querySelectorAll('table.sortable');tables.forEach(table=>{Array.from(table.tBodies[0].rows).forEach(row=>{if(row.classList.contains('hidden-text')||row.classList.contains('text-row')) return;var text=(row.dataset.title||'')+' '+(row.dataset.text||'')+' '+(row.dataset.keywords||'')+' '+(row.dataset.attachment||'');var rel=(row.dataset.relevance||'').toLowerCase();var createdAt=row.dataset.createdAt || row.getAttribute('data-created-at');var days=ageInDays(createdAt, new Date());var recent = days !== null && days <= 30;var ok=true; if(q && text.toLowerCase().indexOf(q)===-1) ok=false; if(rsel==='true'&&rel!=='true') ok=false; if(rsel==='false'&&rel!=='false') ok=false; if(recentOnly && !recent) ok=false; row.style.display=ok?'':'none';var textRowId=row.dataset.textRowId;if(textRowId){var textRow=document.getElementById(textRowId);if(textRow){textRow.style.display='none';}}});});}document.addEventListener('DOMContentLoaded', function(){refreshRecentBadges(); filterTables();});</script><style>body{font-family:Segoe UI,Arial,sans-serif;background:#f4f6fa;color:#1f1f1f;margin:0;padding:20px;}h1,h2{font-family:Inter,Segoe UI,Arial,sans-serif;}table{width:100%;border-collapse:collapse;margin-bottom:20px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,0.08);}th,td{border:1px solid #d6dde6;padding:8px;text-align:left;}th{background:#1f497d;color:#fff;cursor:pointer;position:relative;}th:hover{background:#16406b;}tr:nth-child(even){background:#f9fbff;}tr.recent-row[data-relevance='true']{background:#ebfff5;border-left:4px solid #1fa76b;}button{background:#1f4e79;color:#fff;border:none;border-radius:4px;padding:5px 9px;cursor:pointer;}button:hover{background:#12325a;} .controls{margin:0 0 10px;display:flex;gap:8px;flex-wrap:wrap;} .controls input,.controls select{padding:6px 8px;border-radius:4px;border:1px solid #ccc;} .recent-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dff7ea;color:#0f6b42;margin-left:8px;} .stale-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#eef1f6;color:#53637d;margin-left:8px;}pre{background:#eef3ff;border:1px solid #cdd5e8;padding:10px;border-radius:5px;white-space:pre-wrap;word-break:break-word;}</style></head><body><h1>Edesky results (cyklo, navrh, oop) — generated 2027-01-02T13:24:47.493465+00:00Z</h1>
 <div class="controls"><label>Filtr text: <input id="filter-q" type="text" oninput="filterTables()" placeholder="hledat..." /></label><label>Relevance: <select id="filter-relevance" onchange="filterTables()"><option value="all">vše</option><option value="true">jen true</option><option value="false">jen false</option></select></label><label><input id="filter-recent" type="checkbox" onchange="filterTables()" checked /> jen posledních 30 dní</label></div><h2>Dashboard 109 Praha 1</h2>
 <table id="table-109" class="sortable" data-asc="false" border=1 cellpadding=6>
 <tr><th onclick="sortTable('table-109',0)">Datum vytvoření 🔽</th><th onclick="sortTable('table-109',1)">Edesky ID</th><th onclick="sortTable('table-109',2)">Název zápisu</th><th onclick="sortTable('table-109',3)">Vyhledaná klíčová slova</th><th onclick="sortTable('table-109',4)">Relevantní pro cyklistiku</th><th onclick="sortTable('table-109',5)">Nalezené výrazy</th><th onclick="sortTable('table-109',6)">Příloha</th><th onclick="sortTable('table-109',7)">Text přílohy</th><th>Odkaz</th></tr>
@@ -1782103,1178 +1782103,6 @@ KSÚS Středočeského kraje
 Spolek přátel dopravy, z.s.
 
 </pre><br><button onclick="toggle('text-1043-40443688')">Zpět</button></td></tr>
-<tr style="font-weight:bold" data-created-at="2026-11-27 13:34:07 +0100" data-relevance="false" data-text="návrh rozpočtu obce větrušice na rok 2027 
-i. rozpočtové příjmy
-paragraf
-položka
-text
-návrh rozpočtu 
-2027
-schválený 
-rozpočet 2026
-výsledek od počátku
-roku 2026 říjen
-1111
-příjem z daně z příjmů fyzických osob placené plátci
-2 787 206,00
-2 343 000,00
-1 985 456,97
-1112
-příjem z daně z příjmů fyzických osob placené poplatníky
-265 256,00
-222 000,00
-194 045,61
-1113
-příjem z daně z příjmů fyzických osob vybírané srážkou podle
-zvláštní sazby daně
-332 504,00
-393 000,00
-396 673,15
-1121
-příjem z daně z příjmů právnických osob
-3 437 120,00
-3 303 000,00
-2 719 372,85
-1122
-příjem z daně z příjmů právnických osob v případech, kdy
-poplatníkem je obec, s výjimkou daně vybírané srážkou podle
-zvláštní sazby daně
-500 000,00
-450 000,00
-660 450,00
-1211
-příjem z daně z přidané hodnoty
-6 806 992,00
-6 253 000,00
-5 209 891,96
-1334
-příjem z odvodů za odnětí půdy ze zemědělského půdního fondu
-podle zákona upravujícího ochranu zemědělského půdního fondu
-0,00
-40 000,00
-0,00
-1341
-příjem z poplatku ze psů
-25 000,00
-24 000,00
-26 784,00
-1343
-příjem z poplatku za užívání veřejného prostranství
-0,00
-115,00
-1345
-příjem z poplatku za obecní systém odpadového hospodářství a
-příjem z poplatku za odkládání komunálního odpadu z nemovité věci
-690 000,00
-680 000,00
-743 842,00
-1348
-příjem z poplatku za zhodnocení stavebního pozemku možností jeho
-připojení na stavbu vodovodu nebo kanalizace
-20 000,00
-20 000,00
-25 000,00
-1361
-příjem ze správních poplatků
-8 000,00
-6 000,00
-8 240,00
-1381
-příjem z daně z hazardních her s výjimkou dílčí daně z technických
-her za zdaňovací období do roku 2023
-0,00
-0,00
-0,00
-1382
-příjem ze zrušeného odvodu z loterií a podobných her kromě odvodu
-z výherních hracích přístrojů
-0,00
-0,00
-0,00
-1386
-příjem z daně z hazardních her s výjimkou technických her
-neprovozovaných prostřednictvím internetu
-97 136,00
-50 000,00
-79 831,76
-1387
-příjem z daně z technických her neprovozovaných prostřednictvím
-internetu
-37 360,00
-20 000,00
-31 016,95
-1511
-příjem z daně z nemovitých věcí
-1 422 835,95
-1 500 000,00
-1 029 946,21
-4111
-neinvestiční přijaté transfery z všeobecné pokladní správy státního
-rozpočtu
-0,00
-0,00
-40 000,00
-4112
-neinvestiční přijaté transfery ze státního rozpočtu v rámci
-souhrnného dotačního vztahu
-135 204,00
-135 000,00
-112 670,00
-4113
-neinvestiční přijaté transfery ze státních fondů
-0,00
-0,00
-0,00
-4116
-ostatní neinvestiční přijaté transfery ze státního rozpočtu
-750 000,00
-336 000,00
-681 485,16
-4122
-neinvestiční přijaté transfery od krajů
-0,00
-0,00
-0,00
-4213
-investiční přijaté transfery ze státních fondů
-0,00
-0,00
-391 774,00
-4216
-ostatní investiční přijaté transfery ze státního rozpočtu
-0,00
-0,00
-0,00
-4222
-investiční přijaté transfery od krajů
-0,00
-0,00
-0,00
-xxxx
-bez paragrafu
-17 314 613,95
-15 775 000,00
-14 336 595,62
-2212
-xxxx
-silnice
-0,00
-0,00
-2 900,00
-2310
-xxxx
-pitná voda
-0,00
-0,00
-0,00
-2321
-xxxx
-odvádění a čistění odpadních vod a nakládání s kaly
-2 045 854,29
-1 955 000,00
-2 061 588,00
-3113
-xxxx
-základní školy
-0,00
-0,00
-0,00
-3314
-xxxx
-činnosti knihovnické
-200,00
-1 500,00
-180,00
-3319
-xxxx
-ostatní záležitosti kultury
-0,00
-0,00
-0,00
-3322
-xxxx
-zachování a obnova kulturních památek
-0,00
-0,00
-0,00
-3399
-xxxx
-ostatní záležitosti kultury, církví a sdělovacích prostředků
-0,00
-730,00
-3429
-xxxx
-ostatní zájmová činnost a rekreace
-0,00
-0,00
-0,00
-3612
-xxxx
-bytové hospodářství
-28 500,00
-22 400,00
-17 880,00
-3613
-xxxx
-nebytové hospodářství
-0,00
-0,00
-0,00
-3639
-xxxx
-komunální služby a územní rozvoj jinde nezařazené
-0,00
-10 000,00
-668 938,00
-3722
-xxxx
-sběr a svoz komunálních odpadů
-0,00
-0,00
-0,00
-3723
-xxxx
-sběr a svoz ostatních odpadů jiných než nebezpečných a
-komunálních
-290 000,00
-301 000,00
-263 163,23
-4339
-xxxx
-ostatní sociální péče a pomoc rodině a manželství
-232 188,00
-152 000,00
-191 109,21
-6171
-xxxx
-činnost místní správy
-0,00
-60 000,00
-35 229,74
-6310
-xxxx
-obecné příjmy a výdaje z finančních operací
-100 000,00
-90 000,00
-22 137,50
-6330
-xxxx
-převody vlastním fondům v rozpočtech územní úrovně
-0,00
-50 000,00
-11 105 506,00
-celkem
-20 011 356,24
-18 416 900,00
-28 705 957,30
-návrh rozpočtu na rok 2027 - obce větrušice              
-
-paragraf
-položka
-text
-návrh rozpočtu 2027
-schválený rozpočet 
-2026
-2026 říjen
-1014
-xxxx
-ozdravování hospodářských zvířat, polních a speciálních 
-plodin
-a zvláštní veterinární péče
-10 000,00
-10 000,00
-0,00
-2143
-xxxx
-cestovní ruch
-100 000,00
-0,00
-0,00
-2212
-xxxx
-silnice
-260 000,00
-2 050 000,00
-103 163,34
-2219
-xxxx
-ostatní záležitosti pozemních komunikací
-0,00
-0,00
-0,00
-2221
-xxxx
-provoz veřejné silniční dopravy
-0,00
-0,00
-13 946,00
-2229
-xxxx
-ostatní záležitosti v silniční dopravě
-10 000,00
-0,00
-0,00
-2292
-xxxx
-dopravní obslužnost veřejnými službami - linková
-250 000,00
-171 500,00
-182 184,00
-2310
-xxxx
-pitná voda
-40 000,00
-20 000,00
-41 877,00
-2321
-xxxx
-odvádění a čistění odpadních vod a nakládání s kaly
-1 759 500,00
-1 810 237,00
-1 738 887,08
-2341
-xxxx
-vodní díla v zemědělské krajině
-1 050 000,00
-0,00
-46 300,00
-3113
-xxxx
-základní školy
-402 000,00
-402 000,00
-375 200,00
-3314
-xxxx
-činnosti knihovnické
-35 000,00
-50 000,00
-23 311,00
-3319
-xxxx
-ostatní záležitosti kultury
-41 000,00
-50 000,00
-22 026,00
-3326
-xxxx
-pořízení, zachování a obnova hodnot místního kulturního,
-národního a historického povědomí
-0,00
-0,00
-0,00
-3341
-xxxx
-rozhlas a televize
-0,00
-0,00
-0,00
-3399
-xxxx
-ostatní záležitosti kultury, církví a sdělovacích prostředků
-75 000,00
-2 500,00
-56 905,43
-3419
-xxxx
-ostatní sportovní činnost
-0,00
-0,00
-0,00
-3421
-xxxx
-využití volného času dětí a mládeže
-342 000,00
-200 000,00
-113 404,26
-3429
-xxxx
-ostatní zájmová činnost a rekreace
-20 000,00
-25 000,00
-15 000,00
-3612
-xxxx
-bytové hospodářství
-150 000,00
-0,00
-0,00
-3613
-xxxx
-nebytové hospodářství
-141 000,00
-100 000,00
-41 455,47
-3631
-xxxx
-veřejné osvětlení
-1 473 000,00
-871 000,00
-563 727,43
-3635
-xxxx
-územní plánování
-300 000,00
-0,00
-96 800,00
-3636
-xxxx
-územní rozvoj
-70 000,00
-65 000,00
-64 710,00
-3639
-xxxx
-komunální služby a územní rozvoj jinde nezařazené
-1 500 000,00
-160 000,00
-13 000,00
-3721
-xxxx
-sběr a svoz nebezpečných odpadů
-50 000,00
-30 000,00
-44 422,13
-3722
-xxxx
-sběr a svoz komunálních odpadů
-634 520,00
-686 000,00
-620 750,00
-3723
-xxxx
-sběr a svoz ostatních odpadů jiných než nebezpečných a
-komunálních
-950 000,00
-889 463,00
-987 346,66
-3745
-xxxx
-péče o vzhled obcí a veřejnou zeleň
-2 383 001,84
-2 060 000,00
-1 060 634,39
-3769
-xxxx
-ostatní správa v ochraně životního prostředí
-0,00
-0,00
-59 290,00
-4339
-xxxx
-ostatní sociální péče a pomoc rodině a manželství
-1 671 906,40
-1 540 000,00
-1 152 282,54
-4351
-xxxx
-osobní asistence, pečovatelská služba a podpora
-samostatného bydlení
-25 000,00
-60 000,00
-10 000,00
-4359
-xxxx
-ostatní služby a činnosti v oblasti sociální péče
-0,00
-0,00
-0,00
-4379
-xxxx
-ostatní služby a činnosti v oblasti sociální prevence
-27 000,00
-5 000,00
-9 506,00
-5212
-xxxx
-ochrana obyvatelstva
-230 000,00
-55 000,00
-961,00
-5213
-xxxx
-krizová opatření
-15 000,00
-15 000,00
-0,00
-5311
-xxxx
-bezpečnost a veřejný pořádek
-60 000,00
-35 000,00
-29 492,00
-5512
-xxxx
-požární ochrana - dobrovolná část
-80 000,00
-40 000,00
-140 000,00
-6112
-xxxx
-zastupitelstva obcí
-1 131 608,00
-1 355 000,00
-973 290,00
-6114
-xxxx
-volby do parlamentu čr
-0,00
-0,00
-0,00
-6115
-xxxx
-volby do zastupitelstev územních samosprávných celků
-0,00
-0,00
-4 358,00
-6117
-xxxx
-volby do evropského parlamentu
-0,00
-0,00
-0,00
-6171
-xxxx
-činnost místní správy
-2 852 820,00
-3 971 900,00
-4 990 993,47
-6310
-xxxx
-obecné příjmy a výdaje z finančních operací
-200 000,00
-186 500,00
-160 871,76
-6330
-xxxx
-převody vlastním fondům v rozpočtech územní úrovně
-0,00
-50 000,00
-11 105 506,00
-6399
-xxxx
-ostatní finanční operace
-500 000,00
-450 000,00
-628 501,00
-celkem
-18 839 356,24
-17 416 100,00
-25 490 101,96
-paragraf
-položka
-text
-návrh rozpočtu 2027
-schválený rozpočet 
-2026
-výsledek od počátku
-roku 2026
-iii. financování
-8124
-uhrazené splátky dlouhodobých přijatých půjčených prostředků (-)
--1 172 000,00
--1 000 800,00
--750 600,00
-financování celkem
--1 172 000,00
--1 000 800,00
--750 600,00
-celkem
-20 011 356,240
-         
-18 416 900,000
-         
-26 240 701,960
-         
-ii. rozpočtové výdaje
-
-" data-title="Návrh rozpočtu obce Větrušice na rok 2027" data-keywords="navrh" data-attachment="NÁVRH_ROZPOČTU 2027_k_vystavení.pdf" data-text-row-id="text-1043-40564231"><td>2026-11-27 13:34:07 +0100</td><td>40564231</td><td>Návrh rozpočtu obce Větrušice na rok 2027<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td>NÁVRH_ROZPOČTU 2027_k_vystavení.pdf</td><td><button onclick="toggle('text-1043-40564231')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/40564231">odkaz</a></td></tr>
-<tr id="text-1043-40564231" class="text-row" style="display:none"><td colspan="9"><pre>
-I. Rozpočtové příjmy
-Paragraf
-Položka
-Text
-Návrh rozpočtu 
-2027
-Schválený 
-rozpočet 2026
-Výsledek od počátku
-roku 2026 říjen
-1111
-Příjem z daně z příjmů fyzických osob placené plátci
-2 787 206,00
-2 343 000,00
-1 985 456,97
-1112
-Příjem z daně z příjmů fyzických osob placené poplatníky
-265 256,00
-222 000,00
-194 045,61
-1113
-Příjem z daně z příjmů fyzických osob vybírané srážkou podle
-zvláštní sazby daně
-332 504,00
-393 000,00
-396 673,15
-1121
-Příjem z daně z příjmů právnických osob
-3 437 120,00
-3 303 000,00
-2 719 372,85
-1122
-Příjem z daně z příjmů právnických osob v případech, kdy
-poplatníkem je obec, s výjimkou daně vybírané srážkou podle
-zvláštní sazby daně
-500 000,00
-450 000,00
-660 450,00
-1211
-Příjem z daně z přidané hodnoty
-6 806 992,00
-6 253 000,00
-5 209 891,96
-1334
-Příjem z odvodů za odnětí půdy ze zemědělského půdního fondu
-podle zákona upravujícího ochranu zemědělského půdního fondu
-0,00
-40 000,00
-0,00
-1341
-Příjem z poplatku ze psů
-25 000,00
-24 000,00
-26 784,00
-1343
-Příjem z poplatku za užívání veřejného prostranství
-0,00
-115,00
-1345
-Příjem z poplatku za obecní systém odpadového hospodářství a
-příjem z poplatku za odkládání komunálního odpadu z nemovité věci
-690 000,00
-680 000,00
-743 842,00
-1348
-Příjem z poplatku za zhodnocení stavebního pozemku možností jeho
-připojení na stavbu vodovodu nebo kanalizace
-20 000,00
-20 000,00
-25 000,00
-1361
-Příjem ze správních poplatků
-8 000,00
-6 000,00
-8 240,00
-1381
-Příjem z daně z hazardních her s výjimkou dílčí daně z technických
-her za zdaňovací období do roku 2023
-0,00
-0,00
-0,00
-1382
-Příjem ze zrušeného odvodu z loterií a podobných her kromě odvodu
-z výherních hracích přístrojů
-0,00
-0,00
-0,00
-1386
-Příjem z daně z hazardních her s výjimkou technických her
-neprovozovaných prostřednictvím internetu
-97 136,00
-50 000,00
-79 831,76
-1387
-Příjem z daně z technických her neprovozovaných prostřednictvím
-internetu
-37 360,00
-20 000,00
-31 016,95
-1511
-Příjem z daně z nemovitých věcí
-1 422 835,95
-1 500 000,00
-1 029 946,21
-4111
-Neinvestiční přijaté transfery z všeobecné pokladní správy státního
-rozpočtu
-0,00
-0,00
-40 000,00
-4112
-Neinvestiční přijaté transfery ze státního rozpočtu v rámci
-souhrnného dotačního vztahu
-135 204,00
-135 000,00
-112 670,00
-4113
-Neinvestiční přijaté transfery ze státních fondů
-0,00
-0,00
-0,00
-4116
-Ostatní neinvestiční přijaté transfery ze státního rozpočtu
-750 000,00
-336 000,00
-681 485,16
-4122
-Neinvestiční přijaté transfery od krajů
-0,00
-0,00
-0,00
-4213
-Investiční přijaté transfery ze státních fondů
-0,00
-0,00
-391 774,00
-4216
-Ostatní investiční přijaté transfery ze státního rozpočtu
-0,00
-0,00
-0,00
-4222
-Investiční přijaté transfery od krajů
-0,00
-0,00
-0,00
-XXXX
-Bez paragrafu
-17 314 613,95
-15 775 000,00
-14 336 595,62
-2212
-XXXX
-Silnice
-0,00
-0,00
-2 900,00
-2310
-XXXX
-Pitná voda
-0,00
-0,00
-0,00
-2321
-XXXX
-Odvádění a čistění odpadních vod a nakládání s kaly
-2 045 854,29
-1 955 000,00
-2 061 588,00
-3113
-XXXX
-Základní školy
-0,00
-0,00
-0,00
-3314
-XXXX
-Činnosti knihovnické
-200,00
-1 500,00
-180,00
-3319
-XXXX
-Ostatní záležitosti kultury
-0,00
-0,00
-0,00
-3322
-XXXX
-Zachování a obnova kulturních památek
-0,00
-0,00
-0,00
-3399
-XXXX
-Ostatní záležitosti kultury, církví a sdělovacích prostředků
-0,00
-730,00
-3429
-XXXX
-Ostatní zájmová činnost a rekreace
-0,00
-0,00
-0,00
-3612
-XXXX
-Bytové hospodářství
-28 500,00
-22 400,00
-17 880,00
-3613
-XXXX
-Nebytové hospodářství
-0,00
-0,00
-0,00
-3639
-XXXX
-Komunální služby a územní rozvoj jinde nezařazené
-0,00
-10 000,00
-668 938,00
-3722
-XXXX
-Sběr a svoz komunálních odpadů
-0,00
-0,00
-0,00
-3723
-XXXX
-Sběr a svoz ostatních odpadů jiných než nebezpečných a
-komunálních
-290 000,00
-301 000,00
-263 163,23
-4339
-XXXX
-Ostatní sociální péče a pomoc rodině a manželství
-232 188,00
-152 000,00
-191 109,21
-6171
-XXXX
-Činnost místní správy
-0,00
-60 000,00
-35 229,74
-6310
-XXXX
-Obecné příjmy a výdaje z finančních operací
-100 000,00
-90 000,00
-22 137,50
-6330
-XXXX
-Převody vlastním fondům v rozpočtech územní úrovně
-0,00
-50 000,00
-11 105 506,00
-Celkem
-20 011 356,24
-18 416 900,00
-28 705 957,30
-Návrh rozpočtu na rok 2027 - obce Větrušice              
-
-Paragraf
-Položka
-Text
-Návrh rozpočtu 2027
-Schválený rozpočet 
-2026
-2026 říjen
-1014
-XXXX
-Ozdravování hospodářských zvířat, polních a speciálních 
-plodin
-a zvláštní veterinární péče
-10 000,00
-10 000,00
-0,00
-2143
-XXXX
-Cestovní ruch
-100 000,00
-0,00
-0,00
-2212
-XXXX
-Silnice
-260 000,00
-2 050 000,00
-103 163,34
-2219
-XXXX
-Ostatní záležitosti pozemních komunikací
-0,00
-0,00
-0,00
-2221
-XXXX
-Provoz veřejné silniční dopravy
-0,00
-0,00
-13 946,00
-2229
-XXXX
-Ostatní záležitosti v silniční dopravě
-10 000,00
-0,00
-0,00
-2292
-XXXX
-Dopravní obslužnost veřejnými službami - linková
-250 000,00
-171 500,00
-182 184,00
-2310
-XXXX
-Pitná voda
-40 000,00
-20 000,00
-41 877,00
-2321
-XXXX
-Odvádění a čistění odpadních vod a nakládání s kaly
-1 759 500,00
-1 810 237,00
-1 738 887,08
-2341
-XXXX
-Vodní díla v zemědělské krajině
-1 050 000,00
-0,00
-46 300,00
-3113
-XXXX
-Základní školy
-402 000,00
-402 000,00
-375 200,00
-3314
-XXXX
-Činnosti knihovnické
-35 000,00
-50 000,00
-23 311,00
-3319
-XXXX
-Ostatní záležitosti kultury
-41 000,00
-50 000,00
-22 026,00
-3326
-XXXX
-Pořízení, zachování a obnova hodnot místního kulturního,
-národního a historického povědomí
-0,00
-0,00
-0,00
-3341
-XXXX
-Rozhlas a televize
-0,00
-0,00
-0,00
-3399
-XXXX
-Ostatní záležitosti kultury, církví a sdělovacích prostředků
-75 000,00
-2 500,00
-56 905,43
-3419
-XXXX
-Ostatní sportovní činnost
-0,00
-0,00
-0,00
-3421
-XXXX
-Využití volného času dětí a mládeže
-342 000,00
-200 000,00
-113 404,26
-3429
-XXXX
-Ostatní zájmová činnost a rekreace
-20 000,00
-25 000,00
-15 000,00
-3612
-XXXX
-Bytové hospodářství
-150 000,00
-0,00
-0,00
-3613
-XXXX
-Nebytové hospodářství
-141 000,00
-100 000,00
-41 455,47
-3631
-XXXX
-Veřejné osvětlení
-1 473 000,00
-871 000,00
-563 727,43
-3635
-XXXX
-Územní plánování
-300 000,00
-0,00
-96 800,00
-3636
-XXXX
-Územní rozvoj
-70 000,00
-65 000,00
-64 710,00
-3639
-XXXX
-Komunální služby a územní rozvoj jinde nezařazené
-1 500 000,00
-160 000,00
-13 000,00
-3721
-XXXX
-Sběr a svoz nebezpečných odpadů
-50 000,00
-30 000,00
-44 422,13
-3722
-XXXX
-Sběr a svoz komunálních odpadů
-634 520,00
-686 000,00
-620 750,00
-3723
-XXXX
-Sběr a svoz ostatních odpadů jiných než nebezpečných a
-komunálních
-950 000,00
-889 463,00
-987 346,66
-3745
-XXXX
-Péče o vzhled obcí a veřejnou zeleň
-2 383 001,84
-2 060 000,00
-1 060 634,39
-3769
-XXXX
-Ostatní správa v ochraně životního prostředí
-0,00
-0,00
-59 290,00
-4339
-XXXX
-Ostatní sociální péče a pomoc rodině a manželství
-1 671 906,40
-1 540 000,00
-1 152 282,54
-4351
-XXXX
-Osobní asistence, pečovatelská služba a podpora
-samostatného bydlení
-25 000,00
-60 000,00
-10 000,00
-4359
-XXXX
-Ostatní služby a činnosti v oblasti sociální péče
-0,00
-0,00
-0,00
-4379
-XXXX
-Ostatní služby a činnosti v oblasti sociální prevence
-27 000,00
-5 000,00
-9 506,00
-5212
-XXXX
-Ochrana obyvatelstva
-230 000,00
-55 000,00
-961,00
-5213
-XXXX
-Krizová opatření
-15 000,00
-15 000,00
-0,00
-5311
-XXXX
-Bezpečnost a veřejný pořádek
-60 000,00
-35 000,00
-29 492,00
-5512
-XXXX
-Požární ochrana - dobrovolná část
-80 000,00
-40 000,00
-140 000,00
-6112
-XXXX
-Zastupitelstva obcí
-1 131 608,00
-1 355 000,00
-973 290,00
-6114
-XXXX
-Volby do Parlamentu ČR
-0,00
-0,00
-0,00
-6115
-XXXX
-Volby do zastupitelstev územních samosprávných celků
-0,00
-0,00
-4 358,00
-6117
-XXXX
-Volby do Evropského parlamentu
-0,00
-0,00
-0,00
-6171
-XXXX
-Činnost místní správy
-2 852 820,00
-3 971 900,00
-4 990 993,47
-6310
-XXXX
-Obecné příjmy a výdaje z finančních operací
-200 000,00
-186 500,00
-160 871,76
-6330
-XXXX
-Převody vlastním fondům v rozpočtech územní úrovně
-0,00
-50 000,00
-11 105 506,00
-6399
-XXXX
-Ostatní finanční operace
-500 000,00
-450 000,00
-628 501,00
-Celkem
-18 839 356,24
-17 416 100,00
-25 490 101,96
-Paragraf
-Položka
-Text
-Návrh rozpočtu 2027
-Schválený rozpočet 
-2026
-Výsledek od počátku
-roku 2026
-III. Financování
-8124
-Uhrazené splátky dlouhodobých přijatých půjčených prostředků (-)
--1 172 000,00
--1 000 800,00
--750 600,00
-Financování celkem
--1 172 000,00
--1 000 800,00
--750 600,00
-Celkem
-20 011 356,240
-         
-18 416 900,000
-         
-26 240 701,960
-         
-II. Rozpočtové výdaje
-
-</pre><br><button onclick="toggle('text-1043-40564231')">Zpět</button></td></tr>
 <tr style="font-weight:bold" data-created-at="2026-11-27 14:34:55 +0100" data-relevance="false" data-text="návrh rozpočtu obce káraný - rok 2027 
 třída název ukazatele / položky rozpočtu
 položka
@@ -1879521,6 +1878349,306 @@ Obec Vyžlovka
 Obec Zvánovice
 
 </pre><br><button onclick="toggle('text-1043-43013055')">Zpět</button></td></tr>
+<tr style="font-weight:bold" data-created-at="2027-01-01 21:50:45 +0100" data-relevance="false" data-text="svazek měst a obcí vkm - návrh rozpočtu na rok 2027 a návrh střednědobého výhledu rozpočtu na roky 2028 - 2029 
+svazek měst a obcí vkm, kojetická 1028, 277 11 neratovice, ič 71193766, www.svazekvkm.cz 
+návrh střednědobého výhledu rozpočtu svazku měst a obcí vkm na roky 2027 - 2029 
+(v tis. kč) 
+ 
+rok 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+2027  
+ 
+ 
+2028  
+ 
+ 
+2029 
+ 
+příjmy 
+ 
+paragraf 
+položka 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+4121                 neinvestiční přijaté transfery od obcí 
+118 
+ 
+ 
+ 
+118 
+ 
+ 
+ 
+118 
+ 
+ 
+ 
+ 
+ 
+ 
+příjmy celkem  
+ 
+ 
+ 
+118 
+ 
+ 
+ 
+118 
+ 
+ 
+ 
+118 
+ 
+ 
+výdaje 
+paragraf 
+položka 
+ 
+ 
+236 
+ 
+5xxx 
+ 
+správa ve vodním hospodářství 
+ 
+113 
+ 
+ 
+ 
+113 
+ 
+ 
+ 
+113 
+ 
+6310  
+5xxx 
+ 
+služby peněžních ústavů 
+ 
+     
+    5 
+ 
+ 
+ 
+     5 
+ 
+ 
+ 
+    5 
+ 
+ 
+ 
+ 
+ 
+výdaje celkem  
+ 
+ 
+ 
+118 
+ 
+ 
+ 
+118 
+ 
+ 
+ 
+118 
+ 
+ 
+financování 
+ 
+ 
+ 
+8115  
+ 
+ 
+ 
+ 
+ 
+ 
+    0 
+  
+ 
+    0 
+ 
+ 
+ 
+    0 
+ 
+ 
+ 
+mgr. martin kupka, v.r. 
+předseda předsednictva 
+svazek měst a obcí vkm 
+
+" data-title="Svazek měst a obcí VKM - návrh rozpočtu na rok 2027 a návrh střednědobého výhledu rozpočtu na roky 2028 - 2029" data-keywords="navrh" data-attachment="Návrh střednědobého výhledu rozpočtu na roky 2028 - 2029" data-text-row-id="text-1043-43082132"><td>2027-01-01 21:50:45 +0100</td><td>43082132</td><td>Svazek měst a obcí VKM - návrh rozpočtu na rok 2027 a návrh střednědobého výhledu rozpočtu na roky 2028 - 2029<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td>Návrh střednědobého výhledu rozpočtu na roky 2028 - 2029</td><td><button onclick="toggle('text-1043-43082132')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/43082132">odkaz</a></td></tr>
+<tr id="text-1043-43082132" class="text-row" style="display:none"><td colspan="9"><pre>
+Svazek měst a obcí VKM, Kojetická 1028, 277 11 Neratovice, IČ 71193766, www.svazekvkm.cz 
+Návrh střednědobého výhledu rozpočtu Svazku měst a obcí VKM na roky 2027 - 2029 
+(v tis. Kč) 
+ 
+Rok 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+2027  
+ 
+ 
+2028  
+ 
+ 
+2029 
+ 
+Příjmy 
+ 
+Paragraf 
+Položka 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+4121                 Neinvestiční přijaté transfery od obcí 
+118 
+ 
+ 
+ 
+118 
+ 
+ 
+ 
+118 
+ 
+ 
+ 
+ 
+ 
+ 
+Příjmy celkem  
+ 
+ 
+ 
+118 
+ 
+ 
+ 
+118 
+ 
+ 
+ 
+118 
+ 
+ 
+Výdaje 
+Paragraf 
+Položka 
+ 
+ 
+236 
+ 
+5xxx 
+ 
+Správa ve vodním hospodářství 
+ 
+113 
+ 
+ 
+ 
+113 
+ 
+ 
+ 
+113 
+ 
+6310  
+5xxx 
+ 
+Služby peněžních ústavů 
+ 
+     
+    5 
+ 
+ 
+ 
+     5 
+ 
+ 
+ 
+    5 
+ 
+ 
+ 
+ 
+ 
+Výdaje celkem  
+ 
+ 
+ 
+118 
+ 
+ 
+ 
+118 
+ 
+ 
+ 
+118 
+ 
+ 
+Financování 
+ 
+ 
+ 
+8115  
+ 
+ 
+ 
+ 
+ 
+ 
+    0 
+  
+ 
+    0 
+ 
+ 
+ 
+    0 
+ 
+ 
+ 
+Mgr. Martin Kupka, v.r. 
+předseda předsednictva 
+Svazek měst a obcí VKM 
+
+</pre><br><button onclick="toggle('text-1043-43082132')">Zpět</button></td></tr>
 </table>
 <h2>Dashboard 1044 Okres Praha-západ</h2>
 <table id="table-1044" class="sortable" data-asc="false" border=1 cellpadding=6>
@@ -2026592,288 +2025720,6 @@ sídlo: Zborovská č. p. 13, 150 00 Praha 5
 
 </pre><br><button onclick="toggle('text-1044-39221658')">Zpět</button></td></tr>
 <tr style="font-weight:bold" data-created-at="2026-11-15 00:05:34 +0100" data-relevance="false" data-text="úřad pro civilní letectví - návrh oop - ochranné pásmo leteckého radiového zaměřovače vdf pa100 letiště praha (lkpr) " data-title="Úřad pro civilní letectví - Návrh OOP - Ochranné pásmo Leteckého radiového zaměřovače VDF PA100 Letiště Praha (LKPR)" data-keywords="oop" data-attachment="" data-text-row-id=""><td>2026-11-15 00:05:34 +0100</td><td>39391750</td><td>Úřad pro civilní letectví - Návrh OOP - Ochranné pásmo Leteckého radiového zaměřovače VDF PA100 Letiště Praha (LKPR)<span class='recent-badge'>Nedávno</span></td><td>oop</td><td>false</td><td></td><td></td><td></td><td><a href="https://edesky.cz/dokument/39391750">odkaz</a></td></tr>
-<tr style="font-weight:bold" data-created-at="2026-11-19 00:24:28 +0100" data-relevance="false" data-text="somr - návrh rozpočtu pro rok 2027 
-návrh rozpočtu dobrovolného svazku obcí pro rok 2027
-období
-somr - svazek obcí mníšeckého regionu
-výdaje
-rozpočet
-rozpočet
-2026
-2027
-vymezení paragrafu
-para název položky
-ostatní záležitosti pozemních komunikací
-ostatní osobní výdaje
-10,000.00 kč
-10,000.00 kč
-10,000.00 kč
-2219
-10,000.00 kč
-10,000.00 kč
-10,000.00 kč
-územní rozvoj
-ostatní osobní výdaje
-78,000.00 kč
-78,000.00 kč
-78,000.00 kč
-zákonné pojistné zaměstnanci
-0.00 kč
-300.00 kč
-400.00 kč
-poštovní služby
-1,000.00 kč
-1,000.00 kč
-1,000.00 kč
-služby elektronických komunikací
-1,800.00 kč
-1,800.00 kč
-1,800.00 kč
-zpracování dat - služby it
-20,000.00 kč
-19,700.00 kč
-20,000.00 kč
-nákup ostatní služeb
-24,000.00 kč
-24,000.00 kč
-24,000.00 kč
-cestovné
-0.00 kč
-35,000.00 kč
-35,000.00 kč
-neinvestiční transfery obcí
-0.00 kč
-20,000.00 kč
-20,000.00 kč
-3636
-124,800.00 kč
-179,800.00 kč
-180,200.00 kč
-ostatní činnosti k ochraně přírody a krajiny
-neinvestiční transfery fyzickým osobám
-0.00 kč
-36,000.00 kč
-36,000.00 kč
-neinvestiční transfery spolkům
-230,000.00 kč
-188,000.00 kč
-188,000.00 kč
-ostatní neinvestiční transfery fyzickým osobám
-0.00 kč
-6,000.00 kč
-6,000.00 kč
-3749
-230,000.00 kč
-230,000.00 kč
-230,000.00 kč
-obecné příjmy a výdaje z finančních operací
-služby peněžních ústavů
-2,000.00 kč
-2,000.00 kč
-2,000.00 kč
-6310
-2,000.00 kč
-2,000.00 kč
-2,000.00 kč
-celkem
-366,800.00 kč
-421,800.00 kč
-422,200.00 kč
-příjmy
-rozpočet
-rozpočet
-2026
-2027
-para název položky
-neinvestiční transfery od obcí
-členské příspěvky
-173,000.00 kč
-173,000.00 kč
-280,000.00 kč
-zástřelné
-160,000.00 kč
-160,000.00 kč
-160,000.00 kč
-333,000.00 kč
-333,000.00 kč
-440,000.00 kč
-obecné příjmy a výdaje z finančních operací
-příjem z úroků
-100.00 kč
-100.00 kč
-100.00 kč
-6310
-100.00 kč
-100.00 kč
-100.00 kč
-celkem
-333,100.00 kč
-333,100.00 kč
-440,100.00 kč
-financování
-rozpočet
-rozpočet
-2026
-2027
-změna stavu krátkodobých prostředků 
-para název položky
-33,700.00 kč
-88,700.00 kč
--17,900.00 kč
-celkem
-33,700.00 kč
-88,700.00 kč
--17,900.00 kč
-vyvěšeno:
-rozpočet po 
-změnách 2026
-rozpočet po 
-změnách 2026
-rozpočet po 
-změnách 2026
-
-" data-title="SOMR - návrh rozpočtu pro rok 2027" data-keywords="navrh" data-attachment="SOMR - návrh rozpočtu 2027" data-text-row-id="text-1044-39770173"><td>2026-11-19 00:24:28 +0100</td><td>39770173</td><td>SOMR - návrh rozpočtu pro rok 2027<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td>SOMR - návrh rozpočtu 2027</td><td><button onclick="toggle('text-1044-39770173')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/39770173">odkaz</a></td></tr>
-<tr id="text-1044-39770173" class="text-row" style="display:none"><td colspan="9"><pre>
-Návrh rozpočtu dobrovolného svazku obcí pro rok 2027
-Období
-SOMR - Svazek obcí Mníšeckého regionu
-VÝDAJE
-Rozpočet
-Rozpočet
-2026
-2027
-Vymezení paragrafu
-PARA Název položky
-Ostatní záležitosti pozemních komunikací
-Ostatní osobní výdaje
-10,000.00 Kč
-10,000.00 Kč
-10,000.00 Kč
-2219
-10,000.00 Kč
-10,000.00 Kč
-10,000.00 Kč
-Územní rozvoj
-Ostatní osobní výdaje
-78,000.00 Kč
-78,000.00 Kč
-78,000.00 Kč
-Zákonné pojistné zaměstnanci
-0.00 Kč
-300.00 Kč
-400.00 Kč
-Poštovní služby
-1,000.00 Kč
-1,000.00 Kč
-1,000.00 Kč
-Služby elektronických komunikací
-1,800.00 Kč
-1,800.00 Kč
-1,800.00 Kč
-Zpracování dat - služby IT
-20,000.00 Kč
-19,700.00 Kč
-20,000.00 Kč
-Nákup ostatní služeb
-24,000.00 Kč
-24,000.00 Kč
-24,000.00 Kč
-Cestovné
-0.00 Kč
-35,000.00 Kč
-35,000.00 Kč
-Neinvestiční transfery obcí
-0.00 Kč
-20,000.00 Kč
-20,000.00 Kč
-3636
-124,800.00 Kč
-179,800.00 Kč
-180,200.00 Kč
-Ostatní činnosti k ochraně přírody a krajiny
-Neinvestiční transfery fyzickým osobám
-0.00 Kč
-36,000.00 Kč
-36,000.00 Kč
-Neinvestiční transfery spolkům
-230,000.00 Kč
-188,000.00 Kč
-188,000.00 Kč
-Ostatní neinvestiční transfery fyzickým osobám
-0.00 Kč
-6,000.00 Kč
-6,000.00 Kč
-3749
-230,000.00 Kč
-230,000.00 Kč
-230,000.00 Kč
-Obecné příjmy a výdaje z finančních operací
-Služby peněžních ústavů
-2,000.00 Kč
-2,000.00 Kč
-2,000.00 Kč
-6310
-2,000.00 Kč
-2,000.00 Kč
-2,000.00 Kč
-Celkem
-366,800.00 Kč
-421,800.00 Kč
-422,200.00 Kč
-PŘÍJMY
-Rozpočet
-Rozpočet
-2026
-2027
-PARA Název položky
-Neinvestiční transfery od obcí
-Členské příspěvky
-173,000.00 Kč
-173,000.00 Kč
-280,000.00 Kč
-Zástřelné
-160,000.00 Kč
-160,000.00 Kč
-160,000.00 Kč
-333,000.00 Kč
-333,000.00 Kč
-440,000.00 Kč
-Obecné příjmy a výdaje z finančních operací
-Příjem z úroků
-100.00 Kč
-100.00 Kč
-100.00 Kč
-6310
-100.00 Kč
-100.00 Kč
-100.00 Kč
-Celkem
-333,100.00 Kč
-333,100.00 Kč
-440,100.00 Kč
-Financování
-Rozpočet
-Rozpočet
-2026
-2027
-Změna stavu krátkodobých prostředků 
-PARA Název položky
-33,700.00 Kč
-88,700.00 Kč
--17,900.00 Kč
-Celkem
-33,700.00 Kč
-88,700.00 Kč
--17,900.00 Kč
-Vyvěšeno:
-Rozpočet po 
-změnách 2026
-Rozpočet po 
-změnách 2026
-Rozpočet po 
-změnách 2026
-
-</pre><br><button onclick="toggle('text-1044-39770173')">Zpět</button></td></tr>
 <tr style="font-weight:bold" data-created-at="2026-11-19 02:23:41 +0100" data-relevance="false" data-text="dso tekos: návrh rozpočtu na rok 2027 
 návrh rozpočtu na rok 2027
 dobrovolný svazek obcí tekos-technické a komunální služby
@@ -2103936,6 +2102782,208 @@ Dlouhodobé závazky (úvěry) 19 723 17 023 14 323 11623 8 923
 Dlouhodobé pohledávky (účet 462 až 471) 0 0 0 0 0
 
 </pre><br><button onclick="toggle('text-1044-43038105')">Zpět</button></td></tr>
+<tr style="font-weight:bold" data-created-at="2027-01-02 09:33:06 +0100" data-relevance="false" data-text="návrh rozpočtu na rok 2027 
+město rudná - rozpočet na rok 2027
+rekapitulace rozpočtu dle druhového třídění rozpočtové skladby: třídy
+řádek
+třídy
+částka v kč
+1
+1. daňové příjmy
+188 218 749,00
+2
+2. nedaňové příjmy
+16 303 100,00
+3
+3. kapitálové příjmy
+0,00
+4
+4. transfery
+6 100 000,00
+5
+příjmy celkem
+210 621 849,00
+6
+5. běžné výdaje
+149 592 558,20
+7
+6. kapitálové výdaje
+48 198 500,00
+8
+výdaje celkem
+197 791 058,20
+9
+8. financování - příjmy
+-10 000 000,00
+10
+8. financování - výdaje
+0,00
+11
+saldo
+2 830 790,80
+závazné výdajové ukazatele rozpočtu dle odvětvového třídění rozpočtové skladby: oddíly
+oddíl
+popis
+částka v kč
+10
+zemědělství, lesní hospodářství a rybářství
+130 000,00
+21
+průmysl, stavebnictví, obchod a služby
+204 900,00
+22
+doprava
+20 195 351,00
+23
+vodní hospodářství
+18 385 000,00
+31
+vzdělávání a školské služby
+42 726 883,00
+33
+kultura, církve a sdělovací prostředky
+4 237 426,00
+34
+sport a zájmová činnost
+6 591 167,00
+36
+bydlení, komunální služby a územní rozvoj
+21 077 000,00
+37
+ochrana životního prostředí
+24 705 507,00
+39
+ostatní činnosti související se službami pro fyzické osoby
+1 277 500,00
+43
+sociální služby a společné činnosti v sociálním zabezpečení a politice
+zaměstnanosti
+710 000,00
+52
+civilní připravenost na krizové stavy
+108 500,00
+53
+bezpečnost a veřejný pořádek
+9 702 800,00
+55
+požární ochrana a integrovaný záchranný systém
+3 989 960,00
+61
+státní moc, státní správa, územní samospráva a politické strany
+34 267 564,20
+63
+finanční operace
+3 705 500,00
+64
+ostatní činnosti
+5 776 000,00
+rozpočet na rok 2027 byl schválen na zasedání zastupitelstva města rudná dne 17. 12. 2025,
+usnesením č. uz-86-9/25.
+ing. jiří veigert, mba
+místostarosta
+
+" data-title="Návrh rozpočtu na rok 2027" data-keywords="navrh" data-attachment="Návrh rozpočtu města Rudná na rok 2027.pdf pdf 109 kB" data-text-row-id="text-1044-43111674"><td>2027-01-02 09:33:06 +0100</td><td>43111674</td><td>Návrh rozpočtu na rok 2027<span class='recent-badge'>Nedávno</span></td><td>navrh</td><td>false</td><td></td><td>Návrh rozpočtu města Rudná na rok 2027.pdf pdf 109 kB</td><td><button onclick="toggle('text-1044-43111674')">Zobrazit</button></td><td><a href="https://edesky.cz/dokument/43111674">odkaz</a></td></tr>
+<tr id="text-1044-43111674" class="text-row" style="display:none"><td colspan="9"><pre>
+Město Rudná - Rozpočet na rok 2027
+Rekapitulace rozpočtu dle druhového třídění rozpočtové skladby: Třídy
+řádek
+třídy
+částka v Kč
+1
+1. Daňové příjmy
+188 218 749,00
+2
+2. Nedaňové příjmy
+16 303 100,00
+3
+3. Kapitálové příjmy
+0,00
+4
+4. Transfery
+6 100 000,00
+5
+Příjmy celkem
+210 621 849,00
+6
+5. Běžné výdaje
+149 592 558,20
+7
+6. Kapitálové výdaje
+48 198 500,00
+8
+Výdaje celkem
+197 791 058,20
+9
+8. Financování - příjmy
+-10 000 000,00
+10
+8. Financování - výdaje
+0,00
+11
+SALDO
+2 830 790,80
+Závazné výdajové ukazatele rozpočtu dle odvětvového třídění rozpočtové skladby: Oddíly
+oddíl
+popis
+částka v Kč
+10
+Zemědělství, lesní hospodářství a rybářství
+130 000,00
+21
+Průmysl, stavebnictví, obchod a služby
+204 900,00
+22
+Doprava
+20 195 351,00
+23
+Vodní hospodářství
+18 385 000,00
+31
+Vzdělávání a školské služby
+42 726 883,00
+33
+Kultura, církve a sdělovací prostředky
+4 237 426,00
+34
+Sport a zájmová činnost
+6 591 167,00
+36
+Bydlení, komunální služby a územní rozvoj
+21 077 000,00
+37
+Ochrana životního prostředí
+24 705 507,00
+39
+Ostatní činnosti související se službami pro fyzické osoby
+1 277 500,00
+43
+Sociální služby a společné činnosti v sociálním zabezpečení a politice
+zaměstnanosti
+710 000,00
+52
+Civilní připravenost na krizové stavy
+108 500,00
+53
+Bezpečnost a veřejný pořádek
+9 702 800,00
+55
+Požární ochrana a integrovaný záchranný systém
+3 989 960,00
+61
+Státní moc, státní správa, územní samospráva a politické strany
+34 267 564,20
+63
+Finanční operace
+3 705 500,00
+64
+Ostatní činnosti
+5 776 000,00
+Rozpočet na rok 2027 byl schválen na zasedání Zastupitelstva města Rudná dne 17. 12. 2025,
+usnesením č. UZ-86-9/25.
+Ing. Jiří Veigert, MBA
+místostarosta
+
+</pre><br><button onclick="toggle('text-1044-43111674')">Zpět</button></td></tr>
 </table>
 <h2>Dashboard 1186 MČ Praha - Čakovice</h2>
 <table id="table-1186" class="sortable" data-asc="false" border=1 cellpadding=6>
